@@ -27,6 +27,13 @@
       <stop offset="0" stop-color="#FFE680"/><stop offset="1" stop-color="#FFC93A"/>
     </linearGradient>
 
+    <linearGradient id="gSausage" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFC6AC"/><stop offset=".5" stop-color="#F9967F"/><stop offset="1" stop-color="#E6786C"/>
+    </linearGradient>
+    <linearGradient id="gCasing" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FA6E5F"/><stop offset=".5" stop-color="#E8433F"/><stop offset="1" stop-color="#C22B2C"/>
+    </linearGradient>
+
     <!-- clips -->
     <clipPath id="cupBodyClip">
       <path d="M434 486 L468 640 C472 656 492 662 560 662 C628 662 648 656 652 640 L686 486 Z"/>
@@ -64,6 +71,25 @@
       <line x1="41" y1="-26" x2="41" y2="26" stroke="#1F2233" stroke-width="4" stroke-dasharray="5 5"/>
       <path d="M38 -30 l-7 9 l7 9 z" fill="#FFF3D9" stroke="#1F2233" stroke-width="4" stroke-linejoin="round"/>
       <path d="M38 30 l-7 -9 l7 -9 z" fill="#FFF3D9" stroke="#1F2233" stroke-width="4" stroke-linejoin="round"/>
+    </g>
+
+    <g id="artSausageBare">
+      <rect x="-62" y="-20" width="124" height="40" rx="20" fill="url(#gSausage)" stroke="#1F2233" stroke-width="6"/>
+      <path d="M-46 -11 C-26 -15 22 -15 42 -11" fill="none" stroke="#FFF3EC" stroke-width="5.5" stroke-linecap="round" opacity=".9"/>
+      <g fill="#DC6E63">
+        <ellipse cx="-34" cy="5" rx="4.2" ry="2.8"/><ellipse cx="-12" cy="-3" rx="3.6" ry="2.6"/><ellipse cx="10" cy="7" rx="4" ry="2.6"/><ellipse cx="32" cy="-2" rx="3.4" ry="2.4"/><ellipse cx="46" cy="7" rx="3" ry="2.2"/>
+      </g>
+      <g fill="#FFD9C6" opacity=".8">
+        <ellipse cx="-22" cy="12" rx="3" ry="2"/><ellipse cx="22" cy="12" rx="3.4" ry="2.2"/>
+      </g>
+    </g>
+
+    <g id="artSausageBitten">
+      <path d="M42 20 L-28 20 C-52 16 -58 6 -40 2 C-34 0 -34 -4 -40 -8 C-56 -14 -48 -20 -28 -20 L42 -20 A20 20 0 0 1 62 0 A20 20 0 0 1 42 20 Z" fill="url(#gSausage)" stroke="#1F2233" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M-8 -11 C8 -15 28 -15 42 -11" fill="none" stroke="#FFF3EC" stroke-width="5.5" stroke-linecap="round" opacity=".9"/>
+      <g fill="#DC6E63">
+        <ellipse cx="2" cy="6" rx="4" ry="2.7"/><ellipse cx="24" cy="-3" rx="3.6" ry="2.5"/><ellipse cx="42" cy="7" rx="3.4" ry="2.4"/><ellipse cx="18" cy="12" rx="2.8" ry="2"/>
+      </g>
     </g>
   </defs>
 
@@ -257,6 +283,14 @@
             <path d="M522 497 q10 -8 20 0 t20 0 t20 0 t20 0"/>
           </g>
         </g>
+        <!-- sausage floating in the soup -->
+        <g id="sausageInBowl" opacity="0">
+          <g transform="translate(592 505) rotate(-24) scale(.7)">
+            <rect x="-60" y="-19" width="120" height="38" rx="19" fill="url(#gSausage)" stroke="#1F2233" stroke-width="7"/>
+            <path d="M-44 -10 C-24 -14 20 -14 40 -10" fill="none" stroke="#FFF3EC" stroke-width="6" stroke-linecap="round" opacity=".9"/>
+            <g fill="#DC6E63"><ellipse cx="-30" cy="5" rx="4.5" ry="3"/><ellipse cx="-6" cy="-3" rx="4" ry="2.8"/><ellipse cx="18" cy="7" rx="4.5" ry="3"/><ellipse cx="40" cy="0" rx="3.6" ry="2.6"/></g>
+          </g>
+        </g>
       </g>
 
       <!-- items inside the cup (revealed when lid opens; clipped to the mouth + the space above it) -->
@@ -419,6 +453,41 @@
       </g>
     </g>
 
+    <!-- ============ CASING LITTER + SAUSAGE ============ -->
+    <g id="casingLitter" transform="translate(856 684) rotate(-12) scale(.88)">
+      <path d="M-58 -12 C-30 -19 26 -19 54 -11 C64 -5 64 6 54 12 C26 19 -30 19 -58 12 C-68 5 -68 -6 -58 -12 Z" fill="#EF4B3E" stroke="#1F2233" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M-42 -4 C-18 -8 16 -8 38 -3 C46 0 46 4 38 7 C16 11 -18 11 -42 6 C-50 3 -50 -2 -42 -4 Z" fill="#B9272B" opacity=".72"/>
+      <path d="M-38 2 C-18 5 12 5 32 2" fill="none" stroke="#8E1E22" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+      <g transform="rotate(-4 -9 -2)">
+        <rect x="-34" y="-14" width="50" height="24" rx="5" fill="#FFF6DC" stroke="#1F2233" stroke-width="4"/>
+        <text x="-9" y="4" text-anchor="middle" font-size="14" font-weight="900" fill="#D9342F">火腿肠</text>
+      </g>
+      <path d="M-58 -7 L-76 -3 L-72 0 L-76 3 L-58 7 Z" fill="#C92F2A" stroke="#1F2233" stroke-width="4.5" stroke-linejoin="round"/>
+      <rect x="-66" y="-9" width="7" height="18" rx="3" fill="#E7ECF4" stroke="#1F2233" stroke-width="4"/>
+      <path d="M32 -15 C38 -6 32 4 40 13" fill="none" stroke="#1F2233" stroke-width="3.5" stroke-linecap="round" opacity=".35"/>
+    </g>
+
+    <g id="sausage" transform="translate(760 680) rotate(-4) scale(.92)">
+      <g class="sausageArt">
+        <g class="wrappedPart">
+          <path d="M-62 -8 L-79 -4 L-75 0 L-79 4 L-62 8 Z" fill="#C92F2A" stroke="#1F2233" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M62 -8 L79 -4 L75 0 L79 4 L62 8 Z" fill="#C92F2A" stroke="#1F2233" stroke-width="5" stroke-linejoin="round"/>
+          <rect x="-70" y="-10" width="8" height="20" rx="3.5" fill="#E7ECF4" stroke="#1F2233" stroke-width="4"/>
+          <rect x="62" y="-10" width="8" height="20" rx="3.5" fill="#E7ECF4" stroke="#1F2233" stroke-width="4"/>
+          <rect x="-64" y="-22" width="128" height="44" rx="20" fill="url(#gCasing)" stroke="#1F2233" stroke-width="6"/>
+          <path d="M-48 -13 C-26 -17 24 -17 44 -13" fill="none" stroke="#FFF3EC" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+          <rect x="-38" y="-15" width="62" height="30" rx="6" fill="#FFF6DC" stroke="#1F2233" stroke-width="4"/>
+          <text x="-7" y="6" text-anchor="middle" font-size="17" font-weight="900" fill="#D9342F">火腿肠</text>
+          <use href="#star4" transform="translate(45 1) scale(.36)" fill="#FFD23F" stroke="#1F2233" stroke-width="4"/>
+          <line x1="-50" y1="16" x2="30" y2="16" stroke="#FFE9A8" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="6 6" opacity=".95"/>
+          <g transform="rotate(-14 46 16)">
+            <rect x="32" y="10" width="28" height="13" rx="6.5" fill="#FFD23F" stroke="#1F2233" stroke-width="4.5"/>
+          </g>
+        </g>
+        <g class="barePart"><use href="#artSausageBare"/></g>
+      </g>
+    </g>
+
     <!-- steam plume from the opened cup (finale) -->
     <g id="plumeSteam">
       <g transform="translate(492 452)"><g class="steam-puff" style="--d:0s;--dx:-20px"><circle cx="0" cy="0" r="24" fill="#ffffff"/><circle cx="16" cy="-14" r="17" fill="#ffffff"/></g></g>
@@ -451,6 +520,12 @@
         <g id="spoonEat"><use href="#spoonShape"/></g>
         <circle id="hand" cx="0" cy="0" r="17" fill="#FFDDBE" stroke="#1F2233" stroke-width="6"/>
       </g>
+    </g>
+
+    <!-- sausage lifted by the spoon (finale) -->
+    <g id="sausageHeld">
+      <g class="barePart"><use href="#artSausageBare"/></g>
+      <g class="bittenPart"><use href="#artSausageBitten"/></g>
     </g>
 
     <!-- fx layer: bubbles, hint, bursts -->

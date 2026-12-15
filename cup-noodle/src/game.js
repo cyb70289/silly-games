@@ -40,7 +40,8 @@
     'noodlesInCup', 'kettle', 'kettleTilt', 'kettleShadow', 'stream', 'clock', 'clockDigits',
     'spoonFree', 'sachetFree', 'sachetStrip', 'person', 'armGroup', 'armInk', 'armFill', 'spoonEat', 'hand',
     'slurpNoodles', 'sn1i', 'sn2i', 'sn3i', 'sn1', 'sn2', 'sn3', 'bubbleGrowl', 'bubbleSniff',
-    'hint', 'fxBursts', 'plumeSteam', 'sunburst', 'spoonCup'
+    'hint', 'fxBursts', 'plumeSteam', 'sunburst', 'spoonCup',
+    'sausage', 'casingLitter', 'sausageInBowl', 'sausageHeld'
   ].forEach(id => { d[id] = $(id); });
 
   /* ---------- geometry ---------- */
@@ -52,17 +53,22 @@
     tabLocal: { x: 601, y: 522 },
     spoonCup: { x: 470, y: 452 }, sachetCup: { x: 548, y: 440 },
     spoonRest: { x: 296, y: 668, rot: -6, sc: .95 },
-    sachetPrep: { x: 735, y: 656, rot: -8, sc: .92 },
-    sachetRest: { x: 846, y: 672, rot: 5, sc: .9 },
+    sachetPrep: { x: 735, y: 624, rot: -8, sc: .9 },
+    sachetRest: { x: 876, y: 624, rot: 5, sc: .88 },
     sachetPour: { x: 609, y: 427, rot: 150, sc: .92 },
     cupTop: { x: 560, y: 478 }, clock: { x: 1002, y: 502 },
     shoulder: { x: 744, y: 468 }
+  };
+  const SA = {
+    home: { x: 760, y: 680, rot: -4, sc: .92 },
+    litter: { x: 856, y: 684, rot: -12, sc: .88 },
+    heldScale: .82
   };
   const ARM = {
     idle: { hx: 722, hy: 432, ang: 170 },
     scoop: { hx: 681, hy: 441, ang: 150 },
     mouth: { hx: 698, hy: 462, ang: -38 },
-    rest: { hx: 702, hy: 472, ang: -10 }
+    rest: { hx: 676, hy: 512, ang: -6 }
   };
   const TEXT = {
     tearLid: '撕开一半的盖子',
@@ -73,13 +79,18 @@
     sachetDrop: '把空袋子放到桌上',
     pourWater: '把开水倒进杯子里',
     closeLid: '把盖子合上',
-    pressAlarm: '按下闹钟，等 3 分钟'
+    pressAlarm: '按下闹钟，等 3 分钟',
+    tearOff: '撕掉盖子',
+    takeSausage: '拿起火腿肠',
+    peelCasing: '撕掉火腿肠的外皮',
+    dropSausage: '把火腿肠放进碗里'
   };
-  const STEP_NAMES = ['', '准备中', '开吃前准备', '泡它！', '开吃！'];
+  const STEP_NAMES = ['', '准备中', '开吃前准备', '泡它！', '开盖加肠！', '开吃！'];
   const NUDGE = {
     tearLid: '先撕开一半的盖子！', spoonOut: '嘿，先拿勺子！', sachetOut: '还有调料包没拿！',
     tearSachet: '先把调料包撕开！', pourPowder: '把调料倒进杯子里！', sachetDrop: '把空袋子放到桌上！',
-    pourWater: '先倒开水！', closeLid: '先把盖子合上！', pressAlarm: '最后按下闹钟！'
+    pourWater: '先倒开水！', closeLid: '先把盖子合上！', pressAlarm: '最后按下闹钟！',
+    tearOff: '先把盖子撕掉！', takeSausage: '拿起那根火腿肠！', peelCasing: '把火腿肠的外皮撕掉！', dropSausage: '把火腿肠放进碗里！'
   };
 
   /* ---------- state ---------- */
@@ -89,7 +100,11 @@
       lidOpen: false, lidClosed: false, spoonOut: false, sachetOut: false, torn: false, empty: false,
       powder: 0, powderIn: false, powderPouring: false, holding: false,
       fill: 0, pouring: false, kettleBusy: false, kettle: { x: K.home.x, y: K.home.y, ang: 0 },
-      flap: { sx: -1, sy: 1, fx: 0, fy: 0, fr: 0 }, lid2: { sx: 1, sy: 1 },
+      flap: { sx: -1, sy: 1, fx: 0, fy: 0, fr: 0 }, lid2: { sx: 1, sy: 1, fx: 0, fy: 0, fr: 0 },
+      sg: { x: SA.home.x, y: SA.home.y, rot: SA.home.rot, sc: SA.home.sc },
+      litter: { x: SA.litter.x, y: SA.litter.y, rot: SA.litter.rot, sc: SA.litter.sc },
+      casingOff: false, sausageIn: false, plopping: false, lidGone: false,
+      heldOn: false, heldK: 0, heldRot: 0,
       sp: { x: PT.sachetPrep.x, y: PT.sachetPrep.y, rot: PT.sachetPrep.rot, sc: PT.sachetPrep.sc },
       spo: { x: PT.spoonRest.x, y: PT.spoonRest.y, rot: PT.spoonRest.rot, sc: PT.spoonRest.sc },
       arm: { hx: ARM.idle.hx, hy: ARM.idle.hy, ang: ARM.idle.ang },
@@ -225,7 +240,7 @@
     }
   }
   function updateStrip(n) {
-    stepStrip.innerHTML = `第 <b>${n}</b> 步 / 共 4 步 · ${STEP_NAMES[n]}`;
+    stepStrip.innerHTML = `第 <b>${n}</b> 步 / 共 5 步 · ${STEP_NAMES[n]}`;
   }
   function setClock(txt, pop) {
     if (d.clockDigits.textContent !== txt) {
@@ -273,6 +288,9 @@
       case 'pourWater': return { x: S.kettle.x + 20, y: S.kettle.y - 100 };
       case 'closeLid': return tabWorld();
       case 'pressAlarm': return { x: PT.clock.x, y: PT.clock.y };
+      case 'tearOff': return tabWorld();
+      case 'takeSausage': case 'peelCasing': return { x: S.sg.x, y: S.sg.y - 10 };
+      case 'dropSausage': return { x: 560, y: 468 };
     }
     return null;
   }
@@ -287,10 +305,11 @@
 
   function wiggleTarget(a) {
     let el = null;
-    if (a === 'tearLid' || a === 'spoonOut' || a === 'sachetOut' || a === 'closeLid') el = d.cup;
+    if (a === 'tearLid' || a === 'spoonOut' || a === 'sachetOut' || a === 'closeLid' || a === 'tearOff') el = d.cup;
     else if (a === 'tearSachet' || a === 'pourPowder' || a === 'sachetDrop') el = d.sachetFree;
     else if (a === 'pourWater') el = d.kettle;
     else if (a === 'pressAlarm') el = d.clock;
+    else if (a === 'takeSausage' || a === 'peelCasing' || a === 'dropSausage') el = d.sausage;
     if (!el) return;
     el.classList.remove('wig'); void el.getBoundingClientRect(); el.classList.add('wig');
     after(460, () => el.classList.remove('wig'));
@@ -335,6 +354,8 @@
       case 'pourPowder': case 'sachetDrop': return dist(p, S.sp) < 145;
       case 'pourWater': return !S.kettleBusy && dist(p, { x: S.kettle.x, y: S.kettle.y - 95 }) < 165;
       case 'pressAlarm': return dist(p, PT.clock) < 130;
+      case 'tearOff': return flapAnyHit(p);
+      case 'takeSausage': case 'peelCasing': case 'dropSausage': return dist(p, S.sg) < 105;
       default: return false;
     }
   }
@@ -346,7 +367,7 @@
   }
   function applyLidRight() {
     const l = S.lid2;
-    d.lidRight.setAttribute('transform', `translate(560 486) scale(${l.sx} ${l.sy}) translate(-560 -486)`);
+    d.lidRight.setAttribute('transform', `translate(${l.fx} ${l.fy}) rotate(${l.fr} 622 486) translate(560 486) scale(${l.sx} ${l.sy}) translate(-560 -486)`);
   }
   function updateWater() {
     const f = S.fill;
@@ -391,6 +412,21 @@
   function setSpoonPose(x, y, rot, sc) {
     S.spo = { x, y, rot, sc };
     d.spoonFree.setAttribute('transform', `translate(${x} ${y}) rotate(${rot}) scale(${sc})`);
+  }
+  function setSausagePose(x, y, rot, sc) {
+    S.sg = { x, y, rot, sc };
+    d.sausage.setAttribute('transform', `translate(${x} ${y}) rotate(${rot}) scale(${sc})`);
+  }
+  function setLitterPose(x, y, rot, sc) {
+    S.litter = { x, y, rot, sc };
+    d.casingLitter.setAttribute('transform', `translate(${x} ${y}) rotate(${rot}) scale(${sc})`);
+  }
+  function syncHeld() {
+    if (!S.heldOn) return;
+    const a = rad(S.arm.ang), c = Math.cos(a), s = Math.sin(a);
+    const bx = S.arm.hx + 119 * c, by = S.arm.hy + 119 * s;
+    const cx = bx + S.heldK * 58, cy = by - 2 + S.heldK * 14;
+    d.sausageHeld.setAttribute('transform', `translate(${cx.toFixed(1)} ${cy.toFixed(1)}) rotate(${S.heldRot.toFixed(1)}) scale(${SA.heldScale})`);
   }
   function tweenPose(from, to, dur, ease, apply, done, tag) {
     const f = { x: from.x, y: from.y, rot: from.rot, sc: from.sc };
@@ -488,7 +524,7 @@
     tweenPose(S.sp, to, 290, Ease.outBack, setSachetPose, () => {
       Snd.thud();
       if (S.empty) {
-        burst('啪嗒', 892, 622, '#FFD23F', { size: 40, rot: 6 });
+        burst('啪嗒', 918, 584, '#FFD23F', { size: 40, rot: 6 });
         if (S.step === 2) after(260, () => enterStep3());
       } else {
         S.sachetOut = true;
@@ -557,7 +593,7 @@
     S.action = null; hideHint();
     tweenPose(S.sp, PT.sachetRest, 360, Ease.outBack, setSachetPose, () => {
       Snd.thud();
-      burst('啪嗒', 892, 622, '#FFD23F', { size: 40, rot: 6 });
+      burst('啪嗒', 918, 584, '#FFD23F', { size: 40, rot: 6 });
       if (S.step === 2) after(260, () => enterStep3());
     }, 'sachet');
   }
@@ -648,13 +684,99 @@
     } });
   }
 
-  /* ---------- step 4: countdown & finale ---------- */
+  /* ---------- step 4: rip the lid off, add the sausage, final 10s wait ---------- */
   function enterStep4() {
     if (S.step !== 3) return;
     S.step = 4; S.stepAt = performance.now(); S.action = null;
-    updateStrip(4); Snd.pop(); Snd.whoosh(); Snd.setDuck(1);
-    setInstr('别急，马上就好…');
-    S.tLeft = 10; S.counting = true; setClock('10', true);
+    updateStrip(4); Snd.pop(); Snd.whoosh();
+    setInstr('撕掉盖子');
+    burst('泡好啦!', 600, 330, '#FFD23F', { size: 62, rot: -5 });
+    after(280, () => { if (S.step === 4) setAction('tearOff'); });
+  }
+
+  function ripLidOff() {
+    S.action = null; hideHint();
+    Snd.rip(.4); Snd.whoosh(); shake(6);
+    burst('嘶啦——!', 648, 372, '#FFD23F', { size: 64, rot: -5 });
+    const f = S.flap, from = { sx: f.sx, sy: f.sy };
+    tween({ dur: 140, ease: Ease.outQuad, update(t) {
+      f.sx = lerp(from.sx, 1, t); f.sy = lerp(from.sy, 1, t); applyFlap();
+    }, done() { f.sx = 1; f.sy = 1; applyFlap(); flyLidOff(); } });
+  }
+  function flyLidOff() {
+    if (S.lidGone) return;
+    S.lidGone = true;
+    spawnBits(560, 470, 13, ['#E6EBF2', '#C9D2DD', '#FFF3D9'], 1.1);
+    spawnDrops(560, 492, 9);
+    d.plumeSteam.classList.add('go');
+    const f = S.flap, l2 = S.lid2;
+    Snd.whoosh();
+    tween({ dur: 700, ease: Ease.outCubic, update(t) {
+      f.fx = 720 * t; f.fy = -500 * t + Math.sin(Math.PI * t) * -44; f.fr = 440 * t; applyFlap();
+    } });
+    tween({ dur: 760, ease: Ease.outCubic, update(t) {
+      l2.fx = 660 * t; l2.fy = -480 * t + Math.sin(Math.PI * t) * -30; l2.fr = -340 * t; applyLidRight();
+    } });
+    after(420, () => { if (S.step === 4) setAction('takeSausage'); });
+  }
+
+  function clampCounter(x, y) {
+    return { x: clamp(x, 160, 1040), y: clamp(y, 626, 686) };
+  }
+  function takeSausageDone() {
+    S.action = null; hideHint();
+    const to = clampCounter(S.sg.x, S.sg.y);
+    Snd.crinkle();
+    tweenPose(S.sg, { x: to.x, y: to.y, rot: -6, sc: SA.home.sc }, 240, Ease.outBack, setSausagePose, () => {
+      Snd.thud();
+      after(220, () => { if (S.step === 4) setAction('peelCasing'); });
+    }, 'sausage');
+  }
+  function peelCasingNow() {
+    S.action = null; hideHint(); S.casingOff = true;
+    Snd.crack(); Snd.crinkle();
+    burst('噗!', S.sg.x + 30, S.sg.y - 86, '#FFD23F', { size: 50, rot: 8 });
+    spawnBits(S.sg.x, S.sg.y, 5, ['#EF4B3E', '#FFD23F'], .65);
+    d.sausage.classList.add('peeled');
+    d.casingLitter.classList.add('show');
+    setLitterPose(S.sg.x, S.sg.y, S.sg.rot, S.sg.sc);
+    after(70, () => {
+      tweenPose(S.litter, SA.litter, 430, Ease.outBack, setLitterPose, () => { Snd.thud(); }, 'litter');
+    });
+    after(380, () => { if (S.step === 4) setAction('dropSausage'); });
+  }
+  function startSausagePlop() {
+    if (S.sausageIn || S.plopping) return;
+    S.plopping = true; S.action = null; hideHint();
+    if (drag) drag.locked = true;
+    Snd.whoosh();
+    tweenPose(S.sg, { x: 588, y: 498, rot: 70, sc: .3 }, 230, Ease.inQuad, setSausagePose, () => {
+      d.sausage.style.opacity = 0;
+      S.sausageIn = true; S.plopping = false;
+      drag = null; S.holding = false;
+      d.sausageInBowl.setAttribute('opacity', 1);
+      Snd.plop(); shake(4);
+      burst('扑通!', 616, 390, '#8AD6F8', { size: 58, rot: -5 });
+      spawnDrops(566, 494, 12);
+      spawnRipple(588, 502);
+      after(480, () => enterFinalCountdown());
+    }, 'sausage');
+  }
+  function spawnRipple(x, y) {
+    const g = svg('g', { transform: `translate(${x} ${y})` });
+    const inner = svg('g', { class: 'fx' }, g);
+    svg('ellipse', { cx: 0, cy: 0, rx: 64, ry: 17, fill: 'none', stroke: '#FFFFFF', 'stroke-width': 6, opacity: '.9' }, inner);
+    d.fxBursts.appendChild(g);
+    after(1300, () => g.remove());
+  }
+
+  function enterFinalCountdown() {
+    if (S.step !== 4) return;
+    S.action = null; hideHint();
+    S.counting = true; S.tLeft = 10; setClock('10', true);
+    setInstr('等 10 秒，让火腿肠热透~');
+    d.cup.classList.add('impatient');
+    Snd.pop(); Snd.whoosh(); Snd.setDuck(1);
     d.person.classList.add('show'); setMood('wait');
     setArm(ARM.idle.hx, ARM.idle.hy, ARM.idle.ang);
     tween({ dur: 680, ease: Ease.outBack, update(t) {
@@ -663,9 +785,9 @@
       d.person.setAttribute('transform', 'translate(800 560)');
       d.armGroup.classList.add('show');
     } });
-    d.cup.classList.add('impatient');
     for (let k = 1; k <= 10; k++) after(k * 1000, () => onCountTick(10 - k));
   }
+
   function onCountTick(rem) {
     if (!S.counting) return;
     S.tLeft = rem;
@@ -706,66 +828,87 @@
   function finale() {
     if (S.finale) return;
     S.finale = true; S.counting = false; S.action = null; hideHint();
+    S.step = 5; updateStrip(5);
     cancelTag('arm'); cancelTag('shake');
     d.armGroup.classList.remove('eager');
     d.person.classList.remove('lean', 'tummy');
     d.bubbleGrowl.classList.remove('show'); d.bubbleSniff.classList.remove('show');
     setInstr('开吃！'); Snd.setDuck(.45);
 
-    /* 1) alarm goes berserk */
+    /* 1) the alarm goes berserk */
     d.clock.classList.add('ring'); Snd.alarm();
     burst('叮铃铃铃!', 1000, 318, '#FFD23F', { size: 62, rot: -5 });
     after(2450, () => { d.clock.classList.remove('ring'); Snd.setDuck(1); });
 
-    /* 2) lid pops open */
-    after(120, () => {
-      const f = S.flap, l2 = S.lid2;
-      const from = { fx: f.fx, fy: f.fy, fr: f.fr }, from2 = l2.sx;
-      Snd.pop(); Snd.rip(.3); Snd.whoosh();
-      shake(5);
-      tween({ dur: 660, ease: Ease.outCubic, update(t) {
-        f.fx = lerp(from.fx, -840, t);
-        f.fy = lerp(from.fy, -26, t) + Math.sin(Math.PI * t) * -74;
-        f.fr = lerp(from.fr, 500, t);
-        applyFlap();
-      } });
-      tween({ dur: 440, ease: Ease.outBack, update(t) {
-        l2.sx = lerp(from2, -1, t); l2.sy = 1 + .32 * Math.sin(Math.PI * t); applyLidRight();
-      }, done() { l2.sx = -1; l2.sy = 1; applyLidRight(); } });
-      d.plumeSteam.classList.add('go');
-      burst('呼——!', 452, 396, '#8AD6F8', { size: 52, rot: 7 });
-      d.cup.classList.remove('impatient', 'simmering');
-      setMood('yum'); Snd.ding();
-      spawnDrops(560, 500, 10);
-    });
+    /* 2) the open bowl steams up, the bean person lights up */
+    d.cup.classList.remove('impatient');
+    d.plumeSteam.classList.add('go');
+    setMood('yum'); Snd.ding(); shake(4);
+    spawnDrops(560, 496, 10);
 
-    /* 3) scoop & slurp */
-    after(440, () => {
-      tweenArm(S.arm, ARM.scoop, 380, Ease.inOutCubic, () => {
+    /* 3) noodle slurp, then the sausage */
+    after(420, () => {
+      tweenArm(S.arm, ARM.scoop, 360, Ease.inOutCubic, () => {
         const scoop = { hx: ARM.scoop.hx, hy: ARM.scoop.hy, ang: ARM.scoop.ang };
         const dip = { hx: scoop.hx + 6, hy: scoop.hy + 7, ang: scoop.ang + 4 };
-        tweenArm(scoop, dip, 110, Ease.outQuad, () => {
+        tweenArm(scoop, dip, 100, Ease.outQuad, () => {
           Snd.pop();
           const lift = { hx: scoop.hx - 6, hy: scoop.hy - 14, ang: scoop.ang - 10 };
-          tweenArm(dip, lift, 160, Ease.outQuad, () => {
+          tweenArm(dip, lift, 150, Ease.outQuad, () => {
             Snd.slurp();
-            burst('吸溜~!', 520, 324, '#FFD23F', { size: 68, rot: -7 });
+            burst('吸溜~!', 512, 318, '#FFD23F', { size: 68, rot: -7 });
             d.slurpNoodles.setAttribute('opacity', 1);
             S.slurp = { on: true, retract: false, retractFrom: 0 };
             tweenArm(lift, ARM.mouth, 540, Ease.inOutCubic, () => {
               S.slurp.retract = true; S.slurp.retractFrom = performance.now();
               after(280, () => {
                 S.slurp.on = false; d.slurpNoodles.setAttribute('opacity', 0);
-                setMood('happy'); Snd.yum();
-                burst('真香!', 906, 250, '#FFD23F', { size: 74, rot: 8 });
-                spawnHearts(880, 430, 5); spawnStars(862, 330, 6);
-                d.person.classList.add('wiggle');
-                after(2100, () => d.person.classList.remove('wiggle'));
-                tweenArm(S.arm, ARM.rest, 320, Ease.outBack);
-                after(3500, () => { if (S.step === 4) showReplay(); });
+                spawnStars(760, 332, 3);
+                after(170, sausageBeat);
               });
             });
           });
+        });
+      });
+    });
+  }
+
+  function sausageBeat() {
+    if (S.step !== 5) return;
+    tweenArm(S.arm, ARM.scoop, 340, Ease.inOutCubic, () => {
+      const scoop = { hx: ARM.scoop.hx, hy: ARM.scoop.hy, ang: ARM.scoop.ang };
+      const dip = { hx: scoop.hx + 6, hy: scoop.hy + 8, ang: scoop.ang + 4 };
+      tweenArm(scoop, dip, 110, Ease.outQuad, () => {
+        /* fish the sausage out of the soup */
+        d.sausageInBowl.setAttribute('opacity', 0);
+        d.sausageHeld.classList.add('show');
+        d.sausageHeld.classList.remove('bitten');
+        S.heldOn = true; S.heldK = 0; S.heldRot = -24;
+        Snd.pop();
+        const lift = { hx: scoop.hx - 6, hy: scoop.hy - 16, ang: scoop.ang - 8 };
+        tweenArm(dip, lift, 170, Ease.outQuad, () => {
+          Snd.whoosh();
+          const fromArm = { hx: S.arm.hx, hy: S.arm.hy, ang: S.arm.ang };
+          tween({ tag: 'arm', dur: 560, ease: Ease.inOutCubic, update(t) {
+            setArm(lerp(fromArm.hx, ARM.mouth.hx, t), lerp(fromArm.hy, ARM.mouth.hy, t), lerp(fromArm.ang, ARM.mouth.ang, t));
+            S.heldK = t; S.heldRot = lerp(-24, 12, t);
+          }, done() {
+            /* crunch! */
+            Snd.crunch(); shake(5);
+            d.sausageHeld.classList.add('bitten');
+            burst('咔滋!', 652, 318, '#FFD23F', { size: 66, rot: -7 });
+            spawnBits(800, 392, 6, ['#FFC6AC', '#F9967F', '#FFE27A'], .55);
+            after(240, () => {
+              setMood('happy'); Snd.yum();
+              burst('真香!', 906, 240, '#FFD23F', { size: 74, rot: 8 });
+              spawnHearts(880, 430, 5); spawnStars(862, 330, 6);
+              d.person.classList.add('wiggle');
+              after(2100, () => d.person.classList.remove('wiggle'));
+              tweenArm(S.arm, ARM.rest, 380, Ease.outBack);
+              tween({ dur: 380, ease: Ease.outCubic, update(t) { S.heldK = lerp(1, 0, t); S.heldRot = lerp(12, 72, t); } });
+              after(3500, () => { if (S.step === 5) showReplay(); });
+            });
+          } });
         });
       });
     });
@@ -866,6 +1009,22 @@
     } else if (A === 'pressAlarm' && dist(p, PT.clock) < 130) {
       handled = true;
       startTimelapse();
+    } else if (A === 'tearOff' && flapAnyHit(p)) {
+      handled = true;
+      drag = { type: 'lid3', start: p, prog: 0, lastX: p.x };
+      Snd.creak(); hideHint(); grabCursor(true);
+    } else if (A === 'takeSausage' && dist(p, S.sg) < 110) {
+      handled = true;
+      drag = { type: 'sausageTake', start: p, off: { x: S.sg.x - p.x, y: S.sg.y - p.y }, moved: 0 };
+      Snd.crinkle(); hideHint(); grabCursor(true);
+    } else if (A === 'peelCasing' && dist(p, S.sg) < 115) {
+      handled = true;
+      drag = { type: 'peel', start: p, prog: 0, moved: 0 };
+      Snd.creak(); hideHint(); grabCursor(true);
+    } else if (A === 'dropSausage' && dist(p, S.sg) < 115) {
+      handled = true;
+      drag = { type: 'sausageDrop', start: p, off: { x: S.sg.x - p.x, y: S.sg.y - p.y }, moved: 0 };
+      Snd.crinkle(); hideHint(); grabCursor(true);
     }
     if (!handled && !drag) nudgeCurrent(p);
   }
@@ -928,6 +1087,27 @@
         dr.lastX = p.x; Snd.creak();
         const tw = tabWorld(); spawnBits(tw.x, tw.y - 6, 1, ['#E6EBF2', '#FFF3D9'], .5);
       }
+    } else if (dr.type === 'lid3') {
+      const prog = clamp((p.x - dr.start.x) / 96, 0, 1);
+      dr.prog = prog;
+      S.flap.sx = -1 + 2 * prog;
+      S.flap.sy = 1 + .24 * Math.sin(Math.PI * prog);
+      applyFlap();
+      if (prog > .06 && Math.abs(p.x - dr.lastX) > 26) {
+        dr.lastX = p.x; Snd.creak();
+        const tw = tabWorld(); spawnBits(tw.x, tw.y - 6, 1, ['#E6EBF2', '#FFF3D9'], .5);
+      }
+    } else if (dr.type === 'sausageTake') {
+      dr.moved = Math.max(dr.moved, Math.hypot(p.x - dr.start.x, p.y - dr.start.y));
+      setSausagePose(clamp(p.x + dr.off.x, 130, 1070), clamp(p.y + dr.off.y, 380, 692), -10, SA.home.sc + .05);
+    } else if (dr.type === 'peel') {
+      dr.prog = clamp((p.x - dr.start.x) / 46, 0, 1);
+      dr.moved = Math.max(dr.moved, Math.hypot(p.x - dr.start.x, p.y - dr.start.y));
+    } else if (dr.type === 'sausageDrop') {
+      if (dr.locked) return;
+      dr.moved = Math.max(dr.moved, Math.hypot(p.x - dr.start.x, p.y - dr.start.y));
+      setSausagePose(clamp(p.x + dr.off.x, 130, 1070), clamp(p.y + dr.off.y, 380, 692), -10, SA.home.sc + .05);
+      if (dist(p, PT.cupTop) < 175) startSausagePlop();
     }
   }
   function onUp(e) {
@@ -957,6 +1137,30 @@
       if (S.pouring && S.fill >= .93) { finishPour(); return; }
       if (S.pouring) { S.pouring = false; Snd.pourStop(); Snd.setDuck(1); }
       if (S.fill < 1) returnKettleHome(430);
+    } else if (dr.type === 'lid3') {
+      drag = null;
+      if (dr.prog > .42) ripLidOff(); else snapFlap(-1);
+    } else if (dr.type === 'sausageTake') {
+      drag = null; S.holding = false;
+      if (dr.moved > 22) takeSausageDone();
+      else {
+        Snd.crinkle(); showHintFor('takeSausage');
+        nudgeBubble('拖一下，把火腿肠拿起来！', clamp(S.sg.x, 200, 1000), S.sg.y - 40);
+      }
+    } else if (dr.type === 'peel') {
+      drag = null;
+      if (dr.prog > .3 || dr.moved < 8 || dr.moved > 34) peelCasingNow();
+      else { Snd.creak(); showHintFor('peelCasing'); }
+    } else if (dr.type === 'sausageDrop') {
+      if (dr.locked) { S.holding = false; return; }
+      drag = null; S.holding = false;
+      if (!S.sausageIn && !S.plopping) {
+        const to = clampCounter(S.sg.x, S.sg.y);
+        Snd.thud();
+        tweenPose(S.sg, { x: to.x, y: to.y, rot: -6, sc: SA.home.sc }, 240, Ease.outBack, setSausagePose, null, 'sausage');
+        showHintFor('dropSausage');
+        nudgeBubble(NUDGE.dropSausage, clamp(to.x, 200, 1000), to.y - 38);
+      }
     }
   }
 
@@ -987,6 +1191,13 @@
     d.tearLine.classList.remove('show');
     d.powderPile.setAttribute('opacity', 0);
     updateWater();
+    // sausage & casing litter
+    d.sausage.classList.remove('peeled', 'wig'); d.sausage.style.opacity = '';
+    d.sausageHeld.classList.remove('show', 'bitten'); d.sausageHeld.setAttribute('transform', 'translate(0 0)');
+    d.sausageInBowl.setAttribute('opacity', 0);
+    d.casingLitter.classList.remove('show');
+    setSausagePose(SA.home.x, SA.home.y, SA.home.rot, SA.home.sc);
+    setLitterPose(SA.litter.x, SA.litter.y, SA.litter.rot, SA.litter.sc);
     // kettle
     S.kettle = { x: K.home.x, y: K.home.y, ang: 0 };
     d.kettle.classList.remove('hot');
@@ -1049,6 +1260,7 @@
     stepParts(now);
     if (S.pouring) updatePouring(dt);
     if (S.slurp && S.slurp.on) updateSlurp(now);
+    if (S.heldOn) syncHeld();
     requestAnimationFrame(frame);
   }
 

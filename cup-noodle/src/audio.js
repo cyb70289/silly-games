@@ -190,6 +190,18 @@ const Snd = (() => {
       });
     },
     whoosh() { noiseHit({ dur: 0.36, vol: 0.12, f: 450, f2: 1800, q: 0.8, attack: 0.08 }); },
+    crack() { noiseHit({ dur: 0.05, vol: 0.2, f: 1900, f2: 2600, q: 2 }); tone({ f: 420, f2: 920, dur: 0.11, vol: 0.2, type: 'sine' }); },
+    plop() {
+      tone({ f: 460, f2: 150, dur: 0.13, vol: 0.3, type: 'sine' });
+      tone({ f: 240, f2: 80, dur: 0.24, vol: 0.32, type: 'sine', when: 0.03 });
+      noiseHit({ dur: 0.28, vol: 0.15, f: 1300, f2: 420, q: 0.9, attack: 0.02 });
+    },
+    crunch() {
+      noiseHit({ dur: 0.07, vol: 0.3, f: 1100, f2: 480, q: 1.2 });
+      noiseHit({ dur: 0.06, vol: 0.22, f: 800, f2: 380, q: 1.3, when: 0.09 });
+      noiseHit({ dur: 0.09, vol: 0.17, f: 1400, f2: 560, q: 1.4, when: 0.17 });
+      tone({ f: 150, f2: 80, dur: 0.12, vol: 0.2, type: 'triangle', when: 0.02 });
+    },
     boing() { tone({ f: 180, f2: 470, dur: 0.28, vol: 0.2, type: 'sine' }); tone({ f: 360, f2: 920, dur: 0.2, vol: 0.05, type: 'triangle', when: 0.03 }); },
     jingleStart() {
       api.pop();

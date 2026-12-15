@@ -185,3 +185,17 @@ svg text{font-family:var(--font);}
 @keyframes clockWig{0%,100%{transform:rotate(0deg);}25%{transform:rotate(-5deg);}55%{transform:rotate(4deg);}80%{transform:rotate(-2deg);}}
 #sachetFree.wig #sachetBody{animation:sachetWig .42s ease-in-out 1;transform-box:fill-box;transform-origin:center;}
 @keyframes sachetWig{0%,100%{transform:rotate(0deg);}30%{transform:rotate(-7deg);}65%{transform:rotate(6deg);}}
+
+/* ============ sausage & casing ============ */
+.barePart,.bittenPart{display:none;}
+#sausage.peeled .wrappedPart{display:none;}
+#sausage.peeled .barePart{display:block;}
+#sausageHeld{opacity:0;transition:opacity .12s;}
+#sausageHeld.show{opacity:1;}
+#sausageHeld .barePart{display:block;}
+#sausageHeld.bitten .barePart{display:none;}
+#sausageHeld.bitten .bittenPart{display:block;}
+#casingLitter{opacity:0;transition:opacity .12s;}
+#casingLitter.show{opacity:1;}
+#sausage.wig .sausageArt{animation:sausageWig .42s ease-in-out 1;transform-box:fill-box;transform-origin:center;}
+@keyframes sausageWig{0%,100%{transform:rotate(0deg);}30%{transform:rotate(-8deg);}65%{transform:rotate(7deg);}}
