@@ -1,0 +1,2153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>吸溜！一碗泡面的史诗（大概）</title>
+<style>
+:root{
+  --ink:#1F2233; --paper:#FFF3D9; --cream:#FFFDF5; --red:#E8433F; --red-d:#C22B2C;
+  --yellow:#FFD23F; --yellow-d:#E8A317; --blue:#2E6BDC; --mint:#7FE0C4; --mint-d:#3FAE92;
+  --font:"PingFang SC","Hiragino Sans GB","Heiti SC","Microsoft YaHei","Noto Sans SC","Source Han Sans SC",system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#12141f;font-family:var(--font);}
+#bg-deco{position:fixed;inset:0;background:radial-gradient(circle at 50% 42%,#31375c 0%,#1c2036 60%,#111320 100%);}
+#bg-deco::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.085) 1.6px,transparent 1.8px);background-size:20px 20px;}
+
+#game{position:absolute;left:50%;top:50%;width:1200px;height:750px;transform:translate(-50%,-50%) scale(1);transform-origin:center center;background:var(--paper);border-radius:22px;overflow:hidden;box-shadow:0 26px 90px rgba(0,0,0,.6),0 0 0 5px var(--ink);touch-action:none;cursor:default;}
+#game.can-grab{cursor:grab;}
+#game.grabbing{cursor:grabbing;}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;}
+svg text{font-family:var(--font);}
+
+/* ============ SVG steam & animated bits ============ */
+.steam-puff{opacity:0;transform-box:fill-box;transform-origin:center;animation:puff 2.8s ease-out infinite;animation-delay:var(--d,0s);animation-play-state:paused;}
+#kettleSteam .steam-puff,#cupSteam .steam-puff,#plumeSteam .steam-puff{animation-play-state:running;}
+#cup:not(.simmering) #cupSteam .steam-puff{animation-play-state:paused;}
+#cup.impatient #cupSteam .steam-puff{animation-duration:1.6s;}
+#kettle.pouring #kettleSteam{opacity:0;}
+@keyframes puff{
+  0%{opacity:0;transform:translate(0,10px) scale(.35);}
+  18%{opacity:.95;}
+  100%{opacity:0;transform:translate(var(--dx,-14px),-108px) scale(1.75);}
+}
+#plumeSteam{opacity:0;transition:opacity .25s;}
+#plumeSteam.go{opacity:1;}
+
+#stream{opacity:0;transition:opacity .12s;}
+#stream.go{opacity:1;}
+#stream .drop{transform-box:fill-box;transform-origin:center;animation:dropFall .5s linear infinite;}
+#stream .d2{animation-delay:.16s;}
+#stream .d3{animation-delay:.32s;}
+@keyframes dropFall{0%{transform:translateY(-6px) scale(.6);opacity:0;}25%{opacity:1;}100%{transform:translateY(30px) scale(1);opacity:0;}}
+
+/* ============ instruction / chrome ============ */
+#instr{position:absolute;left:50%;top:15px;transform:translateX(-50%) rotate(-.6deg);z-index:5;min-width:320px;max-width:760px;padding:8px 28px 10px;background:var(--cream);border:5px solid var(--ink);border-radius:16px;box-shadow:5px 5px 0 var(--ink);font-size:25px;font-weight:900;letter-spacing:1px;color:var(--ink);text-align:center;white-space:nowrap;pointer-events:none;}
+#instr::before{content:"";position:absolute;left:36px;bottom:-21px;width:0;height:0;border-style:solid;border-width:22px 0 0 24px;border-color:var(--ink) transparent transparent transparent;}
+#instr.pop{animation:instrPop .34s cubic-bezier(.3,1.6,.5,1);}
+@keyframes instrPop{0%{transform:translateX(-50%) rotate(-.6deg) scale(.84);}60%{transform:translateX(-50%) rotate(-.6deg) scale(1.05);}100%{transform:translateX(-50%) rotate(-.6deg) scale(1);}}
+#instr.off{display:none;}
+
+#stepStrip{position:absolute;left:18px;top:16px;z-index:5;background:var(--yellow);border:4px solid var(--ink);border-radius:12px;padding:5px 14px 6px;font-size:18px;font-weight:900;letter-spacing:.5px;color:var(--ink);box-shadow:4px 4px 0 var(--ink);transform:rotate(-1.8deg);white-space:nowrap;pointer-events:none;}
+#stepStrip b{color:var(--red);}
+
+#muteBtn{position:absolute;right:18px;top:16px;z-index:8;width:52px;height:52px;padding:0;border-radius:50%;border:4px solid var(--ink);background:var(--cream);box-shadow:4px 4px 0 var(--ink);display:grid;place-items:center;cursor:pointer;transition:transform .12s,box-shadow .12s;}
+#muteBtn:hover{transform:translateY(-2px) rotate(-5deg);}
+#muteBtn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink);}
+#muteBtn svg{width:30px;height:30px;display:block;}
+#muteBtn .slash{display:none;}
+#muteBtn.muted{background:#FFC9BF;}
+#muteBtn.muted .slash{display:block;}
+#muteBtn.muted .waves{display:none;}
+
+/* ============ hint ============ */
+#hint{opacity:0;transition:opacity .2s;pointer-events:none;}
+#hint.show{opacity:1;}
+#hintRing{transform-box:fill-box;transform-origin:center;animation:hintPulse 1.25s ease-in-out infinite;}
+@keyframes hintPulse{0%,100%{transform:scale(.9) rotate(0deg);}50%{transform:scale(1.1) rotate(28deg);}}
+.hintBob{animation:hintBob .7s ease-in-out infinite alternate;}
+@keyframes hintBob{from{transform:translateX(-12px);}to{transform:translateX(6px);}}
+
+/* ============ fx bursts ============ */
+.fx{animation:fxBurst 1.2s cubic-bezier(.22,.9,.3,1) both;transform-box:fill-box;transform-origin:center;}
+@keyframes fxBurst{
+  0%{opacity:0;transform:rotate(var(--r,0deg)) scale(.25);}
+  13%{opacity:1;transform:rotate(var(--r,0deg)) scale(1.2);}
+  26%{transform:rotate(var(--r,0deg)) scale(.96);}
+  38%{transform:rotate(var(--r,0deg)) scale(1.04);}
+  76%{opacity:1;transform:rotate(var(--r,0deg)) translateY(-5px) scale(1.02);}
+  100%{opacity:0;transform:rotate(var(--r,0deg)) translateY(-28px) scale(1.05);}
+}
+
+/* ============ cup / lid ============ */
+#cupItems{opacity:0;transform:translateY(28px);transition:opacity .2s ease,transform .42s cubic-bezier(.34,1.56,.64,1);}
+#cupItems.show{opacity:1;transform:translateY(0);}
+#tearLine{opacity:0;transition:opacity .25s;}
+#tearLine.show{opacity:1;animation:tearDash 1.1s linear infinite;}
+@keyframes tearDash{to{stroke-dashoffset:-36;}}
+.lidArt{transform-box:fill-box;transform-origin:center;}
+#cup.impatient #lidRight .lidArt{animation:lidRattleR .42s ease-in-out infinite;}
+#cup.impatient #lidFlap .lidArt{animation:lidRattleF .48s ease-in-out infinite;}
+@keyframes lidRattleR{0%,100%{transform:translateY(0) rotate(0deg);}50%{transform:translateY(-7px) rotate(2.5deg);}}
+@keyframes lidRattleF{0%,100%{transform:translateY(0) rotate(0deg);}50%{transform:translateY(-6px) rotate(-3deg);}}
+
+/* ============ kettle ============ */
+#kettle.hot .kettleArt{animation:kettleWob 1.5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%;}
+@keyframes kettleWob{0%,100%{transform:rotate(-2.2deg);}50%{transform:rotate(2.6deg);}}
+
+/* ============ clock ============ */
+#clockShake{transform-box:fill-box;transform-origin:50% 62%;}
+#clock.ticking #clockShake{animation:clockTicking 1s ease-in-out infinite;}
+@keyframes clockTicking{0%,100%{transform:rotate(0deg);}20%{transform:rotate(-1.8deg);}60%{transform:rotate(1.8deg);}}
+#clock.ring #clockShake{animation:clockRing .12s linear infinite;}
+@keyframes clockRing{0%{transform:rotate(-6deg) translate(-2px,0);}25%{transform:rotate(5deg) translate(2px,-2px);}50%{transform:rotate(-4deg) translate(-1px,1px);}75%{transform:rotate(6deg) translate(2px,0);}100%{transform:rotate(-6deg) translate(-2px,0);}}
+#clock.ring #bellL{animation:bellL .16s linear infinite;transform-box:fill-box;transform-origin:50% 85%;}
+#clock.ring #bellR{animation:bellR .16s linear infinite;transform-box:fill-box;transform-origin:50% 85%;}
+@keyframes bellL{0%,100%{transform:rotate(0deg);}50%{transform:rotate(-16deg);}}
+@keyframes bellR{0%,100%{transform:rotate(0deg);}50%{transform:rotate(16deg);}}
+#clockDigits.pop{animation:digitPop .22s ease-out;transform-box:fill-box;transform-origin:center;}
+@keyframes digitPop{0%{transform:scale(1.35);}100%{transform:scale(1);}}
+
+/* ============ person ============ */
+#person{opacity:0;transition:opacity .2s;}
+#person.show{opacity:1;}
+#person .mouth,#person .eyes,#person .brows{display:none;}
+#person.mood-wait .eyes-normal,#person.mood-wait .brows-impatient,#person.mood-wait .mouth-wait{display:block;}
+#person.mood-hungry .eyes-normal,#person.mood-hungry .brows-impatient,#person.mood-hungry .mouth-hungry{display:block;}
+#person.mood-yum .eyes-sparkle,#person.mood-yum .brows-normal,#person.mood-yum .mouth-eat{display:block;}
+#person.mood-happy .eyes-happy,#person.mood-happy .brows-normal,#person.mood-happy .mouth-happy{display:block;}
+#personLean{transition:transform .45s cubic-bezier(.34,1.4,.64,1);}
+#person.lean #personLean{transform:translate(-28px,7px) rotate(-4deg);}
+#personBob{animation:personBob 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%;}
+@keyframes personBob{0%,100%{transform:translateY(0) scaleY(1);}50%{transform:translateY(-5px) scaleY(1.012);}}
+#person.wiggle #personBob{animation:personWiggle .5s ease-in-out 4;}
+@keyframes personWiggle{0%,100%{transform:rotate(0deg) translateY(0);}25%{transform:rotate(-3.2deg) translateY(-5px);}75%{transform:rotate(3.2deg) translateY(-2px);}}
+#person.tummy #personBob{animation:tummyBump .55s ease-in-out 1;}
+@keyframes tummyBump{0%,100%{transform:scale(1,1);}35%{transform:scale(1.06,.94);}70%{transform:scale(.97,1.03);}}
+#person .drool{transform-box:fill-box;transform-origin:top center;animation:droolGrow 1.7s ease-in infinite;}
+@keyframes droolGrow{0%{transform:scaleY(.15);opacity:0;}30%{opacity:1;}100%{transform:scaleY(1.15);opacity:1;}}
+#armGroup{opacity:0;transition:opacity .2s;}
+#armGroup.show{opacity:1;}
+#armGroup.eager #armShake{animation:armShiver .1s linear infinite;}
+@keyframes armShiver{0%,100%{transform:translate(0,0);}25%{transform:translate(-1.6px,1px);}75%{transform:translate(1.6px,-1px);}}
+
+.bubble{opacity:0;pointer-events:none;transition:opacity .15s;}
+.bubble.show{opacity:1;}
+.bubble .bubIn{transform-box:fill-box;transform-origin:50% 100%;}
+.bubble.show .bubIn{animation:bubPop .38s cubic-bezier(.3,1.7,.5,1) both;}
+@keyframes bubPop{0%{transform:scale(.3) rotate(-6deg);opacity:0;}100%{transform:scale(1) rotate(0deg);opacity:1;}}
+
+/* ============ sachets ============ */
+#spoonFree,#sachetFree{opacity:0;}
+#spoonFree.show,#sachetFree.show{opacity:1;}
+#sachetFree .tornOnly,#sachetFree .emptyOnly{display:none;}
+#sachetFree.torn .tornOnly{display:block;}
+#sachetFree.torn #sachetStrip{display:none;}
+#sachetFree.empty .sachetBulk,#sachetFree.empty #labelText{display:none;}
+#sachetFree.empty .emptyOnly{display:block;}
+
+/* ============ title card ============ */
+#titleCard{position:absolute;inset:0;z-index:20;overflow:hidden;background:var(--paper);display:flex;align-items:center;justify-content:center;cursor:default;transition:transform .6s cubic-bezier(.72,0,.28,1),opacity .45s ease;}
+#titleCard.gone{transform:translateY(-106%) rotate(-2deg);opacity:0;pointer-events:none;}
+#titleCard::before{content:"";position:absolute;inset:14px;border:6px solid var(--ink);border-radius:24px;pointer-events:none;z-index:4;}
+.title-rays{position:absolute;left:50%;top:46%;width:2000px;height:2000px;transform:translate(-50%,-50%);background:repeating-conic-gradient(from 0deg,#FFE6AA 0deg 7deg,transparent 7deg 14deg);border-radius:50%;-webkit-mask-image:radial-gradient(circle,#000 0%,rgba(0,0,0,.9) 26%,transparent 58%);mask-image:radial-gradient(circle,#000 0%,rgba(0,0,0,.9) 26%,transparent 58%);animation:raysSpin 90s linear infinite;}
+@keyframes raysSpin{to{transform:translate(-50%,-50%) rotate(360deg);}}
+.title-dots{position:absolute;inset:0;background-image:radial-gradient(#F0CF9B 3px,transparent 3.6px);background-size:20px 20px;-webkit-mask-image:radial-gradient(ellipse at 50% 50%,transparent 34%,#000 82%);mask-image:radial-gradient(ellipse at 50% 50%,transparent 34%,#000 82%);opacity:.9;}
+.title-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;padding-bottom:6px;}
+.title-kicker{background:var(--red);color:#FFF7E6;border:4px solid var(--ink);border-radius:12px;box-shadow:4px 4px 0 var(--ink);padding:5px 20px 7px;font-size:22px;font-weight:900;letter-spacing:3px;transform:rotate(-2deg);margin-bottom:-6px;}
+.title-logo{width:760px;height:250px;display:block;margin-top:-2px;overflow:visible;}
+.title-bowl{width:430px;height:205px;display:block;margin-top:-10px;overflow:visible;}
+.badge{position:absolute;z-index:3;padding:7px 18px 9px;border:4px solid var(--ink);border-radius:999px;box-shadow:4px 4px 0 var(--ink);font-size:22px;font-weight:900;letter-spacing:1px;white-space:nowrap;}
+.badge.b1{left:92px;top:176px;background:var(--mint);transform:rotate(-9deg);}
+.badge.b2{right:82px;top:452px;background:#FFD23F;transform:rotate(7deg);}
+.badge.b3{left:120px;bottom:86px;background:#FFC9BF;transform:rotate(5deg);}
+#startBtn{margin-top:8px;font-family:var(--font);font-weight:900;font-size:36px;letter-spacing:3px;color:#FFF9EC;background:linear-gradient(180deg,#F6635A 0%,#E8433F 55%,#D23330 100%);border:5px solid var(--ink);border-radius:999px;padding:11px 52px 16px;box-shadow:0 8px 0 var(--ink);cursor:pointer;animation:btnWiggle 2.4s ease-in-out infinite;display:flex;align-items:center;gap:12px;}
+#startBtn:hover{animation-play-state:paused;transform:translateY(-3px) rotate(-1.2deg) scale(1.03);}
+#startBtn:active{transform:translateY(5px);box-shadow:0 3px 0 var(--ink);}
+#startBtn svg{width:36px;height:36px;}
+@keyframes btnWiggle{0%,100%{transform:rotate(-1.4deg) scale(1);}50%{transform:rotate(1.2deg) scale(1.035);}}
+.title-foot{margin-top:16px;font-size:17px;font-weight:800;color:#7a6547;letter-spacing:1.5px;}
+
+/* ============ replay panel ============ */
+#replayPanel{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:7;display:none;align-items:center;gap:18px;padding:10px 16px 12px 24px;background:var(--cream);border:5px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);white-space:nowrap;}
+#replayPanel.show{display:flex;animation:instrPop .42s cubic-bezier(.3,1.7,.5,1) both;}
+#replayPanel .rp-text{font-size:25px;font-weight:900;letter-spacing:1px;color:var(--ink);}
+#replayPanel .rp-text b{color:var(--red);}
+.comic-btn{font-family:var(--font);font-weight:900;font-size:23px;letter-spacing:2px;color:#fff;background:var(--red);border:4px solid var(--ink);border-radius:999px;padding:7px 24px 10px;box-shadow:0 5px 0 var(--ink);cursor:pointer;transition:transform .1s,box-shadow .1s;white-space:nowrap;}
+.comic-btn:hover{transform:translateY(-2px) rotate(-1.4deg);}
+.comic-btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink);}
+
+@media (prefers-reduced-motion:reduce){
+  .title-rays{animation:none;}
+}
+
+/* ============ wrong-action wiggle ============ */
+.kettleArt{transform-box:fill-box;transform-origin:50% 100%;}
+#cup.wig{animation:cupWig .42s ease-in-out 1;transform-box:fill-box;transform-origin:50% 100%;}
+@keyframes cupWig{0%,100%{transform:rotate(0deg);}25%{transform:rotate(-2.4deg);}55%{transform:rotate(2.2deg);}80%{transform:rotate(-1.2deg);}}
+#kettle.wig .kettleArt{animation:kettleWig .42s ease-in-out 1;}
+@keyframes kettleWig{0%,100%{transform:rotate(0deg);}25%{transform:rotate(-3.6deg);}55%{transform:rotate(3deg);}80%{transform:rotate(-1.5deg);}}
+#clock.wig #clockShake{animation:clockWig .42s ease-in-out 1;}
+@keyframes clockWig{0%,100%{transform:rotate(0deg);}25%{transform:rotate(-5deg);}55%{transform:rotate(4deg);}80%{transform:rotate(-2deg);}}
+#sachetFree.wig #sachetBody{animation:sachetWig .42s ease-in-out 1;transform-box:fill-box;transform-origin:center;}
+@keyframes sachetWig{0%,100%{transform:rotate(0deg);}30%{transform:rotate(-7deg);}65%{transform:rotate(6deg);}}
+</style>
+</head>
+<body>
+<div id="bg-deco"></div>
+<div id="game" aria-label="吸溜！泡面小游戏">
+<svg id="scene" viewBox="0 0 1200 750" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <!-- patterns -->
+    <pattern id="dotsWall" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(18)">
+      <circle cx="8" cy="8" r="3.1" fill="#F0D1A0"/>
+    </pattern>
+    <pattern id="dotsCounter" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">
+      <circle cx="7" cy="7" r="2.8" fill="#E7A56A"/>
+    </pattern>
+    <!-- gradients -->
+    <linearGradient id="gCup" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FA6E5F"/><stop offset=".45" stop-color="#E8433F"/><stop offset="1" stop-color="#BF2A2B"/>
+    </linearGradient>
+    <linearGradient id="gKettle" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6B9DF8"/><stop offset=".42" stop-color="#2E6BDC"/><stop offset="1" stop-color="#1B45A8"/>
+    </linearGradient>
+    <linearGradient id="gLid" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FAFBFD"/><stop offset=".5" stop-color="#E6EBF2"/><stop offset="1" stop-color="#C3CCD8"/>
+    </linearGradient>
+    <linearGradient id="gLidFlap" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FAFBFD"/><stop offset=".5" stop-color="#E9EEF4"/><stop offset="1" stop-color="#C9D2DD"/>
+    </linearGradient>
+    <radialGradient id="gClockFace" cx=".4" cy=".35" r=".8">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFF1CE"/>
+    </radialGradient>
+    <linearGradient id="gTitle" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFE680"/><stop offset="1" stop-color="#FFC93A"/>
+    </linearGradient>
+
+    <!-- clips -->
+    <clipPath id="cupBodyClip">
+      <path d="M434 486 L468 640 C472 656 492 662 560 662 C628 662 648 656 652 640 L686 486 Z"/>
+    </clipPath>
+    <clipPath id="cupContentClip">
+      <ellipse cx="560" cy="488" rx="110" ry="28.5"/>
+    </clipPath>
+    <clipPath id="cupItemsClip">
+      <ellipse cx="560" cy="488" rx="110" ry="28.5"/>
+      <rect x="458" y="372" width="116" height="120"/>
+    </clipPath>
+    <clipPath id="lidHalfClip">
+      <path d="M560 451 A124 35 0 0 1 684 486 A124 35 0 0 1 560 521 Z"/>
+    </clipPath>
+
+    <!-- reusable art -->
+    <path id="star4" d="M0 -18 Q3.4 -3.4 18 0 Q3.4 3.4 0 18 Q-3.4 3.4 -18 0 Q-3.4 -3.4 0 -18 Z"/>
+
+    <g id="spoonShape">
+      <rect x="-80" y="-8" width="122" height="16" rx="8" fill="#E7ECF4" stroke="#1F2233" stroke-width="6"/>
+      <path d="M-68 -2.5 L24 -2.5" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+      <ellipse cx="64" cy="0" rx="33" ry="21" fill="#F2F5FA" stroke="#1F2233" stroke-width="6"/>
+      <ellipse cx="66" cy="1" rx="19" ry="11" fill="#C6D0E0"/>
+      <path d="M50 -9 A20 11 0 0 1 70 -12" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".9"/>
+      <path d="M-60 0 c-4 -6 -12 -2 -9 4 c2 4 8 6.5 9 7 c1 -0.5 7 -3 9 -7 c3 -6 -5 -10 -9 -4 z" fill="#F25A4F" stroke="#1F2233" stroke-width="3" stroke-linejoin="round"/>
+    </g>
+
+    <g id="sachetMini">
+      <rect x="-68" y="-27" width="11" height="54" rx="3" fill="#3FAE92" stroke="#1F2233" stroke-width="5"/>
+      <rect x="-58" y="-30" width="98" height="60" rx="8" fill="#7FE0C4" stroke="#1F2233" stroke-width="6"/>
+      <ellipse cx="-12" cy="-8" rx="32" ry="13" fill="#BDF4E5" opacity=".85"/>
+      <rect x="-46" y="-21" width="74" height="42" rx="7" fill="#FFF6DC" stroke="#1F2233" stroke-width="4"/>
+      <text x="-9" y="10" text-anchor="middle" font-size="27" font-weight="900" fill="#E8433F">调料</text>
+      <rect x="40" y="-30" width="24" height="60" rx="5" fill="#3FAE92" stroke="#1F2233" stroke-width="6"/>
+      <line x1="41" y1="-26" x2="41" y2="26" stroke="#1F2233" stroke-width="4" stroke-dasharray="5 5"/>
+      <path d="M38 -30 l-7 9 l7 9 z" fill="#FFF3D9" stroke="#1F2233" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M38 30 l-7 -9 l7 -9 z" fill="#FFF3D9" stroke="#1F2233" stroke-width="4" stroke-linejoin="round"/>
+    </g>
+  </defs>
+
+  <!-- ================= BACKGROUND ================= -->
+  <g id="bg">
+    <rect x="0" y="0" width="1200" height="582" fill="#FFF3D9"/>
+    <g id="sunburst"></g>
+    <circle cx="1178" cy="6" r="210" fill="url(#dotsWall)"/>
+    <circle cx="14" cy="566" r="160" fill="url(#dotsWall)"/>
+    <circle cx="420" cy="-40" r="120" fill="url(#dotsWall)" opacity=".6"/>
+
+    <!-- wall shelf with cactus -->
+    <g id="shelf">
+      <g transform="translate(96 316)">
+        <rect x="-66" y="-4" width="132" height="14" rx="6" fill="#E9B37B" stroke="#1F2233" stroke-width="5"/>
+        <g transform="translate(0 -4)">
+          <path d="M-14 -34 C-36 -36 -36 -62 -22 -64" fill="none" stroke="#1F2233" stroke-width="17" stroke-linecap="round"/>
+          <path d="M-14 -34 C-36 -36 -36 -62 -22 -64" fill="none" stroke="#58B69F" stroke-width="8" stroke-linecap="round"/>
+          <path d="M12 -48 C32 -50 32 -72 20 -74" fill="none" stroke="#1F2233" stroke-width="17" stroke-linecap="round"/>
+          <path d="M12 -48 C32 -50 32 -72 20 -74" fill="none" stroke="#58B69F" stroke-width="8" stroke-linecap="round"/>
+          <rect x="-14" y="-86" width="28" height="56" rx="14" fill="#58B69F" stroke="#1F2233" stroke-width="5"/>
+          <circle cx="0" cy="-90" r="7" fill="#FF8FA3" stroke="#1F2233" stroke-width="4"/>
+          <path d="M-26 0 L-20 -30 L20 -30 L26 0 Z" fill="#F25A4F" stroke="#1F2233" stroke-width="5" stroke-linejoin="round"/>
+          <rect x="-28" y="-40" width="56" height="12" rx="5" fill="#FF8D7F" stroke="#1F2233" stroke-width="5"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- wall poster -->
+    <g id="poster" transform="translate(1068 208) rotate(3)">
+      <rect x="-66" y="-96" width="132" height="192" rx="8" fill="#FFFDF5" stroke="#1F2233" stroke-width="6"/>
+      <rect x="-54" y="-84" width="108" height="168" rx="4" fill="none" stroke="#F2C98B" stroke-width="4" stroke-dasharray="8 7"/>
+      <path d="M-36 -22 L36 -22 C34 10 19 24 0 24 C-19 24 -34 10 -36 -22 Z" fill="#E8433F" stroke="#1F2233" stroke-width="5" stroke-linejoin="round"/>
+      <ellipse cx="0" cy="-22" rx="36" ry="10" fill="#FFE27A" stroke="#1F2233" stroke-width="5"/>
+      <path d="M-18 -40 q5 -9 0 -17 M0 -40 q5 -9 0 -17 M18 -40 q5 -9 0 -17" fill="none" stroke="#1F2233" stroke-width="5" stroke-linecap="round"/>
+      <text x="0" y="54" text-anchor="middle" font-size="25" font-weight="900" fill="#E8433F" letter-spacing="2">好好吃面</text>
+      <path d="M-39 58 l3.8 8.4 l9 1.3 l-6.5 6.5 l1.6 9 l-7.9 -4.7 l-7.9 4.7 l1.6 -9 l-6.5 -6.5 l9 -1.3 z" fill="#FFD23F" stroke="#1F2233" stroke-width="3.2" stroke-linejoin="round" transform="rotate(-8 -39 68)"/>
+      <text x="17" y="71" text-anchor="middle" font-size="10.5" font-weight="900" fill="#1F2233" letter-spacing=".3">NOODLE CLUB</text>
+    </g>
+
+    <!-- little comic sparkles on wall -->
+    <g fill="#FFD23F" stroke="#1F2233" stroke-width="4">
+      <use href="#star4" transform="translate(500 92) scale(.62) rotate(12)"/>
+      <use href="#star4" transform="translate(684 136) scale(.42) rotate(-10)"/>
+      <use href="#star4" transform="translate(902 250) scale(.5) rotate(18)"/>
+    </g>
+  </g>
+
+  <!-- ================= PERSON (behind counter) ================= -->
+  <g id="person" transform="translate(800 560)">
+    <g id="personLean">
+      <g id="personBob">
+        <!-- body -->
+        <path d="M-64 -150 C-94 -96 -94 -20 -86 110 L86 110 C94 -20 94 -96 64 -150 C36 -170 -36 -170 -64 -150 Z" fill="#7FE0C4" stroke="#1F2233" stroke-width="8" stroke-linejoin="round"/>
+        <path d="M-30 -158 Q0 -132 30 -158" fill="none" stroke="#1F2233" stroke-width="6" stroke-linecap="round"/>
+        <path d="M-84 -70 C-100 -40 -102 -6 -98 20" fill="none" stroke="#1F2233" stroke-width="6" stroke-linecap="round" opacity=".25"/>
+        <use href="#star4" transform="translate(0 -72) scale(1.15)" fill="#FFF6DC" stroke="#1F2233" stroke-width="4"/>
+        <!-- head -->
+        <g transform="translate(0 -212)">
+          <circle cx="-74" cy="8" r="14" fill="#FFDDBE" stroke="#1F2233" stroke-width="6"/>
+          <circle cx="74" cy="8" r="14" fill="#FFDDBE" stroke="#1F2233" stroke-width="6"/>
+          <circle cx="0" cy="0" r="76" fill="#FFDDBE" stroke="#1F2233" stroke-width="8"/>
+          <!-- hair -->
+          <path d="M-22 -68 C-20 -98 -2 -102 2 -82 C8 -104 28 -100 24 -74" fill="none" stroke="#1F2233" stroke-width="8" stroke-linecap="round"/>
+          <!-- blush -->
+          <ellipse cx="-48" cy="25" rx="15" ry="9" fill="#FF9B9B" opacity=".75"/>
+          <ellipse cx="48" cy="25" rx="15" ry="9" fill="#FF9B9B" opacity=".75"/>
+
+          <!-- eyes: normal -->
+          <g class="eyes eyes-normal">
+            <ellipse cx="-28" cy="-4" rx="15" ry="19" fill="#ffffff" stroke="#1F2233" stroke-width="5"/>
+            <ellipse cx="28" cy="-4" rx="15" ry="19" fill="#ffffff" stroke="#1F2233" stroke-width="5"/>
+            <circle cx="-32" cy="2" r="7.5" fill="#1F2233"/>
+            <circle cx="24" cy="2" r="7.5" fill="#1F2233"/>
+            <circle cx="-35" cy="-2" r="2.6" fill="#ffffff"/>
+            <circle cx="21" cy="-2" r="2.6" fill="#ffffff"/>
+          </g>
+          <!-- eyes: sparkle -->
+          <g class="eyes eyes-sparkle">
+            <use href="#star4" transform="translate(-28 -2) scale(1.25)" fill="#FFD23F" stroke="#1F2233" stroke-width="4"/>
+            <use href="#star4" transform="translate(28 -2) scale(1.25)" fill="#FFD23F" stroke="#1F2233" stroke-width="4"/>
+            <circle cx="-48" cy="-24" r="4.5" fill="#FFD23F" stroke="#1F2233" stroke-width="3"/>
+            <circle cx="46" cy="-26" r="4" fill="#FFD23F" stroke="#1F2233" stroke-width="3"/>
+          </g>
+          <!-- eyes: happy -->
+          <g class="eyes eyes-happy">
+            <path d="M-44 4 Q-28 -18 -12 4" fill="none" stroke="#1F2233" stroke-width="8" stroke-linecap="round"/>
+            <path d="M12 4 Q28 -18 44 4" fill="none" stroke="#1F2233" stroke-width="8" stroke-linecap="round"/>
+          </g>
+          <!-- brows -->
+          <g class="brows brows-normal">
+            <path d="M-44 -32 Q-30 -40 -16 -33" fill="none" stroke="#1F2233" stroke-width="6" stroke-linecap="round"/>
+            <path d="M16 -33 Q30 -40 44 -32" fill="none" stroke="#1F2233" stroke-width="6" stroke-linecap="round"/>
+          </g>
+          <g class="brows brows-impatient">
+            <path d="M-46 -38 L-16 -27" fill="none" stroke="#1F2233" stroke-width="6" stroke-linecap="round"/>
+            <path d="M46 -38 L16 -27" fill="none" stroke="#1F2233" stroke-width="6" stroke-linecap="round"/>
+          </g>
+
+          <!-- mouths -->
+          <g class="mouth mouth-wait">
+            <path d="M-11 38 Q-5.5 33 0 38 Q5.5 43 11 38" fill="none" stroke="#1F2233" stroke-width="6" stroke-linecap="round"/>
+          </g>
+          <g class="mouth mouth-hungry">
+            <ellipse cx="0" cy="40" rx="15" ry="13" fill="#7E2A2A" stroke="#1F2233" stroke-width="5"/>
+            <ellipse cx="0" cy="46" rx="8" ry="5" fill="#FF8E8E"/>
+            <path class="drool" d="M13 44 C22 54 12 66 18 78 C26 70 26 54 20 42 Z" fill="#A9E2FF" stroke="#1F2233" stroke-width="4" stroke-linejoin="round"/>
+          </g>
+          <g class="mouth mouth-eat">
+            <ellipse cx="0" cy="42" rx="21" ry="17" fill="#7E2A2A" stroke="#1F2233" stroke-width="6"/>
+            <path d="M-15 28 Q0 35 15 28 L13 35 Q0 41 -13 35 Z" fill="#ffffff" stroke="#1F2233" stroke-width="3.5" stroke-linejoin="round"/>
+            <ellipse cx="0" cy="50" rx="10" ry="6" fill="#FF8E8E"/>
+          </g>
+          <g class="mouth mouth-happy">
+            <path d="M-27 33 Q0 63 27 33" fill="none" stroke="#1F2233" stroke-width="7" stroke-linecap="round"/>
+            <path d="M8 46 C17 54 6 62 13 75" fill="none" stroke="#1F2233" stroke-width="14" stroke-linecap="round"/>
+            <path d="M8 46 C17 54 6 62 13 75" fill="none" stroke="#FFE27A" stroke-width="8" stroke-linecap="round"/>
+            <path d="M-34 34 l-6 -4 M34 34 l6 -4" fill="none" stroke="#1F2233" stroke-width="5" stroke-linecap="round"/>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+
+  <!-- ================= COUNTER ================= -->
+  <g id="counter">
+    <rect x="0" y="582" width="1200" height="124" fill="#F8C28C"/>
+    <rect x="0" y="582" width="1200" height="20" fill="#EDB179"/>
+    <rect x="0" y="648" width="1200" height="58" fill="url(#dotsCounter)" opacity=".55"/>
+    <line x1="0" y1="582" x2="1200" y2="582" stroke="#1F2233" stroke-width="7"/>
+    <rect x="0" y="706" width="1200" height="44" fill="#6FCBB4"/>
+    <rect x="0" y="706" width="1200" height="9" fill="#93E3CF"/>
+    <line x1="0" y1="706" x2="1200" y2="706" stroke="#1F2233" stroke-width="7"/>
+    <g stroke="#4FAE97" stroke-width="8" stroke-linecap="round">
+      <line x1="70" y1="730" x2="250" y2="730"/>
+      <line x1="950" y1="730" x2="1130" y2="730"/>
+    </g>
+    <g fill="#FFF3D9" opacity=".5">
+      <circle cx="52" cy="742" r="3"/><circle cx="72" cy="742" r="3"/><circle cx="92" cy="742" r="3"/><circle cx="112" cy="742" r="3"/><circle cx="132" cy="742" r="3"/><circle cx="152" cy="742" r="3"/>
+      <circle cx="1052" cy="742" r="3"/><circle cx="1072" cy="742" r="3"/><circle cx="1092" cy="742" r="3"/><circle cx="1112" cy="742" r="3"/><circle cx="1132" cy="742" r="3"/><circle cx="1152" cy="742" r="3"/>
+    </g>
+  </g>
+
+  <!-- ================= STAGE OBJECTS ================= -->
+  <g id="objects">
+    <!-- cup shadow -->
+    <ellipse cx="560" cy="660" rx="118" ry="20" fill="#1F2233" opacity=".15"/>
+
+    <!-- ============ CUP ============ -->
+    <g id="cup">
+      <!-- body -->
+      <path d="M434 486 L468 640 C472 656 492 662 560 662 C628 662 648 656 652 640 L686 486 Z" fill="url(#gCup)" stroke="#1F2233" stroke-width="7" stroke-linejoin="round"/>
+      <g clip-path="url(#cupBodyClip)">
+        <path d="M636 486 C650 560 640 636 618 668 L710 668 L710 480 Z" fill="#000000" opacity=".13"/>
+        <path d="M458 500 C466 558 474 606 490 646 L514 650 C498 608 490 558 484 500 Z" fill="#ffffff" opacity=".33"/>
+        <rect x="420" y="560" width="280" height="48" fill="#FFF3D9"/>
+        <line x1="420" y1="560" x2="700" y2="560" stroke="#1F2233" stroke-width="6"/>
+        <line x1="420" y1="608" x2="700" y2="608" stroke="#1F2233" stroke-width="6"/>
+        <text x="560" y="597" text-anchor="middle" font-size="31" font-weight="900" fill="#E8433F" letter-spacing="5">好好吃面</text>
+        <use href="#star4" transform="translate(470 582) scale(.52)" fill="#FFD23F" stroke="#1F2233" stroke-width="4"/>
+        <use href="#star4" transform="translate(652 582) scale(.52)" fill="#58B69F" stroke="#1F2233" stroke-width="4"/>
+        <path d="M470 622 C500 636 600 640 652 620" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".25"/>
+      </g>
+
+      <!-- opening / interior -->
+      <ellipse cx="560" cy="488" rx="110" ry="28.5" fill="#FFF6E3" stroke="#1F2233" stroke-width="5"/>
+      <g clip-path="url(#cupContentClip)">
+        <rect x="430" y="450" width="260" height="90" fill="#F1D9B5"/>
+        <path d="M452 490 C470 466 510 458 560 458 C610 458 650 466 668 490 L668 478 L452 478 Z" fill="#D8B98E" opacity=".85"/>
+        <path d="M448 486 C462 510 492 525 520 529 L508 540 L440 540 Z" fill="#E0C39B" opacity=".8"/>
+        <!-- seasoning pile at the bottom of the mouth -->
+        <g id="powderPile" opacity="0">
+          <ellipse cx="560" cy="509" rx="56" ry="10" fill="#C97B2E" stroke="#1F2233" stroke-width="4"/>
+          <ellipse cx="547" cy="505" rx="24" ry="4.5" fill="#E09A4A"/>
+          <circle cx="588" cy="506" r="3.6" fill="#9C5A1E"/><circle cx="530" cy="509" r="3.2" fill="#9C5A1E"/><circle cx="566" cy="512" r="2.8" fill="#E9B06A"/>
+        </g>
+        <!-- water / soup (fills the mouth) -->
+        <rect id="waterRect" x="440" y="517" width="240" height="70" fill="#5FBFEF" opacity="0"/>
+        <ellipse id="waterTop" cx="560" cy="517" rx="58" ry="15" fill="#8AD6F8" opacity="0"/>
+        <ellipse id="waterHi" cx="540" cy="519" rx="21" ry="4" fill="#D6F2FF" opacity="0"/>
+        <!-- noodles floating when full -->
+        <g id="noodlesInCup" opacity="0" fill="none" stroke-linecap="round">
+          <g stroke="#1F2233" stroke-width="14">
+            <path d="M486 503 q12 -13 24 0 t24 0 t24 0 t24 0 t24 0 t24 0"/>
+            <path d="M504 512 q11 -10 22 0 t22 0 t22 0 t22 0 t22 0"/>
+            <path d="M522 497 q10 -8 20 0 t20 0 t20 0 t20 0"/>
+          </g>
+          <g stroke="#FFE27A" stroke-width="8">
+            <path d="M486 503 q12 -13 24 0 t24 0 t24 0 t24 0 t24 0 t24 0"/>
+            <path d="M504 512 q11 -10 22 0 t22 0 t22 0 t22 0 t22 0"/>
+            <path d="M522 497 q10 -8 20 0 t20 0 t20 0 t20 0"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- items inside the cup (revealed when lid opens; clipped to the mouth + the space above it) -->
+      <g id="cupItems" clip-path="url(#cupItemsClip)">
+        <g transform="translate(488 506) rotate(77)"><use href="#spoonShape"/></g>
+        <g transform="translate(542 456) rotate(-68) scale(.8)"><use href="#sachetMini"/></g>
+      </g>
+
+      <!-- rim -->
+      <ellipse cx="560" cy="486" rx="126" ry="36" fill="none" stroke="#1F2233" stroke-width="18"/>
+      <ellipse cx="560" cy="486" rx="126" ry="36" fill="none" stroke="#F25A4F" stroke-width="10"/>
+      <path d="M448 470 A124 35 0 0 1 500 456" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+
+      <!-- lid: right half (stays sealed until the finale) -->
+      <g id="lidRight">
+        <g class="lidArt">
+          <path d="M560 451 A124 35 0 0 1 684 486 A124 35 0 0 1 560 521 Z" fill="url(#gLid)" stroke="#1F2233" stroke-width="6" stroke-linejoin="round"/>
+          <g clip-path="url(#lidHalfClip)">
+            <path d="M596 444 L622 444 L592 530 L566 530 Z" fill="#FFF3D9" opacity=".9"/>
+            <path d="M560 504 L692 468" fill="none" stroke="#E8433F" stroke-width="9"/>
+            <path d="M560 516 L692 480" fill="none" stroke="#E8433F" stroke-width="4" opacity=".7"/>
+            <use href="#star4" transform="translate(642 500) scale(.44)" fill="#FFD23F" stroke="#1F2233" stroke-width="4"/>
+            <use href="#star4" transform="translate(588 470) scale(.3)" fill="#58B69F" stroke="#1F2233" stroke-width="4"/>
+          </g>
+          <path d="M576 462 A112 30 0 0 1 626 458" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+        </g>
+      </g>
+
+      <!-- lid: torn left half (drawn in right-half coords, mirrored by JS) -->
+      <g id="lidFlap">
+        <g class="lidArt">
+          <path d="M560 451 A124 35 0 0 1 684 486 A124 35 0 0 1 560 521 Z" fill="url(#gLidFlap)" stroke="#1F2233" stroke-width="6" stroke-linejoin="round"/>
+          <g clip-path="url(#lidHalfClip)">
+            <path d="M612 444 L648 444 L638 530 L602 530 Z" fill="#E8433F" opacity=".85"/>
+            <path d="M560 508 L692 474" fill="none" stroke="#FFF3D9" stroke-width="8"/>
+            <use href="#star4" transform="translate(596 486) scale(.5)" fill="#FFD23F" stroke="#1F2233" stroke-width="4"/>
+          </g>
+          <path d="M576 462 A112 30 0 0 1 626 458" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+          <!-- pull tab on the free edge -->
+          <g transform="rotate(9 600 524)">
+            <rect x="580" y="512" width="42" height="21" rx="10" fill="#FFD23F" stroke="#1F2233" stroke-width="5"/>
+            <circle cx="601" cy="522.5" r="4" fill="#1F2233"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- tear guide -->
+      <line id="tearLine" x1="560" y1="442" x2="560" y2="536" stroke="#E8433F" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 10"/>
+
+      <!-- steam rising from the sealed cup -->
+      <g id="cupSteam">
+        <g transform="translate(462 462)"><g class="steam-puff" style="--d:0s;--dx:-16px"><circle cx="0" cy="0" r="17" fill="#ffffff"/><circle cx="11" cy="-10" r="12" fill="#ffffff"/></g></g>
+        <g transform="translate(662 458)"><g class="steam-puff" style="--d:.9s;--dx:14px"><circle cx="0" cy="0" r="15" fill="#ffffff"/><circle cx="-10" cy="-9" r="11" fill="#ffffff"/></g></g>
+        <g transform="translate(560 444)"><g class="steam-puff" style="--d:1.7s;--dx:-4px"><circle cx="0" cy="0" r="19" fill="#ffffff"/><circle cx="12" cy="-12" r="13" fill="#ffffff"/></g></g>
+      </g>
+    </g>
+
+    <!-- ============ ALARM CLOCK ============ -->
+    <g id="clock">
+      <ellipse cx="1002" cy="594" rx="84" ry="14" fill="#1F2233" opacity=".15"/>
+      <g transform="translate(1002 502)">
+        <g id="clockShake">
+          <!-- legs -->
+          <path d="M-42 56 L-64 90" fill="none" stroke="#1F2233" stroke-width="11" stroke-linecap="round"/>
+          <path d="M42 56 L64 90" fill="none" stroke="#1F2233" stroke-width="11" stroke-linecap="round"/>
+          <circle cx="-64" cy="91" r="9" fill="#FFC53D" stroke="#1F2233" stroke-width="5"/>
+          <circle cx="64" cy="91" r="9" fill="#FFC53D" stroke="#1F2233" stroke-width="5"/>
+          <!-- hammer & bells -->
+          <path d="M0 -62 L0 -88" fill="none" stroke="#1F2233" stroke-width="9" stroke-linecap="round"/>
+          <circle cx="0" cy="-94" r="9" fill="#F25A4F" stroke="#1F2233" stroke-width="5"/>
+          <g id="bellL">
+            <circle cx="-42" cy="-60" r="25" fill="#FFD23F" stroke="#1F2233" stroke-width="6"/>
+            <path d="M-54 -68 A16 16 0 0 1 -36 -76" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+          </g>
+          <g id="bellR">
+            <circle cx="42" cy="-60" r="25" fill="#FFD23F" stroke="#1F2233" stroke-width="6"/>
+            <path d="M30 -68 A16 16 0 0 1 48 -76" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+          </g>
+          <!-- body -->
+          <circle cx="0" cy="0" r="66" fill="#FFC53D" stroke="#1F2233" stroke-width="8"/>
+          <circle cx="0" cy="0" r="52" fill="url(#gClockFace)" stroke="#1F2233" stroke-width="6"/>
+          <g stroke="#1F2233" stroke-width="5" stroke-linecap="round">
+            <path d="M0 -46 L0 -40"/><path d="M0 46 L0 40"/>
+          </g>
+          <text id="clockDigits" x="0" y="13" text-anchor="middle" font-size="34" font-weight="900" fill="#1F2233">3:00</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- ============ FREE ITEMS ON COUNTER ============ -->
+    <g id="spoonFree"><use href="#spoonShape"/></g>
+
+    <g id="sachetFree">
+      <g id="sachetBody">
+        <rect x="-68" y="-27" width="11" height="54" rx="3" fill="#3FAE92" stroke="#1F2233" stroke-width="5"/>
+        <rect x="-58" y="-30" width="98" height="60" rx="8" fill="#7FE0C4" stroke="#1F2233" stroke-width="6"/>
+        <g class="sachetBulk">
+          <ellipse cx="-12" cy="-8" rx="32" ry="13" fill="#BDF4E5" opacity=".85"/>
+          <ellipse cx="-26" cy="12" rx="14" ry="6" fill="#BDF4E5" opacity=".6"/>
+        </g>
+        <rect x="-46" y="-21" width="74" height="42" rx="7" fill="#FFF6DC" stroke="#1F2233" stroke-width="4"/>
+        <text id="labelText" x="-9" y="10" text-anchor="middle" font-size="27" font-weight="900" fill="#E8433F">调料</text>
+        <text class="emptyOnly" x="-9" y="11" text-anchor="middle" font-size="28" font-weight="900" fill="#7A8A86">空</text>
+        <path d="M38 -30 l-7 9 l7 9 z" fill="#FFF3D9" stroke="#1F2233" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M38 30 l-7 -9 l7 -9 z" fill="#FFF3D9" stroke="#1F2233" stroke-width="4" stroke-linejoin="round"/>
+        <g class="tornOnly">
+          <ellipse cx="41" cy="0" rx="9" ry="25" fill="#8B5A2B" stroke="#1F2233" stroke-width="5"/>
+        </g>
+      </g>
+      <g id="sachetStrip">
+        <rect x="40" y="-30" width="24" height="60" rx="5" fill="#3FAE92" stroke="#1F2233" stroke-width="6"/>
+        <line x1="48" y1="-26" x2="48" y2="26" stroke="#2E8F77" stroke-width="3" stroke-dasharray="4 5" opacity=".7"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- ================= FOREGROUND ================= -->
+  <g id="fg">
+    <g id="kettleShadow"><ellipse cx="212" cy="654" rx="122" ry="20" fill="#1F2233" opacity=".15"/></g>
+
+    <!-- water stream -->
+    <g id="stream">
+      <path d="M0 0 C5 24 -4 48 2 74" fill="none" stroke="#1F2233" stroke-width="21" stroke-linecap="round" opacity=".9"/>
+      <path d="M0 0 C5 24 -4 48 2 74" fill="none" stroke="#86D6FA" stroke-width="13" stroke-linecap="round"/>
+      <path d="M0 4 C4 24 -2 44 2 64" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+      <circle class="drop d1" cx="12" cy="56" r="6" fill="#86D6FA" stroke="#1F2233" stroke-width="3"/>
+      <circle class="drop d2" cx="-11" cy="48" r="5" fill="#BDEBFF" stroke="#1F2233" stroke-width="3"/>
+      <circle class="drop d3" cx="5" cy="64" r="4.5" fill="#86D6FA" stroke="#1F2233" stroke-width="3"/>
+    </g>
+
+    <!-- kettle -->
+    <g id="kettle" transform="translate(212 650)">
+      <g id="kettleTilt">
+        <g class="kettleArt">
+          <!-- handle -->
+          <path d="M-76 -148 C-170 -166 -178 -54 -100 -28" fill="none" stroke="#1F2233" stroke-width="27" stroke-linecap="round"/>
+          <path d="M-76 -148 C-170 -166 -178 -54 -100 -28" fill="none" stroke="#FFD23F" stroke-width="14" stroke-linecap="round"/>
+          <!-- spout -->
+          <path d="M78 -78 C116 -92 140 -118 146 -160 L172 -152 C164 -98 132 -60 94 -36 Z" fill="#3D7BEA" stroke="#1F2233" stroke-width="7" stroke-linejoin="round"/>
+          <ellipse cx="160" cy="-158" rx="15" ry="6" transform="rotate(-18 160 -158)" fill="#163E99" stroke="#1F2233" stroke-width="5"/>
+          <!-- body -->
+          <path d="M-92 2 C-118 -40 -114 -142 -80 -168 C-40 -189 40 -189 80 -168 C114 -142 118 -40 92 2 C50 16 -50 16 -92 2 Z" fill="url(#gKettle)" stroke="#1F2233" stroke-width="7" stroke-linejoin="round"/>
+          <!-- highlights -->
+          <path d="M-76 -152 C-96 -112 -96 -44 -74 -6 L-50 -2 C-68 -44 -68 -110 -50 -160 Z" fill="#A9C8FF" opacity=".75"/>
+          <path d="M82 -160 C102 -112 100 -36 82 0 L96 -1 C116 -38 116 -114 96 -162 Z" fill="#123A94" opacity=".38"/>
+          <path d="M-30 -44 q-6 14 0 28" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".35"/>
+          <!-- lid + knob -->
+          <ellipse cx="0" cy="-172" rx="64" ry="18" fill="#1F4FB8" stroke="#1F2233" stroke-width="6"/>
+          <rect x="-9" y="-196" width="18" height="18" rx="5" fill="#1F2233"/>
+          <circle cx="0" cy="-202" r="15" fill="#FFC53D" stroke="#1F2233" stroke-width="6"/>
+          <circle cx="-5" cy="-207" r="4" fill="#ffffff" opacity=".85"/>
+        </g>
+      </g>
+      <!-- steam from spout at home position -->
+      <g id="kettleSteam" transform="translate(166 -172)">
+        <g transform="translate(0 0)"><g class="steam-puff" style="--d:0s;--dx:10px"><circle cx="0" cy="0" r="15" fill="#ffffff"/><circle cx="10" cy="-10" r="11" fill="#ffffff"/></g></g>
+        <g transform="translate(8 -6)"><g class="steam-puff" style="--d:.55s;--dx:-8px"><circle cx="0" cy="0" r="19" fill="#ffffff"/><circle cx="-11" cy="-11" r="13" fill="#ffffff"/></g></g>
+        <g transform="translate(-4 2)"><g class="steam-puff" style="--d:1.1s;--dx:16px"><circle cx="0" cy="0" r="13" fill="#ffffff"/><circle cx="9" cy="-8" r="10" fill="#ffffff"/></g></g>
+        <g transform="translate(4 -2)"><g class="steam-puff" style="--d:1.7s;--dx:-14px"><circle cx="0" cy="0" r="17" fill="#ffffff"/><circle cx="-10" cy="-12" r="12" fill="#ffffff"/></g></g>
+      </g>
+    </g>
+
+    <!-- steam plume from the opened cup (finale) -->
+    <g id="plumeSteam">
+      <g transform="translate(492 452)"><g class="steam-puff" style="--d:0s;--dx:-20px"><circle cx="0" cy="0" r="24" fill="#ffffff"/><circle cx="16" cy="-14" r="17" fill="#ffffff"/></g></g>
+      <g transform="translate(636 448)"><g class="steam-puff" style="--d:.4s;--dx:22px"><circle cx="0" cy="0" r="22" fill="#ffffff"/><circle cx="-14" cy="-12" r="16" fill="#ffffff"/></g></g>
+      <g transform="translate(560 438)"><g class="steam-puff" style="--d:.8s;--dx:-6px"><circle cx="0" cy="0" r="27" fill="#ffffff"/><circle cx="18" cy="-16" r="19" fill="#ffffff"/></g></g>
+      <g transform="translate(520 446)"><g class="steam-puff" style="--d:1.2s;--dx:12px"><circle cx="0" cy="0" r="20" fill="#ffffff"/><circle cx="-12" cy="-12" r="15" fill="#ffffff"/></g></g>
+      <g transform="translate(606 440)"><g class="steam-puff" style="--d:1.6s;--dx:-16px"><circle cx="0" cy="0" r="23" fill="#ffffff"/><circle cx="14" cy="-14" r="16" fill="#ffffff"/></g></g>
+    </g>
+
+    <!-- slurp noodles (driven by JS) -->
+    <g id="slurpNoodles" opacity="0" fill="none" stroke-linecap="round">
+      <path id="sn1i" stroke="#1F2233" stroke-width="13"/>
+      <path id="sn2i" stroke="#1F2233" stroke-width="13"/>
+      <path id="sn3i" stroke="#1F2233" stroke-width="13"/>
+      <path id="sn1" stroke="#FFE27A" stroke-width="7.5"/>
+      <path id="sn2" stroke="#FFE27A" stroke-width="7.5"/>
+      <path id="sn3" stroke="#FFE27A" stroke-width="7.5"/>
+    </g>
+
+    <!-- person's arm + spoon (step 4) -->
+    <g id="armGroup">
+      <g id="restHand">
+        <path d="M856 566 C880 560 892 574 890 594 C888 610 862 614 846 602 Z" fill="#7FE0C4" stroke="#1F2233" stroke-width="7" stroke-linejoin="round"/>
+        <ellipse cx="858" cy="594" rx="23" ry="17" fill="#FFDDBE" stroke="#1F2233" stroke-width="6"/>
+        <path d="M846 588 q-6 6 0 12 M855 606 q6 4 12 1" fill="none" stroke="#1F2233" stroke-width="4" stroke-linecap="round"/>
+      </g>
+      <g id="armShake">
+        <path id="armInk" d="" fill="none" stroke="#1F2233" stroke-width="36" stroke-linecap="round"/>
+        <path id="armFill" d="" fill="none" stroke="#7FE0C4" stroke-width="24" stroke-linecap="round"/>
+        <g id="spoonEat"><use href="#spoonShape"/></g>
+        <circle id="hand" cx="0" cy="0" r="17" fill="#FFDDBE" stroke="#1F2233" stroke-width="6"/>
+      </g>
+    </g>
+
+    <!-- fx layer: bubbles, hint, bursts -->
+    <g id="fxLayer">
+      <g id="bubbleGrowl" class="bubble" transform="translate(636 372)">
+        <g class="bubIn">
+          <path d="M-86 -34 C-86 -58 86 -58 86 -34 C86 -10 -26 -12 -40 14 C-44 -8 -86 -10 -86 -34 Z" fill="#FFFDF5" stroke="#1F2233" stroke-width="6" stroke-linejoin="round"/>
+          <text x="0" y="-24" text-anchor="middle" font-size="29" font-weight="900" fill="#1F2233" letter-spacing="2">咕噜噜…</text>
+        </g>
+      </g>
+      <g id="bubbleSniff" class="bubble" transform="translate(936 330)">
+        <g class="bubIn">
+          <path d="M-74 -32 C-74 -56 74 -56 74 -32 C74 -8 22 -12 8 12 C4 -10 -74 -10 -74 -32 Z" fill="#FFFDF5" stroke="#1F2233" stroke-width="6" stroke-linejoin="round"/>
+          <text x="0" y="-22" text-anchor="middle" font-size="29" font-weight="900" fill="#1F2233" letter-spacing="2">好香…</text>
+        </g>
+      </g>
+      <g id="hint">
+        <circle id="hintRing" cx="0" cy="0" r="66" fill="none" stroke="#FFD23F" stroke-width="8" stroke-linecap="round" stroke-dasharray="20 15"/>
+        <g transform="translate(104 -104) rotate(140)">
+          <g class="hintBob">
+            <path d="M0 -13 L56 -13 L56 -31 L104 0 L56 31 L56 13 L0 13 Z" fill="#FFD23F" stroke="#1F2233" stroke-width="6" stroke-linejoin="round"/>
+          </g>
+        </g>
+      </g>
+      <g id="fxBursts"></g>
+    </g>
+  </g>
+</svg>
+  <!-- ================= UI OVERLAY ================= -->
+  <div id="stepStrip">第 <b>1</b> 步 / 共 4 步 · 准备中</div>
+  <div id="instr">看看就好，别动手~</div>
+
+  <button id="muteBtn" aria-label="声音开关" title="声音开关">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M4.5 12 L9.5 12 L16.5 6 L16.5 26 L9.5 20 L4.5 20 Z" fill="#FFD23F" stroke="#1F2233" stroke-width="3" stroke-linejoin="round"/>
+      <g class="waves" fill="none" stroke="#1F2233" stroke-width="3" stroke-linecap="round">
+        <path d="M20.5 11 Q24.5 16 20.5 21"/>
+        <path d="M24.5 8 Q30.5 16 24.5 24"/>
+      </g>
+      <g class="slash">
+        <path d="M20.5 11 L29 23 M29 11 L20.5 23" fill="none" stroke="#E8433F" stroke-width="3.8" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </button>
+
+  <div id="replayPanel">
+    <span class="rp-text">吸溜~！<b>一滴都不剩！</b></span>
+    <button id="againBtn" class="comic-btn">再来一碗！</button>
+  </div>
+
+  <!-- ================= TITLE CARD ================= -->
+  <div id="titleCard">
+    <div class="title-rays"></div>
+    <div class="title-dots"></div>
+    <div class="badge b1">只用触摸板！</div>
+    <div class="badge b2">0 失败 · 0 压力</div>
+    <div class="badge b3">建议打开声音</div>
+    <div class="title-inner">
+      <div class="title-kicker">一碗泡面的史诗（大概）</div>
+      <svg class="title-logo" viewBox="0 0 760 250" aria-hidden="true">
+        <defs>
+          <linearGradient id="gTitle2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#FFE989"/><stop offset="1" stop-color="#FFC632"/>
+          </linearGradient>
+        </defs>
+        <g transform="rotate(-5 380 130)">
+          <text x="394" y="188" text-anchor="middle" font-size="196" font-weight="900" letter-spacing="6" fill="#1F2233" stroke="#1F2233" stroke-width="30" stroke-linejoin="round">吸溜!</text>
+          <text x="380" y="176" text-anchor="middle" font-size="196" font-weight="900" letter-spacing="6" fill="url(#gTitle2)" stroke="#1F2233" stroke-width="22" stroke-linejoin="round" paint-order="stroke fill">吸溜<tspan fill="#F25A4F">!</tspan></text>
+          <path d="M196 78 Q214 58 240 52" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" opacity=".85"/>
+          <path d="M300 52 Q310 46 322 44" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity=".85"/>
+        </g>
+        <g transform="translate(682 66) rotate(9)">
+          <circle cx="0" cy="0" r="47" fill="#F25A4F" stroke="#1F2233" stroke-width="6"/>
+          <circle cx="0" cy="0" r="37" fill="none" stroke="#FFF3D9" stroke-width="3.5" stroke-dasharray="7 6"/>
+          <text x="0" y="-3" text-anchor="middle" font-size="24" font-weight="900" fill="#FFF6DC">3 分钟</text>
+          <text x="0" y="23" text-anchor="middle" font-size="22" font-weight="900" fill="#FFE27A">搞定!</text>
+        </g>
+      </svg>
+
+      <svg class="title-bowl" viewBox="0 0 460 215" aria-hidden="true">
+        <defs>
+          <linearGradient id="gTitleBowl" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#FA6E5F"/><stop offset=".45" stop-color="#E8433F"/><stop offset="1" stop-color="#BF2A2B"/>
+          </linearGradient>
+          <clipPath id="tbClip">
+            <path d="M75 96 L100 170 C104 186 122 192 215 192 C308 192 326 186 330 170 L355 96 Z"/>
+          </clipPath>
+          <clipPath id="tbInClip">
+            <ellipse cx="215" cy="98" rx="122" ry="23"/>
+          </clipPath>
+        </defs>
+        <ellipse cx="215" cy="196" rx="152" ry="13" fill="#1F2233" opacity=".13"/>
+
+        <!-- steam curls -->
+        <g fill="none" stroke-linecap="round">
+          <g stroke="#1F2233" stroke-width="14">
+            <path d="M132 78 C108 52 152 36 132 8"/>
+            <path d="M296 64 C274 42 314 24 296 -2"/>
+            <path d="M232 58 C214 38 248 24 232 2"/>
+          </g>
+          <g stroke="#FFFFFF" stroke-width="8">
+            <path d="M132 78 C108 52 152 36 132 8"/>
+            <path d="M296 64 C274 42 314 24 296 -2"/>
+            <path d="M232 58 C214 38 248 24 232 2"/>
+          </g>
+        </g>
+
+        <!-- bowl body -->
+        <path d="M75 96 L100 170 C104 186 122 192 215 192 C308 192 326 186 330 170 L355 96 Z" fill="url(#gTitleBowl)" stroke="#1F2233" stroke-width="7" stroke-linejoin="round"/>
+        <g clip-path="url(#tbClip)">
+          <path d="M318 90 C334 130 326 168 306 198 L380 198 L380 88 Z" fill="#000000" opacity=".13"/>
+          <path d="M92 104 C98 136 106 162 118 186 L142 188 C128 160 120 132 114 104 Z" fill="#ffffff" opacity=".33"/>
+          <rect x="60" y="136" width="310" height="36" fill="#FFF3D9"/>
+          <line x1="60" y1="136" x2="370" y2="136" stroke="#1F2233" stroke-width="6"/>
+          <line x1="60" y1="172" x2="370" y2="172" stroke="#1F2233" stroke-width="6"/>
+          <text x="215" y="164" text-anchor="middle" font-size="26" font-weight="900" fill="#E8433F" letter-spacing="6">好好吃面</text>
+          <path d="M120 113 l7 15 l16 2 l-12 11 l3 16 l-14 -8 l-14 8 l3 -16 l-12 -11 l16 -2 z" fill="#FFD23F" stroke="#1F2233" stroke-width="4" stroke-linejoin="round" transform="rotate(-10 123 125)"/>
+          <path d="M308 113 l7 15 l16 2 l-12 11 l3 16 l-14 -8 l-14 8 l3 -16 l-12 -11 l16 -2 z" fill="#FFD23F" stroke="#1F2233" stroke-width="4" stroke-linejoin="round" transform="rotate(10 310 125)"/>
+        </g>
+
+        <!-- opening and soup -->
+        <ellipse cx="215" cy="96" rx="140" ry="30" fill="#F25A4F" stroke="#1F2233" stroke-width="7"/>
+        <ellipse cx="215" cy="98" rx="122" ry="23" fill="#FFE9B8" stroke="#1F2233" stroke-width="5"/>
+        <g clip-path="url(#tbInClip)">
+          <ellipse cx="215" cy="112" rx="112" ry="19" fill="#F2B86A"/>
+          <g fill="none" stroke-linecap="round">
+            <path d="M112 106 q11 -12 22 0 t22 0 t22 0 t22 0 t22 0 t22 0 t22 0 t22 0" stroke="#1F2233" stroke-width="12"/>
+            <path d="M112 106 q11 -12 22 0 t22 0 t22 0 t22 0 t22 0 t22 0 t22 0 t22 0" stroke="#FFE27A" stroke-width="7"/>
+            <path d="M150 118 q10 -11 20 0 t20 0 t20 0 t20 0 t20 0 t20 0" stroke="#1F2233" stroke-width="12"/>
+            <path d="M150 118 q10 -11 20 0 t20 0 t20 0 t20 0 t20 0 t20 0" stroke="#FFE27A" stroke-width="7"/>
+          </g>
+        </g>
+
+        <!-- lifted noodles + spoon -->
+        <g fill="none" stroke-linecap="round">
+          <g stroke="#1F2233" stroke-width="14">
+            <path d="M226 100 C258 70 282 112 314 84 C328 72 336 76 344 82"/>
+            <path d="M242 104 C270 86 290 122 318 98 C330 88 338 88 346 88"/>
+            <path d="M214 104 C250 88 268 122 300 100 C320 88 332 96 344 94"/>
+          </g>
+          <g stroke="#FFE27A" stroke-width="8">
+            <path d="M226 100 C258 70 282 112 314 84 C328 72 336 76 344 82"/>
+            <path d="M242 104 C270 86 290 122 318 98 C330 88 338 88 346 88"/>
+            <path d="M214 104 C250 88 268 122 300 100 C320 88 332 96 344 94"/>
+          </g>
+        </g>
+        <use href="#spoonShape" transform="translate(398 40) rotate(143) scale(0.92)"/>
+
+        <!-- sparkles -->
+        <g fill="#FFD23F" stroke="#1F2233" stroke-width="4">
+          <use href="#star4" transform="translate(58 56) scale(.62) rotate(-10)"/>
+          <use href="#star4" transform="translate(398 150) scale(.7) rotate(14)"/>
+          <use href="#star4" transform="translate(44 150) scale(.4) rotate(8)"/>
+        </g>
+      </svg>
+
+      <button id="startBtn">
+        <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="#FFD23F" stroke="#1F2233" stroke-width="4"/><path d="M14 11 L25 18 L14 25 Z" fill="#1F2233"/></svg>
+        开始泡面！
+      </button>
+      <div class="title-foot">第 1 步不用你动手 · 后面拖一拖、点一点就行</div>
+    </div>
+  </div>
+</div>
+<script>
+/* ============================================================
+   Snd — everything is synthesized with WebAudio, no audio files.
+   ============================================================ */
+const Snd = (() => {
+  let ctx = null, master = null, sfxBus = null, musicBus = null, noiseBuf = null;
+  let muted = false;
+  try { muted = localStorage.getItem('slurp-muted') === '1'; } catch (e) {}
+  let musicTimer = null, musicStep = 0, nextNote = 0, musicOn = false, duck = 1;
+  const MUSIC_VOL = 0.5;
+  let pour = null;
+
+  const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+  const rnd = (a, b) => a + Math.random() * (b - a);
+
+  function makeNoise() {
+    const len = Math.floor(ctx.sampleRate * 1.2);
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    return buf;
+  }
+
+  function ensure() {
+    if (ctx) return ctx;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    try { ctx = new AC(); } catch (e) { return null; }
+    master = ctx.createGain();
+    master.gain.value = muted ? 0 : 0.8;
+    master.connect(ctx.destination);
+    sfxBus = ctx.createGain(); sfxBus.gain.value = 0.9; sfxBus.connect(master);
+    musicBus = ctx.createGain(); musicBus.gain.value = 0.0001; musicBus.connect(master);
+    noiseBuf = makeNoise();
+    return ctx;
+  }
+
+  function init() {
+    if (!ensure()) return;
+    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+    if (!musicOn) {
+      musicOn = true; musicStep = 0;
+      nextNote = ctx.currentTime + 0.2;
+      musicBus.gain.setTargetAtTime(MUSIC_VOL * duck, ctx.currentTime, 0.5);
+      musicTimer = setInterval(schedule, 30);
+    }
+  }
+
+  /* ---------- tiny synth helpers ---------- */
+  function tone(o) {
+    if (!ctx) return;
+    const { f, f2 = null, type = 'sine', dur = 0.15, vol = 0.2, when = 0, attack = 0.006, bus = sfxBus } = o;
+    const t0 = ctx.currentTime + when;
+    const osc = ctx.createOscillator();
+    osc.type = type;
+    osc.frequency.setValueAtTime(f, t0);
+    if (f2) osc.frequency.exponentialRampToValueAtTime(Math.max(20, f2), t0 + dur);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(vol, t0 + attack);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    osc.connect(g); g.connect(bus);
+    osc.start(t0); osc.stop(t0 + dur + 0.06);
+  }
+
+  function noiseHit(o) {
+    if (!ctx) return;
+    const { dur = 0.2, vol = 0.2, f = 1200, f2 = null, q = 1, type = 'bandpass', when = 0, attack = 0.005, bus = sfxBus } = o;
+    const t0 = ctx.currentTime + when;
+    const src = ctx.createBufferSource();
+    src.buffer = noiseBuf; src.loop = true;
+    const flt = ctx.createBiquadFilter();
+    flt.type = type;
+    flt.frequency.setValueAtTime(f, t0);
+    flt.Q.value = q;
+    if (f2) flt.frequency.exponentialRampToValueAtTime(Math.max(30, f2), t0 + dur);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(vol, t0 + attack);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    src.connect(flt); flt.connect(g); g.connect(bus);
+    src.start(t0, Math.random() * 0.5);
+    src.stop(t0 + dur + 0.06);
+  }
+
+  /* ---------- goofy background tune ---------- */
+  const MEL = [
+    76, 79, 84, 79, 76, 79, 81, 79,
+    77, 81, 84, 81, 77, 81, 79, 76,
+    74, 77, 81, 77, 74, 77, 79, 83,
+    84, 79, 76, 79, 72, 76, 79, 84
+  ];
+  const BASS_ROOT = [48, 53, 50, 48];
+  const BASS_FIFTH = [55, 60, 57, 55];
+  const STEP_DUR = 60 / 126 / 2; // eighth notes at 126 bpm
+
+  function schedule() {
+    if (!ctx || !musicOn) return;
+    if (nextNote < ctx.currentTime - 0.25) nextNote = ctx.currentTime + 0.06;
+    let guard = 0;
+    while (nextNote < ctx.currentTime + 0.14 && guard++ < 8) {
+      playStep(musicStep, nextNote);
+      nextNote += STEP_DUR;
+      musicStep = (musicStep + 1) % 32;
+    }
+  }
+
+  function playStep(step, t) {
+    const when = Math.max(0, t - ctx.currentTime);
+    const n = MEL[step];
+    if (n) {
+      const f = mtof(n);
+      tone({ f, dur: 0.24, vol: 0.075, type: 'triangle', when, bus: musicBus, attack: 0.004 });
+      tone({ f: f * 2, dur: 0.14, vol: 0.022, type: 'sine', when, bus: musicBus, attack: 0.004 });
+    }
+    if (step % 2 === 0) {
+      const bar = Math.floor(step / 8), idx = step % 8;
+      const bn = (idx === 0 || idx === 4) ? BASS_ROOT[bar] : BASS_FIFTH[bar];
+      tone({ f: mtof(bn), dur: 0.3, vol: 0.085, type: 'triangle', when, bus: musicBus, attack: 0.008 });
+    }
+    if (step % 4 === 2) {
+      noiseHit({ dur: 0.03, vol: 0.02, f: 5200, q: 1.4, when, bus: musicBus });
+    }
+  }
+
+  /* ---------- public sfx ---------- */
+  const api = {
+    get available() { return !!ctx; },
+    get muted() { return muted; },
+    init,
+    setDuck(v) {
+      duck = v;
+      if (ctx) musicBus.gain.setTargetAtTime(MUSIC_VOL * v, ctx.currentTime, 0.1);
+    },
+    setMuted(m) {
+      muted = !!m;
+      try { localStorage.setItem('slurp-muted', muted ? '1' : '0'); } catch (e) {}
+      if (ctx) master.gain.setTargetAtTime(muted ? 0 : 0.8, ctx.currentTime, 0.03);
+      return muted;
+    },
+
+    pop() { tone({ f: 480, f2: 940, dur: 0.13, vol: 0.26, type: 'sine' }); tone({ f: 1200, dur: 0.04, vol: 0.06, type: 'square' }); },
+    click() { tone({ f: 900, f2: 620, dur: 0.05, vol: 0.1, type: 'square' }); },
+    tick(hi) { tone({ f: hi ? 1600 : 1050, f2: hi ? 1250 : 820, dur: 0.05, vol: 0.1, type: 'square' }); noiseHit({ f: 3400, dur: 0.02, vol: 0.04, q: 2 }); },
+    creak() { noiseHit({ dur: 0.05, vol: 0.07, f: 2000, q: 4 }); },
+    rip(dur = 0.22) {
+      noiseHit({ dur, vol: 0.3, f: 800, f2: 2800, q: 1.1, attack: 0.015 });
+      noiseHit({ dur: dur * 0.7, vol: 0.16, f: 2600, f2: 1400, q: 1.5, when: 0.04 });
+      tone({ f: 250, f2: 150, dur, vol: 0.07, type: 'sawtooth' });
+    },
+    ripSmall() { noiseHit({ dur: 0.14, vol: 0.24, f: 1400, f2: 3200, q: 1.2, attack: 0.01 }); },
+    clink() {
+      tone({ f: 1350, dur: 0.3, vol: 0.2, type: 'sine' });
+      tone({ f: 2020, dur: 0.2, vol: 0.11, type: 'sine', when: 0.015 });
+      noiseHit({ f: 4500, dur: 0.03, vol: 0.08, type: 'highpass', q: 0.7 });
+    },
+    crinkle() { for (let i = 0; i < 3; i++) noiseHit({ dur: 0.07, vol: 0.14, f: 2400 + i * 500, f2: 3400, q: 1.6, when: i * 0.055 }); },
+    thud() { tone({ f: 120, f2: 58, dur: 0.17, vol: 0.3, type: 'sine' }); noiseHit({ f: 320, dur: 0.07, vol: 0.1, type: 'lowpass', q: 0.7 }); },
+    hiss(dur = 1.0) {
+      noiseHit({ dur, vol: 0.15, f: 3400, f2: 4200, q: 0.7, attack: 0.08 });
+      noiseHit({ dur: dur * 0.9, vol: 0.06, f: 1500, q: 0.6, attack: 0.08 });
+    },
+    snap() {
+      tone({ f: 190, f2: 70, dur: 0.13, vol: 0.32, type: 'triangle' });
+      noiseHit({ f: 1800, dur: 0.05, vol: 0.22, q: 1.6 });
+      tone({ f: 950, dur: 0.03, vol: 0.08, type: 'square' });
+    },
+    ding() { tone({ f: 1320, dur: 0.5, vol: 0.2, type: 'sine' }); tone({ f: 1980, dur: 0.4, vol: 0.1, type: 'sine', when: 0.02 }); },
+    growl() {
+      for (let i = 0; i < 3; i++) tone({ f: 82, f2: 54, dur: 0.2, vol: 0.2, type: 'sawtooth', when: i * 0.19, attack: 0.03 });
+      noiseHit({ f: 120, dur: 0.55, vol: 0.1, type: 'lowpass', q: 2, attack: 0.05 });
+    },
+    alarm() {
+      const n = 26;
+      for (let i = 0; i < n; i++) {
+        const w = i * 0.085;
+        tone({ f: 1180, dur: 0.07, vol: 0.05, type: 'square', when: w });
+        tone({ f: 1570, dur: 0.07, vol: 0.055, type: 'triangle', when: w });
+      }
+      noiseHit({ f: 2500, dur: 2.2, vol: 0.03, q: 0.5, attack: 0.05 });
+    },
+    slurp() {
+      noiseHit({ dur: 0.72, vol: 0.26, f: 500, f2: 2600, q: 2.6, attack: 0.14 });
+      tone({ f: 260, f2: 820, dur: 0.62, vol: 0.065, type: 'sawtooth', attack: 0.16, when: 0.04 });
+      noiseHit({ dur: 0.18, vol: 0.18, f: 1800, f2: 3200, q: 2, when: 0.6 });
+    },
+    yum() {
+      [84, 88, 91, 96].forEach((n, i) => {
+        tone({ f: mtof(n), dur: 0.36, vol: 0.12, type: 'triangle', when: i * 0.075 });
+        tone({ f: mtof(n + 12), dur: 0.24, vol: 0.04, type: 'sine', when: i * 0.075 });
+      });
+    },
+    whoosh() { noiseHit({ dur: 0.36, vol: 0.12, f: 450, f2: 1800, q: 0.8, attack: 0.08 }); },
+    boing() { tone({ f: 180, f2: 470, dur: 0.28, vol: 0.2, type: 'sine' }); tone({ f: 360, f2: 920, dur: 0.2, vol: 0.05, type: 'triangle', when: 0.03 }); },
+    jingleStart() {
+      api.pop();
+      [72, 76, 79, 84].forEach((n, i) => tone({ f: mtof(n), dur: 0.3, vol: 0.11, type: 'triangle', when: 0.06 + i * 0.075 }));
+    },
+    timelapse() {
+      let t = 0, i = 0;
+      while (t < 2.0) {
+        tone({ f: 950 + t * 320, dur: 0.035, vol: 0.05 + t * 0.012, type: 'square', when: t });
+        noiseHit({ f: 3200, dur: 0.02, vol: 0.03, when: t });
+        t += Math.max(0.035, 0.11 - i * 0.008);
+        i++;
+      }
+      for (let t2 = 2.05; t2 < 3.65; t2 += 0.045) noiseHit({ f: rnd(1500, 3000), dur: 0.025, vol: 0.05, q: 2, when: t2 });
+      noiseHit({ f: 400, f2: 2600, dur: 0.7, vol: 0.14, q: 0.7, attack: 0.2, when: 3.55 });
+      tone({ f: 1568, dur: 0.5, vol: 0.13, type: 'triangle', when: 4.2 });
+      tone({ f: 1046, dur: 0.5, vol: 0.11, type: 'triangle', when: 4.2 });
+    },
+
+    pourStart() {
+      if (!ctx) return;
+      api.pourStop();
+      const t = ctx.currentTime;
+      const src = ctx.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
+      const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 460; bp.Q.value = 1.1;
+      const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.24, t + 0.12);
+      src.connect(bp); bp.connect(g); g.connect(sfxBus);
+      src.start(t, Math.random() * 0.4);
+      const osc = ctx.createOscillator(); osc.type = 'sine'; osc.frequency.value = 175;
+      const og = ctx.createGain(); og.gain.value = 0.055;
+      const lfo = ctx.createOscillator(); lfo.type = 'sine'; lfo.frequency.value = 7.5;
+      const lg = ctx.createGain(); lg.gain.value = 0.045;
+      lfo.connect(lg); lg.connect(og.gain);
+      osc.connect(og); og.connect(sfxBus);
+      osc.start(t); lfo.start(t);
+      pour = { src, bp, g, osc, og, lfo, lg };
+    },
+    pourUpdate(fill) {
+      if (!ctx || !pour) return;
+      const t = ctx.currentTime;
+      pour.bp.frequency.setTargetAtTime(440 + fill * 560, t, 0.06);
+      pour.osc.frequency.setTargetAtTime(170 + fill * 170, t, 0.06);
+    },
+    pourStop() {
+      if (!ctx || !pour) return;
+      const p = pour; pour = null;
+      const t = ctx.currentTime;
+      try {
+        p.g.gain.cancelScheduledValues(t);
+        p.g.gain.setTargetAtTime(0.0001, t, 0.05);
+        p.og.gain.setTargetAtTime(0.0001, t, 0.05);
+        p.src.stop(t + 0.4); p.osc.stop(t + 0.4); p.lfo.stop(t + 0.4);
+      } catch (e) {}
+    },
+    stopLoops() { api.pourStop(); }
+  };
+  return api;
+})();
+/* ============================================================
+   SLURP! — a very serious cup noodle simulator
+   ============================================================ */
+(() => {
+  'use strict';
+
+  const W = 1200, H = 750, INK = '#1F2233';
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const $ = id => document.getElementById(id);
+  const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  const rad = d => d * Math.PI / 180;
+  const Ease = {
+    linear: t => t,
+    outQuad: t => 1 - (1 - t) * (1 - t),
+    inQuad: t => t * t,
+    outCubic: t => 1 - Math.pow(1 - t, 3),
+    inCubic: t => t * t * t,
+    inOutCubic: t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2,
+    inOutQuad: t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2,
+    outBack: t => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); }
+  };
+
+  function svg(tag, attrs, parent) {
+    const e = document.createElementNS(SVGNS, tag);
+    if (attrs) for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+
+  /* ---------- DOM ---------- */
+  const game = $('game'), scene = $('scene');
+  const stepStrip = $('stepStrip'), instr = $('instr'), muteBtn = $('muteBtn');
+  const replayPanel = $('replayPanel'), againBtn = $('againBtn');
+  const titleCard = $('titleCard'), startBtn = $('startBtn');
+  const d = {};
+  ['cup', 'cupItems', 'lidRight', 'lidFlap', 'tearLine', 'powderPile', 'waterRect', 'waterTop', 'waterHi',
+    'noodlesInCup', 'kettle', 'kettleTilt', 'kettleShadow', 'stream', 'clock', 'clockDigits',
+    'spoonFree', 'sachetFree', 'sachetStrip', 'person', 'armGroup', 'armInk', 'armFill', 'spoonEat', 'hand',
+    'slurpNoodles', 'sn1i', 'sn2i', 'sn3i', 'sn1', 'sn2', 'sn3', 'bubbleGrowl', 'bubbleSniff',
+    'hint', 'fxBursts', 'plumeSteam', 'sunburst', 'spoonCup'
+  ].forEach(id => { d[id] = $(id); });
+
+  /* ---------- geometry ---------- */
+  const K = {
+    home: { x: 212, y: 650 }, pivot: { x: -90, y: -120 }, tip: { x: 164, y: -158 },
+    pour: { x: 418, y: 386 }, pourAng: 55
+  };
+  const PT = {
+    tabLocal: { x: 601, y: 522 },
+    spoonCup: { x: 470, y: 452 }, sachetCup: { x: 548, y: 440 },
+    spoonRest: { x: 296, y: 668, rot: -6, sc: .95 },
+    sachetPrep: { x: 735, y: 656, rot: -8, sc: .92 },
+    sachetRest: { x: 846, y: 672, rot: 5, sc: .9 },
+    sachetPour: { x: 609, y: 427, rot: 150, sc: .92 },
+    cupTop: { x: 560, y: 478 }, clock: { x: 1002, y: 502 },
+    shoulder: { x: 744, y: 468 }
+  };
+  const ARM = {
+    idle: { hx: 722, hy: 432, ang: 170 },
+    scoop: { hx: 681, hy: 441, ang: 150 },
+    mouth: { hx: 698, hy: 462, ang: -38 },
+    rest: { hx: 702, hy: 472, ang: -10 }
+  };
+  const TEXT = {
+    tearLid: '撕开一半的盖子',
+    spoonOut: '把勺子拿出来，放到桌上',
+    sachetOut: '拿出调料包',
+    tearSachet: '撕开调料包',
+    pourPowder: '把调料倒进杯子里',
+    sachetDrop: '把空袋子放到桌上',
+    pourWater: '把开水倒进杯子里',
+    closeLid: '把盖子合上',
+    pressAlarm: '按下闹钟，等 3 分钟'
+  };
+  const STEP_NAMES = ['', '准备中', '开吃前准备', '泡它！', '开吃！'];
+  const NUDGE = {
+    tearLid: '先撕开一半的盖子！', spoonOut: '嘿，先拿勺子！', sachetOut: '还有调料包没拿！',
+    tearSachet: '先把调料包撕开！', pourPowder: '把调料倒进杯子里！', sachetDrop: '把空袋子放到桌上！',
+    pourWater: '先倒开水！', closeLid: '先把盖子合上！', pressAlarm: '最后按下闹钟！'
+  };
+
+  /* ---------- state ---------- */
+  function freshState() {
+    return {
+      screen: 'title', step: 0, stepAt: 0, action: null, actionAt: 0, hintedOnce: false,
+      lidOpen: false, lidClosed: false, spoonOut: false, sachetOut: false, torn: false, empty: false,
+      powder: 0, powderIn: false, powderPouring: false, holding: false,
+      fill: 0, pouring: false, kettleBusy: false, kettle: { x: K.home.x, y: K.home.y, ang: 0 },
+      flap: { sx: -1, sy: 1, fx: 0, fy: 0, fr: 0 }, lid2: { sx: 1, sy: 1 },
+      sp: { x: PT.sachetPrep.x, y: PT.sachetPrep.y, rot: PT.sachetPrep.rot, sc: PT.sachetPrep.sc },
+      spo: { x: PT.spoonRest.x, y: PT.spoonRest.y, rot: PT.spoonRest.rot, sc: PT.spoonRest.sc },
+      arm: { hx: ARM.idle.hx, hy: ARM.idle.hy, ang: ARM.idle.ang },
+      slurp: null, counting: false, tLeft: 10, finale: false, finished: false
+    };
+  }
+  let S = freshState();
+  let drag = null, lastP = { x: 0, y: 0 }, instrText = '', stripTok = 0;
+
+  /* ---------- timers / tweens / particles ---------- */
+  let gen = 0, timeouts = [], tweens = [], parts = [];
+
+  function after(ms, fn) {
+    const g = gen;
+    const id = setTimeout(() => { if (g === gen) fn(); }, ms);
+    timeouts.push(id);
+    return id;
+  }
+  function tween(o) {
+    tweens.push({
+      t0: performance.now() + (o.delay || 0), dur: Math.max(1, o.dur), ease: o.ease || Ease.outCubic,
+      update: o.update, done: o.done, tag: o.tag, dead: false
+    });
+  }
+  function cancelTag(tag) { tweens.forEach(t => { if (t.tag === tag) t.dead = true; }); }
+  function stepTweens(now) {
+    if (!tweens.length) return;
+    const list = tweens; tweens = [];
+    for (const tw of list) {
+      if (tw.dead) continue;
+      if (now < tw.t0) { tweens.push(tw); continue; }
+      const p = clamp((now - tw.t0) / tw.dur, 0, 1);
+      if (tw.update) tw.update(tw.ease(p), p);
+      if (p >= 1) { if (tw.done) tw.done(); } else tweens.push(tw);
+    }
+  }
+
+  function stepParts(now) {
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const p = parts[i];
+      const age = (now - p.t0) / 1000;
+      if (age >= p.life) { p.el.remove(); parts.splice(i, 1); continue; }
+      const x = p.x + p.vx * age;
+      const y = p.y + p.vy * age + 0.5 * (p.g || 0) * age * age;
+      if (p.killY !== undefined && y > p.killY) { p.el.remove(); parts.splice(i, 1); continue; }
+      const k = age / p.life;
+      const sc = p.shrink ? Math.max(.3, 1 - k * .6) : 1;
+      const op = p.fade === false ? 1 : Math.max(0, 1 - Math.max(0, (k - .6) / .4));
+      p.el.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${((p.rot || 0) + (p.vr || 0) * age).toFixed(1)}) scale(${sc})`);
+      p.el.setAttribute('opacity', op.toFixed(3));
+    }
+  }
+  function addPart(x, y, vx, vy, life, node, g, extra) {
+    const p = Object.assign({ el: node, x, y, vx, vy, life, g: g || 0, t0: performance.now() }, extra || {});
+    d.fxBursts.appendChild(node);
+    parts.push(p);
+  }
+
+  /* ---------- fx helpers ---------- */
+  function burst(text, x, y, color, opts) {
+    opts = opts || {};
+    const size = opts.size || 56;
+    const rot = opts.rot !== undefined ? opts.rot : rnd(-7, 7);
+    const g = svg('g', { transform: `translate(${x} ${y})` });
+    const inner = svg('g', { class: 'fx' }, g);
+    inner.style.setProperty('--r', rot + 'deg');
+    const t = svg('text', {
+      'text-anchor': 'middle', 'font-size': size, 'font-weight': 900, 'letter-spacing': 2,
+      fill: color, stroke: INK, 'stroke-width': Math.max(8, size * .22), 'stroke-linejoin': 'round',
+      'paint-order': 'stroke fill'
+    }, inner);
+    t.textContent = text;
+    d.fxBursts.appendChild(g);
+    after(1350, () => g.remove());
+  }
+
+  function spawnBits(x, y, n, colors, power) {
+    power = power || 1;
+    for (let i = 0; i < n; i++) {
+      const g = svg('g');
+      const w = rnd(8, 17), h = rnd(6, 13);
+      svg('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx: 2, fill: colors[i % colors.length], stroke: INK, 'stroke-width': 3 }, g);
+      const a = rnd(-Math.PI * .92, -Math.PI * .08), sp = rnd(130, 340) * power;
+      addPart(x + rnd(-12, 12), y + rnd(-8, 8), Math.cos(a) * sp, Math.sin(a) * sp - 60, rnd(.55, .95), g, 780, { rot: rnd(0, 180), vr: rnd(-420, 420) });
+    }
+  }
+  function spawnPowderDots() {
+    const open = poseWorld(S.sp, 46, 0);
+    for (let i = 0; i < 2; i++) {
+      const g = svg('g');
+      svg('circle', { cx: 0, cy: 0, r: rnd(2.6, 5.2), fill: i ? '#C97B2E' : '#E09A4A', stroke: INK, 'stroke-width': 2 }, g);
+      addPart(open.x + rnd(-5, 5), open.y + rnd(-3, 3), rnd(-45, 25), rnd(110, 230), rnd(.5, .8), g, 520, { fade: false, killY: 500 });
+    }
+  }
+  function spawnDrops(x, y, n) {
+    for (let i = 0; i < n; i++) {
+      const g = svg('g');
+      svg('circle', { cx: 0, cy: 0, r: rnd(4, 7), fill: i % 2 ? '#8AD6F8' : '#C4ECFF', stroke: INK, 'stroke-width': 3 }, g);
+      addPart(x + rnd(-50, 50), y + rnd(-10, 10), rnd(-170, 170), rnd(-340, -130), rnd(.5, .8), g, 950, {});
+    }
+  }
+  function spawnHearts(x, y, n) {
+    const HEART = 'M0 6 C-10 -2 -16 -8 -10 -14 C-5 -19 0 -14 0 -10 C0 -14 5 -19 10 -14 C16 -8 10 -2 0 6 Z';
+    for (let i = 0; i < n; i++) {
+      const g = svg('g');
+      svg('path', { d: HEART, fill: i % 2 ? '#FF6B81' : '#FF9EAE', stroke: INK, 'stroke-width': 4, 'stroke-linejoin': 'round', transform: `scale(${rnd(1.5, 2.2)})` }, g);
+      addPart(x + rnd(-60, 60), y + rnd(-20, 30), rnd(-55, 55), rnd(-150, -80), rnd(1.3, 1.9), g, -35, { rot: rnd(-14, 14), vr: rnd(-30, 30) });
+    }
+  }
+  function spawnStars(x, y, n) {
+    for (let i = 0; i < n; i++) {
+      const g = svg('g');
+      svg('use', { href: '#star4', fill: i % 3 ? '#FFD23F' : '#FFF6DC', stroke: INK, 'stroke-width': 4, transform: `scale(${rnd(.5, .85)}) rotate(${rnd(-20, 20)})` }, g);
+      const a = rnd(0, Math.PI * 2), sp = rnd(90, 260);
+      addPart(x + rnd(-40, 40), y + rnd(-40, 40), Math.cos(a) * sp, Math.sin(a) * sp - 70, rnd(.8, 1.2), g, 260, { vr: rnd(-180, 180) });
+    }
+  }
+  function shake(n) {
+    cancelTag('shake');
+    tween({ tag: 'shake', dur: 300, ease: Ease.linear, update(t) {
+      const k = 1 - t;
+      scene.style.transform = `translate(${(Math.sin(t * 50) * n * k).toFixed(2)}px, ${(Math.cos(t * 41) * n * k * .7).toFixed(2)}px)`;
+    }, done() { scene.style.transform = ''; } });
+  }
+
+  /* ---------- instruction & chrome ---------- */
+  function setInstr(t, pop) {
+    instr.classList.remove('off');
+    if (instrText === t) return;
+    instrText = t; instr.textContent = t;
+    if (pop !== false) {
+      instr.classList.remove('pop'); void instr.offsetWidth; instr.classList.add('pop');
+    }
+  }
+  function updateStrip(n) {
+    stepStrip.innerHTML = `第 <b>${n}</b> 步 / 共 4 步 · ${STEP_NAMES[n]}`;
+  }
+  function setClock(txt, pop) {
+    if (d.clockDigits.textContent !== txt) {
+      d.clockDigits.textContent = txt;
+      if (pop) {
+        d.clockDigits.classList.remove('pop');
+        void d.clockDigits.getBoundingClientRect();
+        d.clockDigits.classList.add('pop');
+      }
+    }
+  }
+  function setMood(m) {
+    d.person.classList.remove('mood-wait', 'mood-hungry', 'mood-yum', 'mood-happy');
+    d.person.classList.add('mood-' + m);
+  }
+  function showBubble(g, ms) {
+    g.classList.add('show');
+    after(ms, () => g.classList.remove('show'));
+  }
+  function grabCursor(on) {
+    game.classList.toggle('grabbing', !!on);
+    if (on) game.classList.remove('can-grab');
+  }
+
+  /* ---------- hint ---------- */
+  function tabWorld() {
+    const f = S.flap;
+    let x = 560 + f.sx * (PT.tabLocal.x - 560), y = 486 + f.sy * (PT.tabLocal.y - 486);
+    const a = rad(f.fr), c = Math.cos(a), s = Math.sin(a);
+    const dx = x - 622, dy = y - 486;
+    return { x: 622 + dx * c - dy * s + f.fx, y: 486 + dx * s + dy * c + f.fy };
+  }
+  function flapAnyHit(p) {
+    return dist(p, tabWorld()) < 115 ||
+      (p.x > 425 && p.x < 705 && p.y > 435 && p.y < 585 && dist(p, { x: 565, y: 490 }) < 155);
+  }
+  function hintPos(a) {
+    switch (a) {
+      case 'tearLid': return tabWorld();
+      case 'spoonOut': return { x: 470, y: 452 };
+      case 'sachetOut': return { x: 548, y: 440 };
+      case 'tearSachet': return poseWorld(S.sp, 36, 0);
+      case 'pourPowder': return { x: 560, y: 470 };
+      case 'sachetDrop': return { x: S.sp.x, y: S.sp.y };
+      case 'pourWater': return { x: S.kettle.x + 20, y: S.kettle.y - 100 };
+      case 'closeLid': return tabWorld();
+      case 'pressAlarm': return { x: PT.clock.x, y: PT.clock.y };
+    }
+    return null;
+  }
+  function showHintFor(a) {
+    const pos = hintPos(a);
+    if (!pos) return;
+    d.hint.setAttribute('transform', `translate(${pos.x} ${pos.y})`);
+    d.hint.classList.add('show');
+    S.hintedOnce = true;
+  }
+  function hideHint() { d.hint.classList.remove('show'); }
+
+  function wiggleTarget(a) {
+    let el = null;
+    if (a === 'tearLid' || a === 'spoonOut' || a === 'sachetOut' || a === 'closeLid') el = d.cup;
+    else if (a === 'tearSachet' || a === 'pourPowder' || a === 'sachetDrop') el = d.sachetFree;
+    else if (a === 'pourWater') el = d.kettle;
+    else if (a === 'pressAlarm') el = d.clock;
+    if (!el) return;
+    el.classList.remove('wig'); void el.getBoundingClientRect(); el.classList.add('wig');
+    after(460, () => el.classList.remove('wig'));
+  }
+  function nudgeBubble(text, x, y) {
+    const size = 23, w = text.length * size + 38, h = 46;
+    const g = svg('g', { transform: `translate(${x} ${y})` });
+    const inner = svg('g', { class: 'fx' }, g);
+    inner.style.setProperty('--r', '-2deg');
+    svg('path', { d: `M-10 ${-12} L0 5 L10 ${-12} Z`, fill: '#FFFDF5', stroke: INK, 'stroke-width': 5, 'stroke-linejoin': 'round' }, inner);
+    svg('rect', { x: -w / 2, y: -h - 12, width: w, height: h, rx: 15, fill: '#FFFDF5', stroke: INK, 'stroke-width': 5 }, inner);
+    const t = svg('text', { x: 0, y: -h / 2 - 12 + 8, 'text-anchor': 'middle', 'font-size': size, 'font-weight': 900, fill: INK }, inner);
+    t.textContent = text;
+    d.fxBursts.appendChild(g);
+    after(1450, () => g.remove());
+  }
+  function nudgeCurrent(p) {
+    const a = S.action;
+    if (!a || !NUDGE[a]) return;
+    Snd.creak();
+    showHintFor(a);
+    wiggleTarget(a);
+    nudgeBubble(NUDGE[a], clamp(p.x, 190, 1010), clamp(p.y - 4, 120, 690));
+  }
+
+  function setAction(name) {
+    S.action = name; S.actionAt = performance.now();
+    hideHint();
+    if (!name) { game.classList.remove('can-grab'); return; }
+    if (TEXT[name]) setInstr(TEXT[name]);
+    const delay = S.hintedOnce ? 4000 : 1800;
+    after(delay, () => {
+      if (S.action === name && !S.drag && !drag && S.screen === 'play') showHintFor(name);
+    });
+  }
+  function hitActive(p) {
+    switch (S.action) {
+      case 'tearLid': case 'closeLid': return flapAnyHit(p);
+      case 'spoonOut': return dist(p, PT.spoonCup) < 130;
+      case 'sachetOut': return dist(p, PT.sachetCup) < 125;
+      case 'tearSachet': return dist(p, poseWorld(S.sp, 36, 0)) < 120;
+      case 'pourPowder': case 'sachetDrop': return dist(p, S.sp) < 145;
+      case 'pourWater': return !S.kettleBusy && dist(p, { x: S.kettle.x, y: S.kettle.y - 95 }) < 165;
+      case 'pressAlarm': return dist(p, PT.clock) < 130;
+      default: return false;
+    }
+  }
+
+  /* ---------- lid / water / kettle / sachet / arm visuals ---------- */
+  function applyFlap() {
+    const f = S.flap;
+    d.lidFlap.setAttribute('transform', `translate(${f.fx} ${f.fy}) rotate(${f.fr} 622 486) translate(560 486) scale(${f.sx} ${f.sy}) translate(-560 -486)`);
+  }
+  function applyLidRight() {
+    const l = S.lid2;
+    d.lidRight.setAttribute('transform', `translate(560 486) scale(${l.sx} ${l.sy}) translate(-560 -486)`);
+  }
+  function updateWater() {
+    const f = S.fill;
+    const yw = 516 - 24 * f;
+    const rw = 58 + 44 * f;
+    const op = f > 0.004 ? 1 : 0;
+    const soup = S.powderIn;
+    d.waterRect.setAttribute('y', yw); d.waterRect.setAttribute('opacity', op);
+    d.waterRect.setAttribute('fill', soup ? '#E39A45' : '#5FBFEF');
+    d.waterTop.setAttribute('cy', yw); d.waterTop.setAttribute('rx', rw); d.waterTop.setAttribute('ry', rw * .26);
+    d.waterTop.setAttribute('opacity', op); d.waterTop.setAttribute('fill', soup ? '#F2B86A' : '#8AD6F8');
+    d.waterHi.setAttribute('cx', 538); d.waterHi.setAttribute('cy', yw + 2);
+    d.waterHi.setAttribute('rx', rw * .36); d.waterHi.setAttribute('ry', rw * .08);
+    d.waterHi.setAttribute('opacity', op * .75); d.waterHi.setAttribute('fill', soup ? '#FFD9A0' : '#D6F2FF');
+    d.noodlesInCup.setAttribute('opacity', f >= 0.999 ? 1 : 0);
+  }
+  function kettleTip(bx, by, ang) {
+    const a = rad(ang), c = Math.cos(a), s = Math.sin(a);
+    const vx = K.tip.x - K.pivot.x, vy = K.tip.y - K.pivot.y;
+    return { x: bx + K.pivot.x + vx * c - vy * s, y: by + K.pivot.y + vx * s + vy * c };
+  }
+  function setKettle() {
+    const k = S.kettle;
+    d.kettle.setAttribute('transform', `translate(${k.x} ${k.y})`);
+    d.kettleTilt.setAttribute('transform', `rotate(${k.ang} ${K.pivot.x} ${K.pivot.y})`);
+    const tip = kettleTip(k.x, k.y, k.ang);
+    const yw = 516 - 24 * S.fill;
+    const sk = clamp((yw + 6 - (tip.y - 4)) / 74, .16, 1);
+    d.stream.setAttribute('transform', `translate(${tip.x} ${tip.y - 4}) scale(1 ${sk.toFixed(3)})`);
+    d.stream.classList.toggle('go', S.pouring && k.ang > 26 && S.fill < 0.999);
+    d.kettle.classList.toggle('pouring', S.pouring || k.ang > 4);
+    d.kettleShadow.setAttribute('opacity', dist(k, K.home) > 35 ? 0.3 : 1);
+  }
+  function setSachetPose(x, y, rot, sc) {
+    S.sp = { x, y, rot, sc };
+    d.sachetFree.setAttribute('transform', `translate(${x} ${y}) rotate(${rot}) scale(${sc})`);
+  }
+  function poseWorld(p, lx, ly) {
+    const a = rad(p.rot), c = Math.cos(a), s = Math.sin(a);
+    return { x: p.x + (lx * c - ly * s) * p.sc, y: p.y + (lx * s + ly * c) * p.sc };
+  }
+  function setSpoonPose(x, y, rot, sc) {
+    S.spo = { x, y, rot, sc };
+    d.spoonFree.setAttribute('transform', `translate(${x} ${y}) rotate(${rot}) scale(${sc})`);
+  }
+  function tweenPose(from, to, dur, ease, apply, done, tag) {
+    const f = { x: from.x, y: from.y, rot: from.rot, sc: from.sc };
+    tween({ dur, ease, tag, update(t) { apply(lerp(f.x, to.x, t), lerp(f.y, to.y, t), lerp(f.rot, to.rot, t), lerp(f.sc, to.sc, t)); }, done });
+  }
+  function setArm(hx, hy, ang) {
+    S.arm = { hx, hy, ang };
+    const a = rad(ang), c = Math.cos(a), s = Math.sin(a);
+    d.spoonEat.setAttribute('transform', `translate(${(hx + 60 * c).toFixed(1)} ${(hy + 60 * s).toFixed(1)}) rotate(${ang.toFixed(1)}) scale(.92)`);
+    d.hand.setAttribute('transform', `translate(${hx.toFixed(1)} ${hy.toFixed(1)})`);
+    const sx = PT.shoulder.x, sy = PT.shoulder.y;
+    const dx = hx - sx, dy = hy - sy, len = Math.hypot(dx, dy) || 1;
+    let nx = -dy / len, ny = dx / len;
+    if (ny < 0) { nx = -nx; ny = -ny; }
+    const bend = clamp(len * .38, 16, 62);
+    const cx = (sx + hx) / 2 + nx * bend, cy = (sy + hy) / 2 + ny * bend + 5;
+    const path = `M${sx} ${sy} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${hx.toFixed(1)} ${hy.toFixed(1)}`;
+    d.armInk.setAttribute('d', path); d.armFill.setAttribute('d', path);
+  }
+  function tweenArm(from, to, dur, ease, done) {
+    const f = { hx: from.hx, hy: from.hy, ang: from.ang };
+    tween({ tag: 'arm', dur, ease: ease || Ease.inOutCubic, update(t) {
+      setArm(lerp(f.hx, to.hx, t), lerp(f.hy, to.hy, t), lerp(f.ang, to.ang, t));
+    }, done });
+  }
+
+  /* ============================================================
+     FLOW
+     ============================================================ */
+  function enterStep1() {
+    if (S.step !== 0) return;
+    S.step = 1; S.stepAt = performance.now(); S.action = null;
+    updateStrip(1); setInstr('看看就好，别动手~'); hideHint();
+    d.kettle.classList.add('hot');
+    after(650, () => Snd.tick()); after(1500, () => Snd.tick());
+    after(2800, () => {
+      if (S.step !== 1) return;
+      burst('轮到你啦!', 600, 336, '#FFD23F', { size: 66, rot: -5 }); Snd.pop();
+      after(430, () => { if (S.step === 1) enterStep2(); });
+    });
+  }
+
+  function enterStep2() {
+    if (S.step !== 1) return;
+    S.step = 2; S.stepAt = performance.now(); S.action = null;
+    d.kettle.classList.remove('hot');
+    updateStrip(2); Snd.pop();
+    d.tearLine.classList.add('show');
+    setAction('tearLid');
+  }
+
+  /* ---------- step 2 actions ---------- */
+  function openLid() {
+    S.lidOpen = true; S.action = null; hideHint();
+    const f = S.flap, from = { sx: f.sx, sy: f.sy };
+    Snd.rip(.26); Snd.creak();
+    burst('嘶啦!', 620, 398, '#FFD23F', { size: 60, rot: -6 });
+    spawnBits(tabWorld().x, tabWorld().y - 8, 9, ['#E6EBF2', '#C9D2DD', '#FFF3D9'], 1);
+    tween({ dur: 270, ease: Ease.outBack, update(t) {
+      f.sx = lerp(from.sx, 1, t); f.sy = lerp(from.sy, 1, t); applyFlap();
+    }, done() {
+      f.sx = 1; f.sy = 1; applyFlap();
+      d.tearLine.classList.remove('show');
+      d.cupItems.classList.add('show');
+      Snd.pop(); spawnStars(540, 450, 4);
+      after(300, () => { if (S.step === 2) setAction('spoonOut'); });
+    } });
+  }
+  function snapFlap(target, done) {
+    const f = S.flap, from = { sx: f.sx, sy: f.sy };
+    tween({ dur: 210, ease: Ease.outBack, update(t) {
+      f.sx = lerp(from.sx, target, t); f.sy = lerp(from.sy, 1, t); applyFlap();
+    }, done() {
+      f.sx = target; f.sy = 1; applyFlap();
+      if (done) done(); else Snd.creak();
+    } });
+  }
+
+  function dropSpoon() {
+    S.action = null; hideHint();
+    Snd.crinkle();
+    tweenPose(S.spo, PT.spoonRest, 300, Ease.outBack, setSpoonPose, () => {
+      S.spoonOut = true;
+      Snd.clink();
+      burst('叮!', 345, 630, '#FFD23F', { size: 46, rot: -6 });
+      spawnStars(385, 650, 3);
+      after(280, () => { if (S.step === 2) setAction('sachetOut'); });
+    }, 'spoon');
+  }
+
+  function dropSachet() {
+    S.action = null; hideHint();
+    const to = S.empty ? PT.sachetRest : PT.sachetPrep;
+    Snd.crinkle();
+    tweenPose(S.sp, to, 290, Ease.outBack, setSachetPose, () => {
+      Snd.thud();
+      if (S.empty) {
+        burst('啪嗒', 892, 622, '#FFD23F', { size: 40, rot: 6 });
+        if (S.step === 2) after(260, () => enterStep3());
+      } else {
+        S.sachetOut = true;
+        after(220, () => { if (S.step === 2) setAction('tearSachet'); });
+      }
+    }, 'sachet');
+  }
+
+  function tearSachetNow() {
+    S.torn = true; S.action = null; hideHint();
+    Snd.ripSmall(); Snd.crinkle();
+    const notch = poseWorld(S.sp, 40, -30);
+    burst('嘶啦!', notch.x + 34, notch.y - 46, '#FFD23F', { size: 44, rot: 8 });
+    spawnBits(notch.x, notch.y + 30, 4, ['#3FAE92', '#7FE0C4'], .6);
+    // strip flies off, then the open end shows
+    const tk = ++stripTok;
+    d.sachetStrip.style.transition = 'transform .2s ease-out, opacity .2s ease-out';
+    d.sachetStrip.style.transform = 'translate(48px,-20px) rotate(36deg)';
+    d.sachetStrip.style.opacity = '0';
+    after(210, () => {
+      if (tk !== stripTok) return;
+      d.sachetFree.classList.add('torn');
+      d.sachetStrip.style.transition = ''; d.sachetStrip.style.transform = ''; d.sachetStrip.style.opacity = '';
+    });
+    after(300, () => { if (S.step === 2) setAction('pourPowder'); });
+  }
+  function cancelTearS() {
+    const st = d.sachetStrip;
+    const tk = ++stripTok;
+    st.style.transition = 'transform .2s ease-out';
+    st.style.transform = '';
+    after(220, () => { if (tk === stripTok) { st.style.transition = ''; st.style.transform = ''; } });
+    Snd.crinkle();
+  }
+
+  function startPowderPour() {
+    if (S.powderPouring || S.powderIn) return;
+    S.powderPouring = true; S.action = null; hideHint();
+    if (drag) drag.locked = true;
+    Snd.hiss(1.05); Snd.crinkle();
+    tweenPose(S.sp, PT.sachetPour, 170, Ease.outBack, setSachetPose, () => {
+      const p0 = S.powder;
+      tween({ tag: 'powder', dur: 950, ease: Ease.linear, update(t) {
+        S.powder = lerp(p0, 1, t);
+        d.powderPile.setAttribute('opacity', S.powder.toFixed(2));
+        if (Math.random() < .85) spawnPowderDots();
+      }, done() {
+        S.powder = 1; d.powderPile.setAttribute('opacity', 1);
+        S.powderPouring = false; S.powderIn = true; S.empty = true;
+        d.sachetFree.classList.add('empty');
+        Snd.pop();
+        burst('哗啦!', 640, 372, '#FFD23F', { size: 46, rot: -5 });
+        if (S.holding && drag && drag.type === 'sachetPour') {
+          drag.locked = false;
+          drag.off = { x: S.sp.x - lastP.x, y: S.sp.y - lastP.y };
+          drag.freeRot = S.sp.rot;
+          if (S.step === 2) setAction('sachetDrop');
+        } else {
+          drag = null;
+          autoDropSachet();
+        }
+      } });
+    }, 'sachetPour');
+  }
+  function autoDropSachet() {
+    S.action = null; hideHint();
+    tweenPose(S.sp, PT.sachetRest, 360, Ease.outBack, setSachetPose, () => {
+      Snd.thud();
+      burst('啪嗒', 892, 622, '#FFD23F', { size: 40, rot: 6 });
+      if (S.step === 2) after(260, () => enterStep3());
+    }, 'sachet');
+  }
+
+  /* ---------- step 3 actions ---------- */
+  function enterStep3() {
+    if (S.step !== 2) return;
+    S.step = 3; S.stepAt = performance.now(); S.action = null;
+    updateStrip(3); Snd.whoosh(); Snd.pop();
+    burst('泡它!', 880, 326, '#FFD23F', { size: 58, rot: 7 });
+    after(220, () => { if (S.step === 3) setAction('pourWater'); });
+  }
+  function startPourWater() {
+    if (S.pouring || S.kettleBusy) return;
+    S.pouring = true; S.action = null; hideHint();
+    Snd.pourStart(); Snd.setDuck(.65);
+  }
+  function finishPour() {
+    S.pouring = false; S.fill = 1; S.kettleBusy = true; S.action = null; hideHint();
+    drag = null; S.holding = false;
+    updateWater(); Snd.pourStop(); Snd.setDuck(1);
+    Snd.pop();
+    burst('咕嘟咕嘟!', 566, 396, '#8AD6F8', { size: 54, rot: -4 });
+    spawnDrops(560, 505, 9);
+    const from = { x: S.kettle.x, y: S.kettle.y, ang: S.kettle.ang };
+    cancelTag('kettle');
+    tween({ tag: 'kettle', dur: 720, ease: Ease.inOutCubic, update(t) {
+      S.kettle.x = lerp(from.x, K.home.x, t); S.kettle.y = lerp(from.y, K.home.y, t); S.kettle.ang = lerp(from.ang, 0, t); setKettle();
+    }, done() {
+      S.kettleBusy = false; setKettle();
+      if (S.step === 3) setAction('closeLid');
+    } });
+  }
+  function returnKettleHome(dur) {
+    if (S.kettleBusy) return;
+    S.kettleBusy = true; S.pouring = false; Snd.pourStop(); Snd.setDuck(1);
+    d.stream.classList.remove('go');
+    const from = { x: S.kettle.x, y: S.kettle.y, ang: S.kettle.ang };
+    cancelTag('kettle');
+    tween({ tag: 'kettle', dur, ease: Ease.inOutCubic, update(t) {
+      S.kettle.x = lerp(from.x, K.home.x, t); S.kettle.y = lerp(from.y, K.home.y, t); S.kettle.ang = lerp(from.ang, 0, t); setKettle();
+    }, done() {
+      S.kettleBusy = false; setKettle();
+      if (S.step === 3 && S.fill < 1) setAction('pourWater');
+    } });
+  }
+  function updatePouring(dt) {
+    const k = S.kettle;
+    const kf = 1 - Math.exp(-dt * 9);
+    k.x = lerp(k.x, K.pour.x, kf); k.y = lerp(k.y, K.pour.y, kf); k.ang = lerp(k.ang, K.pourAng, kf);
+    if (k.ang > 45) {
+      S.fill = Math.min(1, S.fill + dt / 1.75);
+      updateWater();
+      Snd.pourUpdate(S.fill);
+      if (S.fill >= 1) {
+        setKettle();
+        finishPour();
+        return;
+      }
+    }
+    setKettle();
+  }
+  function closeLidDone() {
+    S.lidClosed = true; S.action = null; hideHint();
+    Snd.snap(); shake(7);
+    burst('啪!', 570, 408, '#FFD23F', { size: 64, rot: -6 });
+    spawnBits(560, 486, 5, ['#FFF3D9'], .5);
+    d.cup.classList.add('simmering');
+    after(320, () => { if (S.step === 3) setAction('pressAlarm'); });
+  }
+
+  /* ---------- time-lapse ---------- */
+  const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  function startTimelapse() {
+    if (S.action !== 'pressAlarm') return;
+    S.action = null; hideHint();
+    Snd.click(); Snd.timelapse(); Snd.setDuck(.8);
+    d.clock.classList.add('ticking');
+    setInstr('3 分钟后…');
+    after(1000, () => { if (S.step === 3) burst('滴答滴答…', 680, 330, '#FFD23F', { size: 46, rot: -5 }); });
+    tween({ dur: 4500, ease: Ease.linear, update(t) {
+      const rem = Math.max(0, Math.round(180 * (1 - t)));
+      setClock(fmt(rem), false);
+    }, done() {
+      setClock('0:00', false);
+      d.clock.classList.remove('ticking');
+      if (S.step === 3) enterStep4();
+    } });
+  }
+
+  /* ---------- step 4: countdown & finale ---------- */
+  function enterStep4() {
+    if (S.step !== 3) return;
+    S.step = 4; S.stepAt = performance.now(); S.action = null;
+    updateStrip(4); Snd.pop(); Snd.whoosh(); Snd.setDuck(1);
+    setInstr('别急，马上就好…');
+    S.tLeft = 10; S.counting = true; setClock('10', true);
+    d.person.classList.add('show'); setMood('wait');
+    setArm(ARM.idle.hx, ARM.idle.hy, ARM.idle.ang);
+    tween({ dur: 680, ease: Ease.outBack, update(t) {
+      d.person.setAttribute('transform', `translate(800 ${(560 + lerp(290, 0, t)).toFixed(1)})`);
+    }, done() {
+      d.person.setAttribute('transform', 'translate(800 560)');
+      d.armGroup.classList.add('show');
+    } });
+    d.cup.classList.add('impatient');
+    for (let k = 1; k <= 10; k++) after(k * 1000, () => onCountTick(10 - k));
+  }
+  function onCountTick(rem) {
+    if (!S.counting) return;
+    S.tLeft = rem;
+    setClock(String(rem), true);
+    if (rem > 0) Snd.tick(rem <= 3);
+    if (rem === 7) {
+      showBubble(d.bubbleGrowl, 1900); Snd.growl();
+      d.person.classList.remove('tummy');
+      requestAnimationFrame(() => d.person.classList.add('tummy'));
+      after(650, () => d.person.classList.remove('tummy'));
+    } else if (rem === 6) {
+      setMood('hungry'); d.person.classList.add('lean'); Snd.pop();
+    } else if (rem === 4) {
+      drumSpoon();
+    } else if (rem === 3) {
+      showBubble(d.bubbleSniff, 1800); Snd.pop();
+      d.armGroup.classList.add('eager');
+    } else if (rem === 1) {
+      setInstr('准备开吃！');
+    } else if (rem === 0) {
+      finale();
+    }
+  }
+  function drumSpoon() {
+    const base = { hx: ARM.idle.hx, hy: ARM.idle.hy, ang: ARM.idle.ang };
+    const down = { hx: ARM.idle.hx - 4, hy: ARM.idle.hy + 15, ang: ARM.idle.ang - 7 };
+    const tap = i => {
+      if (!S.counting) return;
+      tweenArm(base, down, 90, Ease.outQuad, () => {
+        Snd.tick(false);
+        burst('哒!', 588, 418, '#FFD23F', { size: 30, rot: i % 2 ? 8 : -8 });
+        tweenArm(down, base, 110, Ease.outQuad, () => { if (i < 2) after(60, () => tap(i + 1)); });
+      });
+    };
+    tap(0);
+  }
+
+  function finale() {
+    if (S.finale) return;
+    S.finale = true; S.counting = false; S.action = null; hideHint();
+    cancelTag('arm'); cancelTag('shake');
+    d.armGroup.classList.remove('eager');
+    d.person.classList.remove('lean', 'tummy');
+    d.bubbleGrowl.classList.remove('show'); d.bubbleSniff.classList.remove('show');
+    setInstr('开吃！'); Snd.setDuck(.45);
+
+    /* 1) alarm goes berserk */
+    d.clock.classList.add('ring'); Snd.alarm();
+    burst('叮铃铃铃!', 1000, 318, '#FFD23F', { size: 62, rot: -5 });
+    after(2450, () => { d.clock.classList.remove('ring'); Snd.setDuck(1); });
+
+    /* 2) lid pops open */
+    after(120, () => {
+      const f = S.flap, l2 = S.lid2;
+      const from = { fx: f.fx, fy: f.fy, fr: f.fr }, from2 = l2.sx;
+      Snd.pop(); Snd.rip(.3); Snd.whoosh();
+      shake(5);
+      tween({ dur: 660, ease: Ease.outCubic, update(t) {
+        f.fx = lerp(from.fx, -840, t);
+        f.fy = lerp(from.fy, -26, t) + Math.sin(Math.PI * t) * -74;
+        f.fr = lerp(from.fr, 500, t);
+        applyFlap();
+      } });
+      tween({ dur: 440, ease: Ease.outBack, update(t) {
+        l2.sx = lerp(from2, -1, t); l2.sy = 1 + .32 * Math.sin(Math.PI * t); applyLidRight();
+      }, done() { l2.sx = -1; l2.sy = 1; applyLidRight(); } });
+      d.plumeSteam.classList.add('go');
+      burst('呼——!', 452, 396, '#8AD6F8', { size: 52, rot: 7 });
+      d.cup.classList.remove('impatient', 'simmering');
+      setMood('yum'); Snd.ding();
+      spawnDrops(560, 500, 10);
+    });
+
+    /* 3) scoop & slurp */
+    after(440, () => {
+      tweenArm(S.arm, ARM.scoop, 380, Ease.inOutCubic, () => {
+        const scoop = { hx: ARM.scoop.hx, hy: ARM.scoop.hy, ang: ARM.scoop.ang };
+        const dip = { hx: scoop.hx + 6, hy: scoop.hy + 7, ang: scoop.ang + 4 };
+        tweenArm(scoop, dip, 110, Ease.outQuad, () => {
+          Snd.pop();
+          const lift = { hx: scoop.hx - 6, hy: scoop.hy - 14, ang: scoop.ang - 10 };
+          tweenArm(dip, lift, 160, Ease.outQuad, () => {
+            Snd.slurp();
+            burst('吸溜~!', 520, 324, '#FFD23F', { size: 68, rot: -7 });
+            d.slurpNoodles.setAttribute('opacity', 1);
+            S.slurp = { on: true, retract: false, retractFrom: 0 };
+            tweenArm(lift, ARM.mouth, 540, Ease.inOutCubic, () => {
+              S.slurp.retract = true; S.slurp.retractFrom = performance.now();
+              after(280, () => {
+                S.slurp.on = false; d.slurpNoodles.setAttribute('opacity', 0);
+                setMood('happy'); Snd.yum();
+                burst('真香!', 906, 250, '#FFD23F', { size: 74, rot: 8 });
+                spawnHearts(880, 430, 5); spawnStars(862, 330, 6);
+                d.person.classList.add('wiggle');
+                after(2100, () => d.person.classList.remove('wiggle'));
+                tweenArm(S.arm, ARM.rest, 320, Ease.outBack);
+                after(3500, () => { if (S.step === 4) showReplay(); });
+              });
+            });
+          });
+        });
+      });
+    });
+  }
+
+  function updateSlurp(now) {
+    const sl = S.slurp;
+    if (!sl || !sl.on) return;
+    const a = rad(S.arm.ang);
+    const bowl = { x: S.arm.hx + 122 * Math.cos(a), y: S.arm.hy + 122 * Math.sin(a) };
+    let u = 0;
+    if (sl.retract) u = clamp((now - sl.retractFrom) / 280, 0, 1);
+    const A = { x: lerp(572, bowl.x, u), y: lerp(506, bowl.y, u) };
+    const B = bowl;
+    const dx = B.x - A.x, dy = B.y - A.y, len = Math.hypot(dx, dy) || 1;
+    const nx = -dy / len, ny = dx / len;
+    const tt = now / 1000;
+    for (let i = 0; i < 3; i++) {
+      const wob = Math.sin(tt * 15 + i * 2.1) * 13 * (1 - u * .5);
+      const base = (i - 1) * 17;
+      const o1 = base + wob, o2 = base - wob;
+      const ax = A.x + (i - 1) * 7, ay = A.y + (i - 1) * 2;
+      const c1x = lerp(ax, B.x, .32) + nx * o1, c1y = lerp(ay, B.y, .32) + ny * o1 + 10;
+      const c2x = lerp(ax, B.x, .66) + nx * o2, c2y = lerp(ay, B.y, .66) + ny * o2 - 8;
+      const path = `M${ax.toFixed(1)} ${ay.toFixed(1)} C${c1x.toFixed(1)} ${c1y.toFixed(1)} ${c2x.toFixed(1)} ${c2y.toFixed(1)} ${B.x.toFixed(1)} ${B.y.toFixed(1)}`;
+      d['sn' + (i + 1)].setAttribute('d', path);
+      d['sn' + (i + 1) + 'i'].setAttribute('d', path);
+    }
+  }
+
+  function showReplay() {
+    if (S.finished) return;
+    S.finished = true; S.action = null;
+    instr.classList.add('off');
+    replayPanel.classList.add('show');
+    Snd.pop();
+  }
+
+  /* ============================================================
+     POINTER INPUT
+     ============================================================ */
+  function toStage(e) {
+    const r = game.getBoundingClientRect();
+    return { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H };
+  }
+
+  function onDown(e) {
+    if (e.button !== undefined && e.button !== 0) return;
+    if (e.target && e.target.closest && e.target.closest('button')) return;
+    if (S.screen !== 'play') return;
+    const p = toStage(e); lastP = p;
+    if (S.step === 1) {
+      e.preventDefault();
+      if (performance.now() - S.stepAt > 300) enterStep2();
+      return;
+    }
+    if (drag || !S.action) return;
+    e.preventDefault();
+    const A = S.action;
+    let handled = false;
+
+    if (A === 'tearLid' && flapAnyHit(p)) {
+      handled = true;
+      drag = { type: 'lid', start: p, prog: 0, lastX: p.x };
+      Snd.creak(); hideHint(); grabCursor(true);
+    } else if (A === 'spoonOut' && dist(p, PT.spoonCup) < 130) {
+      handled = true;
+      const off = { x: 508 - p.x, y: 500 - p.y };
+      drag = { type: 'spoon', start: p, off };
+      d.cupItems.classList.remove('show');
+      d.spoonFree.classList.add('show');
+      setSpoonPose(p.x + off.x, p.y + off.y, 72, .95);
+      Snd.pop(); hideHint(); grabCursor(true);
+    } else if (A === 'sachetOut' && dist(p, PT.sachetCup) < 125) {
+      handled = true;
+      const off = { x: 534 - p.x, y: 458 - p.y };
+      drag = { type: 'sachetOut', start: p, off };
+      d.cupItems.classList.remove('show');
+      d.sachetFree.classList.add('show');
+      setSachetPose(p.x + off.x, p.y + off.y, -72, .84);
+      Snd.crinkle(); hideHint(); grabCursor(true);
+    } else if (A === 'tearSachet' && dist(p, poseWorld(S.sp, 36, 0)) < 120) {
+      handled = true;
+      drag = { type: 'tearS', start: p, prog: 0, moved: 0 };
+      Snd.crinkle(); hideHint(); grabCursor(true);
+    } else if ((A === 'pourPowder' || A === 'sachetDrop') && dist(p, S.sp) < 145) {
+      handled = true;
+      drag = { type: 'sachetPour', start: p, off: { x: S.sp.x - p.x, y: S.sp.y - p.y }, freeRot: S.sp.rot };
+      S.holding = true; Snd.crinkle(); hideHint(); grabCursor(true);
+    } else if (A === 'pourWater' && !S.kettleBusy && dist(p, { x: S.kettle.x, y: S.kettle.y - 95 }) < 165) {
+      handled = true;
+      drag = { type: 'kettle', start: p, off: { x: S.kettle.x - p.x, y: S.kettle.y - p.y } };
+      S.holding = true; hideHint(); grabCursor(true); Snd.creak();
+    } else if (A === 'closeLid' && flapAnyHit(p)) {
+      handled = true;
+      drag = { type: 'lid2', start: p, prog: 0, lastX: p.x };
+      Snd.creak(); hideHint(); grabCursor(true);
+    } else if (A === 'pressAlarm' && dist(p, PT.clock) < 130) {
+      handled = true;
+      startTimelapse();
+    }
+    if (!handled && !drag) nudgeCurrent(p);
+  }
+
+  function onMove(e) {
+    if (S.screen !== 'play') return;
+    const p = toStage(e); lastP = p;
+    const dr = drag;
+    if (!dr) {
+      if (S.action) game.classList.toggle('can-grab', hitActive(p));
+      return;
+    }
+    if (dr.type === 'lid') {
+      const prog = clamp((p.x - dr.start.x) / 92, 0, 1);
+      dr.prog = prog;
+      S.flap.sx = -1 + 2 * prog;
+      S.flap.sy = 1 + .24 * Math.sin(Math.PI * prog);
+      applyFlap();
+      if (prog > .06 && Math.abs(p.x - dr.lastX) > 26) {
+        dr.lastX = p.x; Snd.creak();
+        const tw = tabWorld(); spawnBits(tw.x, tw.y - 6, 1, ['#E6EBF2', '#FFF3D9'], .5);
+      }
+    } else if (dr.type === 'spoon') {
+      const k = clamp((p.y - dr.start.y) / 130, 0, 1);
+      setSpoonPose(p.x + dr.off.x, p.y + dr.off.y, lerp(72, -6, k), .95);
+    } else if (dr.type === 'sachetOut') {
+      const k = clamp((p.y - dr.start.y) / 125, 0, 1);
+      setSachetPose(p.x + dr.off.x, p.y + dr.off.y, lerp(-72, -10, k), lerp(.84, .92, k));
+    } else if (dr.type === 'sachetPour') {
+      if (dr.locked) return;
+      dr.freeRot = lerp(dr.freeRot, -22, .3);
+      setSachetPose(p.x + dr.off.x, p.y + dr.off.y, dr.freeRot, .92);
+      if (!S.powderIn && !S.powderPouring) {
+        const open = poseWorld(S.sp, 46, 0);
+        if (dist(open, { x: 560, y: 460 }) < 155) startPowderPour();
+      }
+    } else if (dr.type === 'tearS') {
+      dr.prog = clamp((p.x - dr.start.x) / 55, 0, 1);
+      dr.moved = Math.max(dr.moved, Math.hypot(p.x - dr.start.x, p.y - dr.start.y));
+      d.sachetStrip.setAttribute('transform', `translate(${(dr.prog * 14).toFixed(1)} ${(dr.prog * 4).toFixed(1)}) rotate(${(dr.prog * 12).toFixed(1)} 48 0)`);
+    } else if (dr.type === 'kettle') {
+      if (S.kettleBusy) return;
+      if (S.pouring) {
+        if (dist(p, PT.cupTop) > 300) {
+          S.pouring = false; Snd.pourStop(); Snd.setDuck(1);
+          dr.off.x = S.kettle.x - p.x; dr.off.y = S.kettle.y - p.y;
+          setKettle();
+        }
+        return;
+      }
+      const k = S.kettle; k.x = p.x + dr.off.x; k.y = p.y + dr.off.y; k.ang = 0; setKettle();
+      if (dist(p, PT.cupTop) < 245) startPourWater();
+    } else if (dr.type === 'lid2') {
+      const prog = clamp((dr.start.x - p.x) / 92, 0, 1);
+      dr.prog = prog;
+      S.flap.sx = 1 - 2 * prog;
+      S.flap.sy = 1 + .22 * Math.sin(Math.PI * prog);
+      applyFlap();
+      if (prog > .06 && Math.abs(p.x - dr.lastX) > 26) {
+        dr.lastX = p.x; Snd.creak();
+        const tw = tabWorld(); spawnBits(tw.x, tw.y - 6, 1, ['#E6EBF2', '#FFF3D9'], .5);
+      }
+    }
+  }
+  function onUp(e) {
+    game.classList.remove('grabbing');
+    const dr = drag;
+    if (!dr) return;
+    if (e && e.clientX !== undefined) lastP = toStage(e);
+    if (dr.type === 'lid') {
+      drag = null;
+      if (dr.prog > .42) openLid(); else { Snd.creak(); snapFlap(-1); }
+    } else if (dr.type === 'spoon') {
+      drag = null; dropSpoon();
+    } else if (dr.type === 'sachetOut') {
+      drag = null; dropSachet();
+    } else if (dr.type === 'sachetPour') {
+      S.holding = false;
+      if (!dr.locked) { drag = null; dropSachet(); }
+    } else if (dr.type === 'tearS') {
+      drag = null;
+      if (dr.prog > .3 || dr.moved < 8) tearSachetNow(); else cancelTearS();
+    } else if (dr.type === 'lid2') {
+      drag = null;
+      if (dr.prog > .42) snapFlap(-1, closeLidDone); else snapFlap(1);
+    } else if (dr.type === 'kettle') {
+      drag = null; S.holding = false;
+      if (S.kettleBusy) return;
+      if (S.pouring && S.fill >= .93) { finishPour(); return; }
+      if (S.pouring) { S.pouring = false; Snd.pourStop(); Snd.setDuck(1); }
+      if (S.fill < 1) returnKettleHome(430);
+    }
+  }
+
+  /* ============================================================
+     RESET / START / BOOT
+     ============================================================ */
+  function resetScene() {
+    gen++;
+    timeouts.forEach(clearTimeout); timeouts = [];
+    tweens = [];
+    parts.forEach(p => { try { p.el.remove(); } catch (err) {} }); parts = [];
+    d.fxBursts.innerHTML = '';
+    Snd.stopLoops(); Snd.setDuck(1);
+    S = freshState();
+    drag = null; instrText = ''; lastP = { x: 0, y: 0 };
+    game.classList.remove('can-grab', 'grabbing');
+    scene.style.transform = '';
+    replayPanel.classList.remove('show'); instr.classList.remove('off', 'pop');
+    // cup
+    d.cup.classList.remove('simmering', 'impatient');
+    d.cupItems.classList.remove('show');
+    d.spoonFree.classList.remove('show');
+    d.sachetFree.classList.remove('show', 'torn', 'empty');
+    d.sachetStrip.style.cssText = ''; d.sachetStrip.removeAttribute('transform');
+    setSachetPose(PT.sachetPrep.x, PT.sachetPrep.y, PT.sachetPrep.rot, PT.sachetPrep.sc);
+    setSpoonPose(PT.spoonRest.x, PT.spoonRest.y, PT.spoonRest.rot, PT.spoonRest.sc);
+    applyFlap(); applyLidRight();
+    d.tearLine.classList.remove('show');
+    d.powderPile.setAttribute('opacity', 0);
+    updateWater();
+    // kettle
+    S.kettle = { x: K.home.x, y: K.home.y, ang: 0 };
+    d.kettle.classList.remove('hot');
+    setKettle();
+    // clock
+    d.clock.classList.remove('ticking', 'ring');
+    setClock('3:00', false);
+    d.clockDigits.classList.remove('pop');
+    // person & arm
+    d.person.classList.remove('show', 'lean', 'tummy', 'wiggle', 'mood-wait', 'mood-hungry', 'mood-yum', 'mood-happy');
+    d.cup.classList.remove('wig'); d.kettle.classList.remove('wig'); d.clock.classList.remove('wig'); d.sachetFree.classList.remove('wig');
+    d.person.setAttribute('transform', 'translate(800 860)');
+    d.armGroup.classList.remove('show', 'eager');
+    setArm(ARM.idle.hx, ARM.idle.hy, ARM.idle.ang);
+    d.slurpNoodles.setAttribute('opacity', 0);
+    d.plumeSteam.classList.remove('go');
+    d.bubbleGrowl.classList.remove('show'); d.bubbleSniff.classList.remove('show');
+    hideHint();
+  }
+
+  function startGame() {
+    resetScene();
+    S.screen = 'play';
+    instr.classList.remove('off');
+    enterStep1();
+  }
+
+  function beginGame() {
+    if (S.screen === 'play') return;
+    Snd.init(); Snd.jingleStart();
+    titleCard.classList.add('gone');
+    startGame();
+  }
+
+  function buildSunburst() {
+    const cx = 560, cy = 430, n = 18;
+    let html = '';
+    for (let i = 0; i < n; i++) {
+      const a0 = (i / n) * Math.PI * 2, a1 = ((i + 0.5) / n) * Math.PI * 2;
+      const rIn = 155, rOut = 470 + (i % 2) * 46;
+      const x0 = cx + Math.cos(a0) * rIn, y0 = cy + Math.sin(a0) * rIn;
+      const x1 = cx + Math.cos(a0) * rOut, y1 = cy + Math.sin(a0) * rOut;
+      const x2 = cx + Math.cos(a1) * rOut, y2 = cy + Math.sin(a1) * rOut;
+      const x3 = cx + Math.cos(a1) * rIn, y3 = cy + Math.sin(a1) * rIn;
+      html += `<path d="M${x0.toFixed(1)} ${y0.toFixed(1)} L${x1.toFixed(1)} ${y1.toFixed(1)} L${x2.toFixed(1)} ${y2.toFixed(1)} L${x3.toFixed(1)} ${y3.toFixed(1)} Z" fill="#FFE5A9" opacity="${i % 2 ? .5 : .8}"/>`;
+    }
+    d.sunburst.innerHTML = html;
+  }
+
+  function fit() {
+    const s = Math.min(window.innerWidth / W, window.innerHeight / H);
+    game.style.transform = `translate(-50%,-50%) scale(${s})`;
+  }
+
+  /* ---------- main loop ---------- */
+  let lastT = performance.now();
+  function frame(now) {
+    const dt = Math.min(.05, Math.max(0, (now - lastT) / 1000)); lastT = now;
+    stepTweens(now);
+    stepParts(now);
+    if (S.pouring) updatePouring(dt);
+    if (S.slurp && S.slurp.on) updateSlurp(now);
+    requestAnimationFrame(frame);
+  }
+
+  /* ---------- wire up ---------- */
+  buildSunburst();
+  resetScene();
+  fit();
+  window.addEventListener('resize', fit);
+  requestAnimationFrame(frame);
+
+  startBtn.addEventListener('click', beginGame);
+  againBtn.addEventListener('click', () => { Snd.init(); Snd.pop(); replayPanel.classList.remove('show'); startGame(); });
+  muteBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    Snd.init(); Snd.setMuted(!Snd.muted); syncMute();
+  });
+  function syncMute() {
+    muteBtn.classList.toggle('muted', Snd.muted);
+    muteBtn.setAttribute('aria-pressed', Snd.muted ? 'false' : 'true');
+  }
+  syncMute();
+
+  game.addEventListener('pointerdown', onDown);
+  window.addEventListener('pointermove', onMove);
+  window.addEventListener('pointerup', onUp);
+  window.addEventListener('pointercancel', onUp);
+  window.addEventListener('blur', () => { if (S.drag || drag) onUp(); });
+  window.addEventListener('contextmenu', e => { if (S.screen === 'play') e.preventDefault(); });
+
+  /* debug hook (harmless, used for automated checks) */
+  window.__slurp = { get S() { return S; }, get drag() { return drag; }, PT, K, ARM };
+})();
+</script>
+</body>
+</html>
