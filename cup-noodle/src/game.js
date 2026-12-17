@@ -36,39 +36,46 @@
   const replayPanel = $('replayPanel'), againBtn = $('againBtn');
   const titleCard = $('titleCard'), startBtn = $('startBtn');
   const d = {};
-  ['cup', 'cupItems', 'lidRight', 'lidFlap', 'tearLine', 'powderPile', 'waterRect', 'waterTop', 'waterHi',
+  ['cup', 'cupShadow', 'palm', 'palmShadow', 'cupItems', 'lidRight', 'lidFlap', 'tearLine', 'powderPile', 'waterRect', 'waterTop', 'waterHi',
     'noodlesInCup', 'kettle', 'kettleTilt', 'kettleShadow', 'stream', 'clock', 'clockDigits',
-    'spoonFree', 'sachetFree', 'sachetStrip', 'person', 'armGroup', 'armInk', 'armFill', 'spoonEat', 'hand',
+    'spoonFree', 'sachetFree', 'sachetStrip', 'person', 'personBob', 'armGroup', 'leftSleeve', 'rightSleeve', 'spoonEat', 'hand',
     'slurpNoodles', 'sn1i', 'sn2i', 'sn3i', 'sn1', 'sn2', 'sn3', 'bubbleGrowl', 'bubbleSniff',
-    'hint', 'fxBursts', 'plumeSteam', 'sunburst', 'spoonCup',
+    'hint', 'fxBursts', 'plumeSteam', 'sunburst', 'spoonCup', 'sachetCup', 'pupils',
     'sausage', 'casingLitter', 'sausageInBowl', 'sausageHeld'
   ].forEach(id => { d[id] = $(id); });
 
   /* ---------- geometry ---------- */
   const K = {
     home: { x: 212, y: 650 }, pivot: { x: -90, y: -120 }, tip: { x: 164, y: -158 },
-    pour: { x: 418, y: 386 }, pourAng: 55
+    pour: { x: 414, y: 350 }, pourAng: 55
   };
   const PT = {
     tabLocal: { x: 601, y: 522 },
-    spoonCup: { x: 470, y: 452 }, sachetCup: { x: 548, y: 440 },
-    spoonRest: { x: 296, y: 668, rot: -6, sc: .95 },
-    sachetPrep: { x: 735, y: 624, rot: -8, sc: .9 },
-    sachetRest: { x: 876, y: 624, rot: 5, sc: .88 },
-    sachetPour: { x: 609, y: 427, rot: 150, sc: .92 },
-    cupTop: { x: 560, y: 478 }, clock: { x: 1002, y: 502 },
-    shoulder: { x: 744, y: 468 }
+    spoonCup: { x: 485, y: 474, rot: 65, sc: 1 },
+    sachetCup: { x: 529, y: 435, rot: -76, sc: .9 },
+    spoonRest: { x: 344, y: 699, rot: -6, sc: .95 },
+    sachetPrep: { x: 786, y: 587, rot: -8, sc: 1.16 },
+    sachetRest: { x: 952, y: 643, rot: 5, sc: .85 },
+    sachetPour: { x: 543, y: 392, rot: 150, sc: 1.04 },
+    cupTop: { x: 560, y: 478 }, clock: { x: 1002, y: 502 }
   };
   const SA = {
-    home: { x: 760, y: 680, rot: -4, sc: .92 },
-    litter: { x: 856, y: 684, rot: -12, sc: .88 },
+    home: { x: 786, y: 686, rot: -4, sc: 1.12 },
+    litter: { x: 1006, y: 702, rot: -6, sc: .88 },
     heldScale: .82
   };
+  // The diner shifts left and draws the cup right until they share a center.
+  const SERVE = { x: 680, dy: 38 };
   const ARM = {
-    idle: { hx: 722, hy: 432, ang: 170 },
-    scoop: { hx: 681, hy: 441, ang: 150 },
-    mouth: { hx: 698, hy: 462, ang: -38 },
-    rest: { hx: 676, hy: 512, ang: -6 }
+    idle: { hx: 632, hy: 335, ang: 145 },
+    tap: { hx: 625, hy: 350, ang: 138 },
+    reach: { hx: 505, hy: 351, ang: 188 },
+    ready: { hx: 514, hy: 415, ang: 370 },
+    scoop: { hx: 550, hy: 446, ang: 398 },
+    sausage: { hx: 607, hy: 460, ang: 392 },
+    lift: { hx: 546, hy: 420, ang: 377 },
+    mouth: { hx: 562, hy: 400, ang: 354 },
+    rest: { hx: 506, hy: 407, ang: 369 }
   };
   const TEXT = {
     tearLid: '撕开一半的盖子',
@@ -76,7 +83,6 @@
     sachetOut: '拿出调料包',
     tearSachet: '撕开调料包',
     pourPowder: '把调料倒进杯子里',
-    sachetDrop: '把空袋子放到桌上',
     pourWater: '把开水倒进杯子里',
     closeLid: '把盖子合上',
     pressAlarm: '按下闹钟，等 3 分钟',
@@ -85,10 +91,10 @@
     peelCasing: '撕掉火腿肠的外皮',
     dropSausage: '把火腿肠放进碗里'
   };
-  const STEP_NAMES = ['', '准备中', '开吃前准备', '泡它！', '开盖加肠！', '开吃！'];
+  const STEP_NAMES = { 2: '拆包加料', 3: '加水泡面', 4: '加根火腿肠', 5: '开吃！' };
   const NUDGE = {
     tearLid: '先撕开一半的盖子！', spoonOut: '嘿，先拿勺子！', sachetOut: '还有调料包没拿！',
-    tearSachet: '先把调料包撕开！', pourPowder: '把调料倒进杯子里！', sachetDrop: '把空袋子放到桌上！',
+    tearSachet: '先把调料包撕开！', pourPowder: '把调料倒进杯子里！',
     pourWater: '先倒开水！', closeLid: '先把盖子合上！', pressAlarm: '最后按下闹钟！',
     tearOff: '先把盖子撕掉！', takeSausage: '拿起那根火腿肠！', peelCasing: '把火腿肠的外皮撕掉！', dropSausage: '把火腿肠放进碗里！'
   };
@@ -96,9 +102,9 @@
   /* ---------- state ---------- */
   function freshState() {
     return {
-      screen: 'title', step: 0, stepAt: 0, action: null, actionAt: 0, hintedOnce: false,
+      screen: 'title', step: 0, stepAt: 0, action: null, actionAt: 0,
       lidOpen: false, lidClosed: false, spoonOut: false, sachetOut: false, torn: false, empty: false,
-      powder: 0, powderIn: false, powderPouring: false, holding: false,
+      powder: 0, powderIn: false, powderPouring: false,
       fill: 0, pouring: false, kettleBusy: false, kettle: { x: K.home.x, y: K.home.y, ang: 0 },
       flap: { sx: -1, sy: 1, fx: 0, fy: 0, fr: 0 }, lid2: { sx: 1, sy: 1, fx: 0, fy: 0, fr: 0 },
       sg: { x: SA.home.x, y: SA.home.y, rot: SA.home.rot, sc: SA.home.sc },
@@ -107,7 +113,7 @@
       heldOn: false, heldK: 0, heldRot: 0,
       sp: { x: PT.sachetPrep.x, y: PT.sachetPrep.y, rot: PT.sachetPrep.rot, sc: PT.sachetPrep.sc },
       spo: { x: PT.spoonRest.x, y: PT.spoonRest.y, rot: PT.spoonRest.rot, sc: PT.spoonRest.sc },
-      arm: { hx: ARM.idle.hx, hy: ARM.idle.hy, ang: ARM.idle.ang },
+      arm: { ...ARM.idle }, reach: 0, pull: 0,
       slurp: null, counting: false, tLeft: 10, finale: false, finished: false
     };
   }
@@ -240,7 +246,8 @@
     }
   }
   function updateStrip(n) {
-    stepStrip.innerHTML = `第 <b>${n}</b> 步 / 共 5 步 · ${STEP_NAMES[n]}`;
+    stepStrip.innerHTML = Object.keys(STEP_NAMES).map(step =>
+      `<i class="${step <= n ? 'done' : ''}"></i>`).join('') + `<b>${STEP_NAMES[n]}</b>`;
   }
   function setClock(txt, pop) {
     if (d.clockDigits.textContent !== txt) {
@@ -280,17 +287,16 @@
   function hintPos(a) {
     switch (a) {
       case 'tearLid': return tabWorld();
-      case 'spoonOut': return { x: 470, y: 452 };
-      case 'sachetOut': return { x: 548, y: 440 };
+      case 'spoonOut': return poseWorld(PT.spoonCup, -54, 0);
+      case 'sachetOut': return PT.sachetCup;
       case 'tearSachet': return poseWorld(S.sp, 36, 0);
-      case 'pourPowder': return { x: 560, y: 470 };
-      case 'sachetDrop': return { x: S.sp.x, y: S.sp.y };
+      case 'pourPowder': return S.sp;
       case 'pourWater': return { x: S.kettle.x + 20, y: S.kettle.y - 100 };
       case 'closeLid': return tabWorld();
       case 'pressAlarm': return { x: PT.clock.x, y: PT.clock.y };
       case 'tearOff': return tabWorld();
       case 'takeSausage': case 'peelCasing': return { x: S.sg.x, y: S.sg.y - 10 };
-      case 'dropSausage': return { x: 560, y: 468 };
+      case 'dropSausage': return S.sg;
     }
     return null;
   }
@@ -299,14 +305,13 @@
     if (!pos) return;
     d.hint.setAttribute('transform', `translate(${pos.x} ${pos.y})`);
     d.hint.classList.add('show');
-    S.hintedOnce = true;
   }
   function hideHint() { d.hint.classList.remove('show'); }
 
   function wiggleTarget(a) {
     let el = null;
     if (a === 'tearLid' || a === 'spoonOut' || a === 'sachetOut' || a === 'closeLid' || a === 'tearOff') el = d.cup;
-    else if (a === 'tearSachet' || a === 'pourPowder' || a === 'sachetDrop') el = d.sachetFree;
+    else if (a === 'tearSachet' || a === 'pourPowder') el = d.sachetFree;
     else if (a === 'pourWater') el = d.kettle;
     else if (a === 'pressAlarm') el = d.clock;
     else if (a === 'takeSausage' || a === 'peelCasing' || a === 'dropSausage') el = d.sausage;
@@ -340,18 +345,17 @@
     hideHint();
     if (!name) { game.classList.remove('can-grab'); return; }
     if (TEXT[name]) setInstr(TEXT[name]);
-    const delay = S.hintedOnce ? 4000 : 1800;
-    after(delay, () => {
-      if (S.action === name && !S.drag && !drag && S.screen === 'play') showHintFor(name);
+    game.classList.toggle('can-grab', hitActive(lastP));
+    after(650, () => {
+      if (S.action === name && !drag && S.screen === 'play') showHintFor(name);
     });
   }
   function hitActive(p) {
     switch (S.action) {
       case 'tearLid': case 'closeLid': return flapAnyHit(p);
-      case 'spoonOut': return dist(p, PT.spoonCup) < 130;
-      case 'sachetOut': return dist(p, PT.sachetCup) < 125;
-      case 'tearSachet': return dist(p, poseWorld(S.sp, 36, 0)) < 120;
-      case 'pourPowder': case 'sachetDrop': return dist(p, S.sp) < 145;
+      case 'spoonOut': return dist(p, PT.spoonCup) < 116;
+      case 'sachetOut': return dist(p, PT.sachetCup) < 115;
+      case 'tearSachet': case 'pourPowder': return dist(p, S.sp) < 105;
       case 'pourWater': return !S.kettleBusy && dist(p, { x: S.kettle.x, y: S.kettle.y - 95 }) < 165;
       case 'pressAlarm': return dist(p, PT.clock) < 130;
       case 'tearOff': return flapAnyHit(p);
@@ -382,7 +386,7 @@
     d.waterHi.setAttribute('cx', 538); d.waterHi.setAttribute('cy', yw + 2);
     d.waterHi.setAttribute('rx', rw * .36); d.waterHi.setAttribute('ry', rw * .08);
     d.waterHi.setAttribute('opacity', op * .75); d.waterHi.setAttribute('fill', soup ? '#FFD9A0' : '#D6F2FF');
-    d.noodlesInCup.setAttribute('opacity', f >= 0.999 ? 1 : 0);
+    d.noodlesInCup.setAttribute('opacity', clamp((f - .52) * 2.1, 0, 1));
   }
   function kettleTip(bx, by, ang) {
     const a = rad(ang), c = Math.cos(a), s = Math.sin(a);
@@ -395,7 +399,7 @@
     d.kettleTilt.setAttribute('transform', `rotate(${k.ang} ${K.pivot.x} ${K.pivot.y})`);
     const tip = kettleTip(k.x, k.y, k.ang);
     const yw = 516 - 24 * S.fill;
-    const sk = clamp((yw + 6 - (tip.y - 4)) / 74, .16, 1);
+    const sk = clamp((Math.min(493, yw) - (tip.y - 4)) / 74, .16, 1.65);
     d.stream.setAttribute('transform', `translate(${tip.x} ${tip.y - 4}) scale(1 ${sk.toFixed(3)})`);
     d.stream.classList.toggle('go', S.pouring && k.ang > 26 && S.fill < 0.999);
     d.kettle.classList.toggle('pouring', S.pouring || k.ang > 4);
@@ -423,28 +427,53 @@
   }
   function syncHeld() {
     if (!S.heldOn) return;
-    const a = rad(S.arm.ang), c = Math.cos(a), s = Math.sin(a);
-    const bx = S.arm.hx + 119 * c, by = S.arm.hy + 119 * s;
-    const cx = bx + S.heldK * 58, cy = by - 2 + S.heldK * 14;
+    const bowl = spoonInHand(S.arm).bowl;
+    const cx = bowl.x + S.heldK * 41, cy = bowl.y - 2 + S.heldK * 5;
     d.sausageHeld.setAttribute('transform', `translate(${cx.toFixed(1)} ${cy.toFixed(1)}) rotate(${S.heldRot.toFixed(1)}) scale(${SA.heldScale})`);
   }
   function tweenPose(from, to, dur, ease, apply, done, tag) {
     const f = { x: from.x, y: from.y, rot: from.rot, sc: from.sc };
     tween({ dur, ease, tag, update(t) { apply(lerp(f.x, to.x, t), lerp(f.y, to.y, t), lerp(f.rot, to.rot, t), lerp(f.sc, to.sc, t)); }, done });
   }
+  function spoonInHand({ hx, hy, ang }) {
+    const c = Math.cos(rad(ang)), s = Math.sin(rad(ang));
+    // Foreshorten the handle only while turning it over during the pull.
+    const reach = 1 - .5 * Math.max(0, -s) ** 4;
+    const x = hx + 60 * reach * c, y = hy + 60 * reach * s;
+    const sc = .92;
+    return { x, y, rot: ang, sc, reach,
+      bowl: { x: x + 64 * sc * reach * c, y: y + 64 * sc * reach * s } };
+  }
   function setArm(hx, hy, ang) {
     S.arm = { hx, hy, ang };
-    const a = rad(ang), c = Math.cos(a), s = Math.sin(a);
-    d.spoonEat.setAttribute('transform', `translate(${(hx + 60 * c).toFixed(1)} ${(hy + 60 * s).toFixed(1)}) rotate(${ang.toFixed(1)}) scale(.92)`);
-    d.hand.setAttribute('transform', `translate(${hx.toFixed(1)} ${hy.toFixed(1)})`);
-    const sx = PT.shoulder.x, sy = PT.shoulder.y;
-    const dx = hx - sx, dy = hy - sy, len = Math.hypot(dx, dy) || 1;
-    let nx = -dy / len, ny = dx / len;
-    if (ny < 0) { nx = -nx; ny = -ny; }
-    const bend = clamp(len * .38, 16, 62);
-    const cx = (sx + hx) / 2 + nx * bend, cy = (sy + hy) / 2 + ny * bend + 5;
-    const path = `M${sx} ${sy} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${hx.toFixed(1)} ${hy.toFixed(1)}`;
-    d.armInk.setAttribute('d', path); d.armFill.setAttribute('d', path);
+    const spoon = spoonInHand(S.arm);
+    d.spoonEat.setAttribute('transform', `translate(${spoon.x} ${spoon.y}) rotate(${ang}) scale(${spoon.sc * spoon.reach} ${spoon.sc})`);
+    d.hand.setAttribute('transform', `translate(${hx} ${hy}) rotate(${(ang - 250) * .21})`);
+  }
+  function syncSleeves() {
+    // Both shoulders follow the animated torso, independently of the hands.
+    const stage = scene.getCTM(), torso = d.personBob.getCTM();
+    if (!stage || !torso || stage.a * stage.d === stage.b * stage.c) return;
+    // WebKit returns SVGMatrix, not DOMMatrix. Both expose the six affine
+    // coefficients, but only DOMMatrix provides transformPoint().
+    const { a, b, c, d: scaleY, e, f } = stage.inverse().multiply(torso);
+    const shoulder = x => ({ x: a * x - c * 123 + e, y: b * x - scaleY * 123 + f });
+    const left = shoulder(54), right = shoulder(-54);
+    const { reach, pull } = S;
+    const slide = (SERVE.x - PT.cupTop.x) * pull;
+    // Once the fingers make contact they travel with the rim, not the shoulder.
+    const px = lerp(849, 669, reach) + slide;
+    const py = lerp(562, 548, reach) - 34 * Math.sin(Math.PI * reach) + SERVE.dy * pull;
+    d.palm.setAttribute('transform', `translate(${px} ${py}) rotate(${reach * 84})`);
+    const elbow = left.x + 47 + 61 * pull;
+    d.leftSleeve.setAttribute('d', `M${left.x} ${left.y} Q${elbow} ${left.y + 23} ${elbow} ${526 + 23 * pull} Q${elbow} ${py - 12} ${px + 12} ${py}`);
+
+    // One continuous sleeve from shoulder to fist. The moving hand bends it.
+    const { hx, hy } = S.arm;
+    const { x: sx, y: sy } = right;
+    const start = `${sx - 72} ${sy - 30 + 126 * pull}`;
+    const end = `${hx - 10 - 96 * pull} ${hy + 74 - 40 * pull}`;
+    d.rightSleeve.setAttribute('d', `M${sx} ${sy - 10} C${start} ${end} ${hx} ${hy}`);
   }
   function tweenArm(from, to, dur, ease, done) {
     const f = { hx: from.hx, hy: from.hy, ang: from.ang };
@@ -456,23 +485,8 @@
   /* ============================================================
      FLOW
      ============================================================ */
-  function enterStep1() {
-    if (S.step !== 0) return;
-    S.step = 1; S.stepAt = performance.now(); S.action = null;
-    updateStrip(1); setInstr('看看就好，别动手~'); hideHint();
-    d.kettle.classList.add('hot');
-    after(650, () => Snd.tick()); after(1500, () => Snd.tick());
-    after(2800, () => {
-      if (S.step !== 1) return;
-      burst('轮到你啦!', 600, 336, '#FFD23F', { size: 66, rot: -5 }); Snd.pop();
-      after(430, () => { if (S.step === 1) enterStep2(); });
-    });
-  }
-
   function enterStep2() {
-    if (S.step !== 1) return;
     S.step = 2; S.stepAt = performance.now(); S.action = null;
-    d.kettle.classList.remove('hot');
     updateStrip(2); Snd.pop();
     d.tearLine.classList.add('show');
     setAction('tearLid');
@@ -513,7 +527,7 @@
       Snd.clink();
       burst('叮!', 345, 630, '#FFD23F', { size: 46, rot: -6 });
       spawnStars(385, 650, 3);
-      after(280, () => { if (S.step === 2) setAction('sachetOut'); });
+      setAction('sachetOut');
     }, 'spoon');
   }
 
@@ -528,7 +542,7 @@
         if (S.step === 2) after(260, () => enterStep3());
       } else {
         S.sachetOut = true;
-        after(220, () => { if (S.step === 2) setAction('tearSachet'); });
+        setAction(S.torn ? 'pourPowder' : 'tearSachet');
       }
     }, 'sachet');
   }
@@ -563,7 +577,7 @@
   function startPowderPour() {
     if (S.powderPouring || S.powderIn) return;
     S.powderPouring = true; S.action = null; hideHint();
-    if (drag) drag.locked = true;
+    setInstr('一粒也不能浪费！');
     Snd.hiss(1.05); Snd.crinkle();
     tweenPose(S.sp, PT.sachetPour, 170, Ease.outBack, setSachetPose, () => {
       const p0 = S.powder;
@@ -577,25 +591,9 @@
         d.sachetFree.classList.add('empty');
         Snd.pop();
         burst('哗啦!', 640, 372, '#FFD23F', { size: 46, rot: -5 });
-        if (S.holding && drag && drag.type === 'sachetPour') {
-          drag.locked = false;
-          drag.off = { x: S.sp.x - lastP.x, y: S.sp.y - lastP.y };
-          drag.freeRot = S.sp.rot;
-          if (S.step === 2) setAction('sachetDrop');
-        } else {
-          drag = null;
-          autoDropSachet();
-        }
+        dropSachet();
       } });
     }, 'sachetPour');
-  }
-  function autoDropSachet() {
-    S.action = null; hideHint();
-    tweenPose(S.sp, PT.sachetRest, 360, Ease.outBack, setSachetPose, () => {
-      Snd.thud();
-      burst('啪嗒', 918, 584, '#FFD23F', { size: 40, rot: 6 });
-      if (S.step === 2) after(260, () => enterStep3());
-    }, 'sachet');
   }
 
   /* ---------- step 3 actions ---------- */
@@ -609,11 +607,11 @@
   function startPourWater() {
     if (S.pouring || S.kettleBusy) return;
     S.pouring = true; S.action = null; hideHint();
+    setInstr('咕嘟咕嘟…');
     Snd.pourStart(); Snd.setDuck(.65);
   }
   function finishPour() {
     S.pouring = false; S.fill = 1; S.kettleBusy = true; S.action = null; hideHint();
-    drag = null; S.holding = false;
     updateWater(); Snd.pourStop(); Snd.setDuck(1);
     Snd.pop();
     burst('咕嘟咕嘟!', 566, 396, '#8AD6F8', { size: 54, rot: -4 });
@@ -645,7 +643,7 @@
     const kf = 1 - Math.exp(-dt * 9);
     k.x = lerp(k.x, K.pour.x, kf); k.y = lerp(k.y, K.pour.y, kf); k.ang = lerp(k.ang, K.pourAng, kf);
     if (k.ang > 45) {
-      S.fill = Math.min(1, S.fill + dt / 1.75);
+      S.fill = Math.min(1, S.fill + dt / 1.3);
       updateWater();
       Snd.pourUpdate(S.fill);
       if (S.fill >= 1) {
@@ -672,7 +670,7 @@
     S.action = null; hideHint();
     Snd.click(); Snd.timelapse(); Snd.setDuck(.8);
     d.clock.classList.add('ticking');
-    setInstr('3 分钟后…');
+    setInstr('快进中，假装等了 3 分钟…');
     after(1000, () => { if (S.step === 3) burst('滴答滴答…', 680, 330, '#FFD23F', { size: 46, rot: -5 }); });
     tween({ dur: 4500, ease: Ease.linear, update(t) {
       const rem = Math.max(0, Math.round(180 * (1 - t)));
@@ -708,28 +706,24 @@
     S.lidGone = true;
     spawnBits(560, 470, 13, ['#E6EBF2', '#C9D2DD', '#FFF3D9'], 1.1);
     spawnDrops(560, 492, 9);
+    d.cup.classList.remove('simmering');
     d.plumeSteam.classList.add('go');
     const f = S.flap, l2 = S.lid2;
     Snd.whoosh();
     tween({ dur: 700, ease: Ease.outCubic, update(t) {
-      f.fx = 720 * t; f.fy = -500 * t + Math.sin(Math.PI * t) * -44; f.fr = 440 * t; applyFlap();
-    } });
-    tween({ dur: 760, ease: Ease.outCubic, update(t) {
-      l2.fx = 660 * t; l2.fy = -480 * t + Math.sin(Math.PI * t) * -30; l2.fr = -340 * t; applyLidRight();
+      f.fx = l2.fx = 720 * t;
+      f.fy = l2.fy = -500 * t - Math.sin(Math.PI * t) * 44;
+      f.fr = l2.fr = 440 * t;
+      applyFlap(); applyLidRight();
     } });
     after(420, () => { if (S.step === 4) setAction('takeSausage'); });
   }
 
-  function clampCounter(x, y) {
-    return { x: clamp(x, 160, 1040), y: clamp(y, 626, 686) };
-  }
-  function takeSausageDone() {
+  function liftSausage() {
     S.action = null; hideHint();
-    const to = clampCounter(S.sg.x, S.sg.y);
     Snd.crinkle();
-    tweenPose(S.sg, { x: to.x, y: to.y, rot: -6, sc: SA.home.sc }, 240, Ease.outBack, setSausagePose, () => {
-      Snd.thud();
-      after(220, () => { if (S.step === 4) setAction('peelCasing'); });
+    tweenPose(S.sg, { x: 780, y: 464, rot: -14, sc: 1.36 }, 280, Ease.outBack, setSausagePose, () => {
+      setAction(S.casingOff ? 'dropSausage' : 'peelCasing');
     }, 'sausage');
   }
   function peelCasingNow() {
@@ -748,12 +742,10 @@
   function startSausagePlop() {
     if (S.sausageIn || S.plopping) return;
     S.plopping = true; S.action = null; hideHint();
-    if (drag) drag.locked = true;
     Snd.whoosh();
-    tweenPose(S.sg, { x: 588, y: 498, rot: 70, sc: .3 }, 230, Ease.inQuad, setSausagePose, () => {
+    tweenPose(S.sg, { x: 592, y: 492, rot: -16, sc: .7 }, 230, Ease.inQuad, setSausagePose, () => {
       d.sausage.style.opacity = 0;
       S.sausageIn = true; S.plopping = false;
-      drag = null; S.holding = false;
       d.sausageInBowl.setAttribute('opacity', 1);
       Snd.plop(); shake(4);
       burst('扑通!', 616, 390, '#8AD6F8', { size: 58, rot: -5 });
@@ -774,18 +766,23 @@
     if (S.step !== 4) return;
     S.action = null; hideHint();
     S.counting = true; S.tLeft = 10; setClock('10', true);
-    setInstr('等 10 秒，让火腿肠热透~');
+    setInstr('火腿肠在泡温泉…');
     d.cup.classList.add('impatient');
     Snd.pop(); Snd.whoosh(); Snd.setDuck(1);
     d.person.classList.add('show'); setMood('wait');
     setArm(ARM.idle.hx, ARM.idle.hy, ARM.idle.ang);
-    tween({ dur: 680, ease: Ease.outBack, update(t) {
+    const from = S.spo, to = spoonInHand(ARM.idle);
+    tween({ dur: 680, ease: Ease.outBack, update(t, elapsed) {
+      const u = Ease.inOutQuad(elapsed);
+      setSpoonPose(lerp(from.x, to.x, u), lerp(from.y, to.y, u) - 104 * Math.sin(Math.PI * u),
+        lerp(from.rot, to.rot, u), lerp(from.sc, to.sc, u));
       d.person.setAttribute('transform', `translate(800 ${(560 + lerp(290, 0, t)).toFixed(1)})`);
     }, done() {
       d.person.setAttribute('transform', 'translate(800 560)');
+      d.spoonFree.classList.remove('show');
       d.armGroup.classList.add('show');
     } });
-    for (let k = 1; k <= 10; k++) after(k * 1000, () => onCountTick(10 - k));
+    for (let k = 1; k <= 10; k++) after(k * 410, () => onCountTick(10 - k));
   }
 
   function onCountTick(rem) {
@@ -812,23 +809,48 @@
     }
   }
   function drumSpoon() {
-    const base = { hx: ARM.idle.hx, hy: ARM.idle.hy, ang: ARM.idle.ang };
-    const down = { hx: ARM.idle.hx - 4, hy: ARM.idle.hy + 15, ang: ARM.idle.ang - 7 };
     const tap = i => {
       if (!S.counting) return;
-      tweenArm(base, down, 90, Ease.outQuad, () => {
+      tweenArm(ARM.idle, ARM.tap, 90, Ease.outQuad, () => {
         Snd.tick(false);
-        burst('哒!', 588, 418, '#FFD23F', { size: 30, rot: i % 2 ? 8 : -8 });
-        tweenArm(down, base, 110, Ease.outQuad, () => { if (i < 2) after(60, () => tap(i + 1)); });
+        burst('哒!', 458, 402, '#FFD23F', { size: 30, rot: i % 2 ? 8 : -8 });
+        tweenArm(ARM.tap, ARM.idle, 110, Ease.outQuad, () => { if (i < 2) after(60, () => tap(i + 1)); });
       });
     };
     tap(0);
+  }
+
+  function positionCup(pull) {
+    S.pull = pull;
+    const shift = `translate(${(SERVE.x - PT.cupTop.x) * pull} ${SERVE.dy * pull})`;
+    for (const el of [d.cup, d.cupShadow, d.plumeSteam]) el.setAttribute('transform', shift);
+  }
+
+  function bringCupOver(done) {
+    const from = S.arm;
+    tween({ dur: 450, ease: Ease.inOutQuad, update(t) {
+      S.reach = t;
+      d.person.setAttribute('transform', `translate(${lerp(800, SERVE.x, t)} 560)`);
+      d.palmShadow.setAttribute('opacity', .25 * (1 - t));
+      setArm(lerp(from.hx, ARM.reach.hx, t), lerp(from.hy, ARM.reach.hy, t), lerp(from.ang, ARM.reach.ang, t));
+    }, done() {
+      Snd.whoosh();
+      tween({ dur: 530, ease: Ease.inOutQuad, update(t) {
+        positionCup(t);
+        // Swing wide while turning the spoon so it clears the eyes.
+        setArm(lerp(ARM.reach.hx, ARM.ready.hx, t) - 37 * Math.sin(Math.PI * t),
+          lerp(ARM.reach.hy, ARM.ready.hy, t), lerp(ARM.reach.ang, ARM.ready.ang, t));
+      }, done() {
+        Snd.thud(); done();
+      } });
+    } });
   }
 
   function finale() {
     if (S.finale) return;
     S.finale = true; S.counting = false; S.action = null; hideHint();
     S.step = 5; updateStrip(5);
+    d.sunburst.classList.add('show');
     cancelTag('arm'); cancelTag('shake');
     d.armGroup.classList.remove('eager');
     d.person.classList.remove('lean', 'tummy');
@@ -847,23 +869,23 @@
     spawnDrops(560, 496, 10);
 
     /* 3) noodle slurp, then the sausage */
-    after(420, () => {
+    bringCupOver(() => {
       tweenArm(S.arm, ARM.scoop, 360, Ease.inOutCubic, () => {
-        const scoop = { hx: ARM.scoop.hx, hy: ARM.scoop.hy, ang: ARM.scoop.ang };
+        const scoop = ARM.scoop;
         const dip = { hx: scoop.hx + 6, hy: scoop.hy + 7, ang: scoop.ang + 4 };
         tweenArm(scoop, dip, 100, Ease.outQuad, () => {
           Snd.pop();
-          const lift = { hx: scoop.hx - 6, hy: scoop.hy - 14, ang: scoop.ang - 10 };
+          const lift = ARM.lift;
           tweenArm(dip, lift, 150, Ease.outQuad, () => {
             Snd.slurp();
-            burst('吸溜~!', 512, 318, '#FFD23F', { size: 68, rot: -7 });
+            burst('吸溜~!', 418, 318, '#FFD23F', { size: 68, rot: -7 });
             d.slurpNoodles.setAttribute('opacity', 1);
             S.slurp = { on: true, retract: false, retractFrom: 0 };
-            tweenArm(lift, ARM.mouth, 540, Ease.inOutCubic, () => {
+            tweenArm(lift, ARM.mouth, 600, Ease.inOutQuad, () => {
               S.slurp.retract = true; S.slurp.retractFrom = performance.now();
               after(280, () => {
                 S.slurp.on = false; d.slurpNoodles.setAttribute('opacity', 0);
-                spawnStars(760, 332, 3);
+                spawnStars(SERVE.x - 40, 332, 3);
                 after(170, sausageBeat);
               });
             });
@@ -875,8 +897,8 @@
 
   function sausageBeat() {
     if (S.step !== 5) return;
-    tweenArm(S.arm, ARM.scoop, 340, Ease.inOutCubic, () => {
-      const scoop = { hx: ARM.scoop.hx, hy: ARM.scoop.hy, ang: ARM.scoop.ang };
+    tweenArm(S.arm, ARM.sausage, 480, Ease.inOutQuad, () => {
+      const scoop = ARM.sausage;
       const dip = { hx: scoop.hx + 6, hy: scoop.hy + 8, ang: scoop.ang + 4 };
       tweenArm(scoop, dip, 110, Ease.outQuad, () => {
         /* fish the sausage out of the soup */
@@ -885,19 +907,19 @@
         d.sausageHeld.classList.remove('bitten');
         S.heldOn = true; S.heldK = 0; S.heldRot = -24;
         Snd.pop();
-        const lift = { hx: scoop.hx - 6, hy: scoop.hy - 16, ang: scoop.ang - 8 };
+        const lift = { hx: 590, hy: 425, ang: 381 };
         tweenArm(dip, lift, 170, Ease.outQuad, () => {
           Snd.whoosh();
           const fromArm = { hx: S.arm.hx, hy: S.arm.hy, ang: S.arm.ang };
-          tween({ tag: 'arm', dur: 560, ease: Ease.inOutCubic, update(t) {
+          tween({ tag: 'arm', dur: 600, ease: Ease.inOutQuad, update(t) {
             setArm(lerp(fromArm.hx, ARM.mouth.hx, t), lerp(fromArm.hy, ARM.mouth.hy, t), lerp(fromArm.ang, ARM.mouth.ang, t));
             S.heldK = t; S.heldRot = lerp(-24, 12, t);
           }, done() {
             /* crunch! */
             Snd.crunch(); shake(5);
             d.sausageHeld.classList.add('bitten');
-            burst('咔滋!', 652, 318, '#FFD23F', { size: 66, rot: -7 });
-            spawnBits(800, 392, 6, ['#FFC6AC', '#F9967F', '#FFE27A'], .55);
+            burst('咔滋!', 454, 318, '#FFD23F', { size: 66, rot: -7 });
+            spawnBits(SERVE.x, 392, 6, ['#FFC6AC', '#F9967F', '#FFE27A'], .55);
             after(240, () => {
               setMood('happy'); Snd.yum();
               burst('真香!', 906, 240, '#FFD23F', { size: 74, rot: 8 });
@@ -917,11 +939,10 @@
   function updateSlurp(now) {
     const sl = S.slurp;
     if (!sl || !sl.on) return;
-    const a = rad(S.arm.ang);
-    const bowl = { x: S.arm.hx + 122 * Math.cos(a), y: S.arm.hy + 122 * Math.sin(a) };
+    const bowl = spoonInHand(S.arm).bowl;
     let u = 0;
     if (sl.retract) u = clamp((now - sl.retractFrom) / 280, 0, 1);
-    const A = { x: lerp(572, bowl.x, u), y: lerp(506, bowl.y, u) };
+    const A = { x: lerp(SERVE.x - 24, bowl.x, u), y: lerp(496 + SERVE.dy, bowl.y, u) };
     const B = bowl;
     const dx = B.x - A.x, dy = B.y - A.y, len = Math.hypot(dx, dy) || 1;
     const nx = -dy / len, ny = dx / len;
@@ -958,209 +979,118 @@
   function onDown(e) {
     if (e.button !== undefined && e.button !== 0) return;
     if (e.target && e.target.closest && e.target.closest('button')) return;
-    if (S.screen !== 'play') return;
-    const p = toStage(e); lastP = p;
-    if (S.step === 1) {
-      e.preventDefault();
-      if (performance.now() - S.stepAt > 300) enterStep2();
-      return;
-    }
-    if (drag || !S.action) return;
+    if (S.screen !== 'play' || drag || !S.action || e.isPrimary === false) return;
+    const p = lastP = toStage(e);
     e.preventDefault();
-    const A = S.action;
-    let handled = false;
-
-    if (A === 'tearLid' && flapAnyHit(p)) {
-      handled = true;
-      drag = { type: 'lid', start: p, prog: 0, lastX: p.x };
-      Snd.creak(); hideHint(); grabCursor(true);
-    } else if (A === 'spoonOut' && dist(p, PT.spoonCup) < 130) {
-      handled = true;
-      const off = { x: 508 - p.x, y: 500 - p.y };
-      drag = { type: 'spoon', start: p, off };
-      d.cupItems.classList.remove('show');
-      d.spoonFree.classList.add('show');
-      setSpoonPose(p.x + off.x, p.y + off.y, 72, .95);
-      Snd.pop(); hideHint(); grabCursor(true);
-    } else if (A === 'sachetOut' && dist(p, PT.sachetCup) < 125) {
-      handled = true;
-      const off = { x: 534 - p.x, y: 458 - p.y };
-      drag = { type: 'sachetOut', start: p, off };
-      d.cupItems.classList.remove('show');
-      d.sachetFree.classList.add('show');
-      setSachetPose(p.x + off.x, p.y + off.y, -72, .84);
-      Snd.crinkle(); hideHint(); grabCursor(true);
-    } else if (A === 'tearSachet' && dist(p, poseWorld(S.sp, 36, 0)) < 120) {
-      handled = true;
-      drag = { type: 'tearS', start: p, prog: 0, moved: 0 };
-      Snd.crinkle(); hideHint(); grabCursor(true);
-    } else if ((A === 'pourPowder' || A === 'sachetDrop') && dist(p, S.sp) < 145) {
-      handled = true;
-      drag = { type: 'sachetPour', start: p, off: { x: S.sp.x - p.x, y: S.sp.y - p.y }, freeRot: S.sp.rot };
-      S.holding = true; Snd.crinkle(); hideHint(); grabCursor(true);
-    } else if (A === 'pourWater' && !S.kettleBusy && dist(p, { x: S.kettle.x, y: S.kettle.y - 95 }) < 165) {
-      handled = true;
-      drag = { type: 'kettle', start: p, off: { x: S.kettle.x - p.x, y: S.kettle.y - p.y } };
-      S.holding = true; hideHint(); grabCursor(true); Snd.creak();
-    } else if (A === 'closeLid' && flapAnyHit(p)) {
-      handled = true;
-      drag = { type: 'lid2', start: p, prog: 0, lastX: p.x };
-      Snd.creak(); hideHint(); grabCursor(true);
-    } else if (A === 'pressAlarm' && dist(p, PT.clock) < 130) {
-      handled = true;
-      startTimelapse();
-    } else if (A === 'tearOff' && flapAnyHit(p)) {
-      handled = true;
-      drag = { type: 'lid3', start: p, prog: 0, lastX: p.x };
-      Snd.creak(); hideHint(); grabCursor(true);
-    } else if (A === 'takeSausage' && dist(p, S.sg) < 110) {
-      handled = true;
-      drag = { type: 'sausageTake', start: p, off: { x: S.sg.x - p.x, y: S.sg.y - p.y }, moved: 0 };
-      Snd.crinkle(); hideHint(); grabCursor(true);
-    } else if (A === 'peelCasing' && dist(p, S.sg) < 115) {
-      handled = true;
-      drag = { type: 'peel', start: p, prog: 0, moved: 0 };
-      Snd.creak(); hideHint(); grabCursor(true);
-    } else if (A === 'dropSausage' && dist(p, S.sg) < 115) {
-      handled = true;
-      drag = { type: 'sausageDrop', start: p, off: { x: S.sg.x - p.x, y: S.sg.y - p.y }, moved: 0 };
-      Snd.crinkle(); hideHint(); grabCursor(true);
-    }
-    if (!handled && !drag) nudgeCurrent(p);
+    if (!hitActive(p)) return nudgeCurrent(p);
+    game.classList.remove('can-grab');
+    if (S.action === 'pressAlarm') return startTimelapse();
+    if (e.isTrusted) game.setPointerCapture?.(e.pointerId);
+    hideHint(); grabCursor(true);
+    const origins = { spoonOut: PT.spoonCup, sachetOut: PT.sachetCup, pourPowder: S.sp,
+      pourWater: S.kettle, takeSausage: S.sg, peelCasing: S.sg, dropSausage: S.sg };
+    const from = origins[S.action] || p;
+    drag = { id: e.pointerId, type: S.action, start: p, lastX: p.x, moved: 0,
+      from: { ...from }, off: { x: from.x - p.x, y: from.y - p.y } };
+    if (S.action === 'spoonOut' || S.action === 'sachetOut') {
+      // Swap only the picked item for its unclipped, draggable counterpart.
+      const spoon = S.action === 'spoonOut';
+      (spoon ? d.spoonCup : d.sachetCup).setAttribute('visibility', 'hidden');
+      const item = spoon ? d.spoonFree : d.sachetFree;
+      $('fg').insertBefore(item, $('fxLayer')); // Keep dragged items above the kettle.
+      item.classList.add('show');
+      (spoon ? setSpoonPose : setSachetPose)(from.x, from.y, from.rot, from.sc);
+      Snd.pop();
+    } else if (['tearLid', 'tearOff', 'closeLid', 'pourWater'].includes(S.action)) Snd.creak();
+    else Snd.crinkle();
   }
 
   function onMove(e) {
-    if (S.screen !== 'play') return;
-    const p = toStage(e); lastP = p;
+    if (S.screen !== 'play' || (drag && drag.id !== e.pointerId)) return;
+    const p = lastP = toStage(e);
+    const gaze = Math.atan2(p.y - S.kettle.y + 91, p.x - S.kettle.x);
+    d.pupils.setAttribute('transform', `translate(${5 * Math.cos(gaze)} ${8 * Math.sin(gaze)})`);
     const dr = drag;
     if (!dr) {
       if (S.action) game.classList.toggle('can-grab', hitActive(p));
       return;
     }
-    if (dr.type === 'lid') {
-      const prog = clamp((p.x - dr.start.x) / 92, 0, 1);
-      dr.prog = prog;
-      S.flap.sx = -1 + 2 * prog;
+    const delta = dist(p, dr.start);
+    dr.moved = Math.max(dr.moved, delta);
+    const x = clamp(p.x + dr.off.x, 90, W - 90), y = clamp(p.y + dr.off.y, 110, H - 42);
+    const k = clamp(delta / 145, 0, 1);
+    if (['tearLid', 'closeLid', 'tearOff'].includes(dr.type)) {
+      const prog = clamp(delta / 92, 0, 1);
+      S.flap.sx = (dr.type === 'closeLid' ? -1 : 1) * (2 * prog - 1);
       S.flap.sy = 1 + .24 * Math.sin(Math.PI * prog);
       applyFlap();
       if (prog > .06 && Math.abs(p.x - dr.lastX) > 26) {
         dr.lastX = p.x; Snd.creak();
         const tw = tabWorld(); spawnBits(tw.x, tw.y - 6, 1, ['#E6EBF2', '#FFF3D9'], .5);
       }
-    } else if (dr.type === 'spoon') {
-      const k = clamp((p.y - dr.start.y) / 130, 0, 1);
-      setSpoonPose(p.x + dr.off.x, p.y + dr.off.y, lerp(72, -6, k), .95);
-    } else if (dr.type === 'sachetOut') {
-      const k = clamp((p.y - dr.start.y) / 125, 0, 1);
-      setSachetPose(p.x + dr.off.x, p.y + dr.off.y, lerp(-72, -10, k), lerp(.84, .92, k));
-    } else if (dr.type === 'sachetPour') {
-      if (dr.locked) return;
-      dr.freeRot = lerp(dr.freeRot, -22, .3);
-      setSachetPose(p.x + dr.off.x, p.y + dr.off.y, dr.freeRot, .92);
-      if (!S.powderIn && !S.powderPouring) {
-        const open = poseWorld(S.sp, 46, 0);
-        if (dist(open, { x: 560, y: 460 }) < 155) startPowderPour();
-      }
-    } else if (dr.type === 'tearS') {
-      dr.prog = clamp((p.x - dr.start.x) / 55, 0, 1);
-      dr.moved = Math.max(dr.moved, Math.hypot(p.x - dr.start.x, p.y - dr.start.y));
-      d.sachetStrip.setAttribute('transform', `translate(${(dr.prog * 14).toFixed(1)} ${(dr.prog * 4).toFixed(1)}) rotate(${(dr.prog * 12).toFixed(1)} 48 0)`);
-    } else if (dr.type === 'kettle') {
-      if (S.kettleBusy) return;
-      if (S.pouring) {
-        if (dist(p, PT.cupTop) > 300) {
-          S.pouring = false; Snd.pourStop(); Snd.setDuck(1);
-          dr.off.x = S.kettle.x - p.x; dr.off.y = S.kettle.y - p.y;
-          setKettle();
-        }
-        return;
-      }
-      const k = S.kettle; k.x = p.x + dr.off.x; k.y = p.y + dr.off.y; k.ang = 0; setKettle();
-      if (dist(p, PT.cupTop) < 245) startPourWater();
-    } else if (dr.type === 'lid2') {
-      const prog = clamp((dr.start.x - p.x) / 92, 0, 1);
-      dr.prog = prog;
-      S.flap.sx = 1 - 2 * prog;
-      S.flap.sy = 1 + .22 * Math.sin(Math.PI * prog);
-      applyFlap();
-      if (prog > .06 && Math.abs(p.x - dr.lastX) > 26) {
-        dr.lastX = p.x; Snd.creak();
-        const tw = tabWorld(); spawnBits(tw.x, tw.y - 6, 1, ['#E6EBF2', '#FFF3D9'], .5);
-      }
-    } else if (dr.type === 'lid3') {
-      const prog = clamp((p.x - dr.start.x) / 96, 0, 1);
-      dr.prog = prog;
-      S.flap.sx = -1 + 2 * prog;
-      S.flap.sy = 1 + .24 * Math.sin(Math.PI * prog);
-      applyFlap();
-      if (prog > .06 && Math.abs(p.x - dr.lastX) > 26) {
-        dr.lastX = p.x; Snd.creak();
-        const tw = tabWorld(); spawnBits(tw.x, tw.y - 6, 1, ['#E6EBF2', '#FFF3D9'], .5);
-      }
-    } else if (dr.type === 'sausageTake') {
-      dr.moved = Math.max(dr.moved, Math.hypot(p.x - dr.start.x, p.y - dr.start.y));
-      setSausagePose(clamp(p.x + dr.off.x, 130, 1070), clamp(p.y + dr.off.y, 380, 692), -10, SA.home.sc + .05);
-    } else if (dr.type === 'peel') {
-      dr.prog = clamp((p.x - dr.start.x) / 46, 0, 1);
-      dr.moved = Math.max(dr.moved, Math.hypot(p.x - dr.start.x, p.y - dr.start.y));
-    } else if (dr.type === 'sausageDrop') {
-      if (dr.locked) return;
-      dr.moved = Math.max(dr.moved, Math.hypot(p.x - dr.start.x, p.y - dr.start.y));
-      setSausagePose(clamp(p.x + dr.off.x, 130, 1070), clamp(p.y + dr.off.y, 380, 692), -10, SA.home.sc + .05);
-      if (dist(p, PT.cupTop) < 175) startSausagePlop();
+    } else if (dr.type === 'spoonOut') {
+      setSpoonPose(x, y, lerp(dr.from.rot, -6, k), dr.from.sc);
+    } else if (dr.type === 'sachetOut' || dr.type === 'pourPowder') {
+      setSachetPose(x, y, lerp(dr.from.rot, dr.type === 'sachetOut' ? -8 : 48, k), lerp(dr.from.sc, 1.16, k));
+    } else if (dr.type === 'tearSachet') {
+      const t = Math.min(1, delta / 48);
+      d.sachetStrip.style.transform = `translate(${25*t}px,${-12*t}px) rotate(${18*t}deg)`;
+    } else if (dr.type === 'pourWater') {
+      S.kettle = { x, y, ang: 12 * k }; setKettle();
+    } else if (dr.type === 'peelCasing') {
+      setSausagePose(S.sg.x, S.sg.y, -14 + k * 12, 1.36 + .1 * k);
+    } else {
+      setSausagePose(x, y, lerp(dr.from.rot, -10, k), lerp(dr.from.sc, 1.25, k));
     }
+    // Snap as soon as the item reaches the cup; no need to keep holding.
+    if (dr.moved > 20 && nearCup(dr.type, p)) finishGesture(dr);
+  }
+  function nearCup(type, p) {
+    if (type === 'pourWater') return dist(p, PT.cupTop) < 205 || dist(kettleTip(S.kettle.x, S.kettle.y, S.kettle.ang), PT.cupTop) < 106;
+    if (type === 'pourPowder' || type === 'dropSausage') {
+      return Math.min(dist(p, PT.cupTop), dist(type === 'pourPowder' ? S.sp : S.sg, PT.cupTop)) < 137;
+    }
+    return false;
   }
   function onUp(e) {
-    game.classList.remove('grabbing');
-    const dr = drag;
-    if (!dr) return;
-    if (e && e.clientX !== undefined) lastP = toStage(e);
-    if (dr.type === 'lid') {
-      drag = null;
-      if (dr.prog > .42) openLid(); else { Snd.creak(); snapFlap(-1); }
-    } else if (dr.type === 'spoon') {
-      drag = null; dropSpoon();
-    } else if (dr.type === 'sachetOut') {
-      drag = null; dropSachet();
-    } else if (dr.type === 'sachetPour') {
-      S.holding = false;
-      if (!dr.locked) { drag = null; dropSachet(); }
-    } else if (dr.type === 'tearS') {
-      drag = null;
-      if (dr.prog > .3 || dr.moved < 8) tearSachetNow(); else cancelTearS();
-    } else if (dr.type === 'lid2') {
-      drag = null;
-      if (dr.prog > .42) snapFlap(-1, closeLidDone); else snapFlap(1);
-    } else if (dr.type === 'kettle') {
-      drag = null; S.holding = false;
-      if (S.kettleBusy) return;
-      if (S.pouring && S.fill >= .93) { finishPour(); return; }
-      if (S.pouring) { S.pouring = false; Snd.pourStop(); Snd.setDuck(1); }
-      if (S.fill < 1) returnKettleHome(430);
-    } else if (dr.type === 'lid3') {
-      drag = null;
-      if (dr.prog > .42) ripLidOff(); else snapFlap(-1);
-    } else if (dr.type === 'sausageTake') {
-      drag = null; S.holding = false;
-      if (dr.moved > 22) takeSausageDone();
-      else {
-        Snd.crinkle(); showHintFor('takeSausage');
-        nudgeBubble('拖一下，把火腿肠拿起来！', clamp(S.sg.x, 200, 1000), S.sg.y - 40);
+    if (!drag || (e && drag.id !== e.pointerId)) return;
+    if (!e || e.type === 'pointercancel') return cancelGesture(drag);
+    onMove(e); // A quick flick may have no intermediate pointermove.
+    if (drag) finishGesture(drag);
+  }
+  function cancelGesture(dr) {
+    drag = null; grabCursor(false);
+    const { x, y, rot, sc } = dr.from;
+    switch (dr.type) {
+      case 'spoonOut': case 'sachetOut': {
+        const spoon = dr.type === 'spoonOut';
+        (spoon ? d.spoonFree : d.sachetFree).classList.remove('show');
+        (spoon ? d.spoonCup : d.sachetCup).removeAttribute('visibility');
+        break;
       }
-    } else if (dr.type === 'peel') {
-      drag = null;
-      if (dr.prog > .3 || dr.moved < 8 || dr.moved > 34) peelCasingNow();
-      else { Snd.creak(); showHintFor('peelCasing'); }
-    } else if (dr.type === 'sausageDrop') {
-      if (dr.locked) { S.holding = false; return; }
-      drag = null; S.holding = false;
-      if (!S.sausageIn && !S.plopping) {
-        const to = clampCounter(S.sg.x, S.sg.y);
-        Snd.thud();
-        tweenPose(S.sg, { x: to.x, y: to.y, rot: -6, sc: SA.home.sc }, 240, Ease.outBack, setSausagePose, null, 'sausage');
-        showHintFor('dropSausage');
-        nudgeBubble(NUDGE.dropSausage, clamp(to.x, 200, 1000), to.y - 38);
-      }
+      case 'tearSachet': cancelTearS(); break;
+      case 'pourPowder': setSachetPose(x, y, rot, sc); break;
+      case 'pourWater': S.kettle = dr.from; setKettle(); break;
+      case 'takeSausage': case 'dropSausage': case 'peelCasing': setSausagePose(x, y, rot, sc); break;
+      default: S.flap.sx = dr.type === 'closeLid' ? 1 : -1; S.flap.sy = 1; applyFlap();
+    }
+    showHintFor(dr.type);
+  }
+  function finishGesture(dr) {
+    const commit = dr.moved <= 32 || nearCup(dr.type, lastP);
+    drag = null; grabCursor(false); setAction(null);
+    switch (dr.type) {
+      case 'tearLid': return openLid();
+      case 'spoonOut': return dropSpoon();
+      case 'sachetOut': return dropSachet();
+      case 'tearSachet': return tearSachetNow();
+      case 'pourPowder': return commit ? startPowderPour() : dropSachet();
+      case 'pourWater': return commit ? startPourWater() : returnKettleHome(320);
+      case 'closeLid': return snapFlap(-1, closeLidDone);
+      case 'tearOff': return ripLidOff();
+      case 'takeSausage': return liftSausage();
+      case 'peelCasing': return peelCasingNow();
+      case 'dropSausage': return commit ? startSausagePlop() : liftSausage();
     }
   }
 
@@ -1180,8 +1110,15 @@
     scene.style.transform = '';
     replayPanel.classList.remove('show'); instr.classList.remove('off', 'pop');
     // cup
+    positionCup(0);
     d.cup.classList.remove('simmering', 'impatient');
+    d.sunburst.classList.remove('show');
     d.cupItems.classList.remove('show');
+    for (const id of ['spoonCup', 'sachetCup']) {
+      const { x, y, rot, sc } = PT[id];
+      d[id].setAttribute('transform', `translate(${x} ${y}) rotate(${rot}) scale(${sc})`);
+      d[id].removeAttribute('visibility');
+    }
     d.spoonFree.classList.remove('show');
     d.sachetFree.classList.remove('show', 'torn', 'empty');
     d.sachetStrip.style.cssText = ''; d.sachetStrip.removeAttribute('transform');
@@ -1200,7 +1137,7 @@
     setLitterPose(SA.litter.x, SA.litter.y, SA.litter.rot, SA.litter.sc);
     // kettle
     S.kettle = { x: K.home.x, y: K.home.y, ang: 0 };
-    d.kettle.classList.remove('hot');
+    d.pupils.setAttribute('transform', 'translate(5 -2)');
     setKettle();
     // clock
     d.clock.classList.remove('ticking', 'ring');
@@ -1210,6 +1147,8 @@
     d.person.classList.remove('show', 'lean', 'tummy', 'wiggle', 'mood-wait', 'mood-hungry', 'mood-yum', 'mood-happy');
     d.cup.classList.remove('wig'); d.kettle.classList.remove('wig'); d.clock.classList.remove('wig'); d.sachetFree.classList.remove('wig');
     d.person.setAttribute('transform', 'translate(800 860)');
+    d.leftSleeve.removeAttribute('d');
+    d.palmShadow.setAttribute('opacity', .25);
     d.armGroup.classList.remove('show', 'eager');
     setArm(ARM.idle.hx, ARM.idle.hy, ARM.idle.ang);
     d.slurpNoodles.setAttribute('opacity', 0);
@@ -1222,13 +1161,15 @@
     resetScene();
     S.screen = 'play';
     instr.classList.remove('off');
-    enterStep1();
+    enterStep2();
   }
 
   function beginGame() {
     if (S.screen === 'play') return;
     Snd.init(); Snd.jingleStart();
     titleCard.classList.add('gone');
+    titleCard.inert = true;
+    game.classList.remove('intro');
     startGame();
   }
 
@@ -1261,11 +1202,13 @@
     if (S.pouring) updatePouring(dt);
     if (S.slurp && S.slurp.on) updateSlurp(now);
     if (S.heldOn) syncHeld();
+    if (d.armGroup.classList.contains('show')) syncSleeves();
     requestAnimationFrame(frame);
   }
 
   /* ---------- wire up ---------- */
   buildSunburst();
+  d.person.before(d.plumeSteam); // Keep drifting steam behind the guest's face.
   resetScene();
   fit();
   window.addEventListener('resize', fit);
@@ -1287,7 +1230,7 @@
   window.addEventListener('pointermove', onMove);
   window.addEventListener('pointerup', onUp);
   window.addEventListener('pointercancel', onUp);
-  window.addEventListener('blur', () => { if (S.drag || drag) onUp(); });
+  window.addEventListener('blur', () => onUp());
   window.addEventListener('contextmenu', e => { if (S.screen === 'play') e.preventDefault(); });
 
   /* debug hook (harmless, used for automated checks) */

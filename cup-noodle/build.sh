@@ -20,8 +20,9 @@ HTML
 </head>
 <body>
 <div id="bg-deco"></div>
-<div id="game" aria-label="吸溜！泡面小游戏">
+<div id="game" class="intro" aria-label="吸溜！泡面小游戏">
 HTML
+  cat src/night.svg
   cat src/scene.svg
   cat src/ui.html
   cat <<'HTML'
