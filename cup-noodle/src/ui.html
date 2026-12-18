@@ -1,5 +1,7 @@
   <div id="stepStrip"></div>
-  <div id="instr" role="status"></div>
+  <div id="instr" role="status" aria-atomic="true">
+    <span id="speaker"></span><strong id="cue"></strong><span id="aside"></span>
+  </div>
   <button id="muteBtn" aria-label="声音" title="声音开关">
     <svg viewBox="0 0 32 32" aria-hidden="true">
       <path d="M4 12H9L17 6V26L9 20H4Z" fill="#FFD23F" stroke="#201833" stroke-width="3" stroke-linejoin="round"/>
@@ -8,7 +10,7 @@
     </svg>
   </button>
   <div id="replayPanel">
-    <span class="rp-text">肚子说：<b>还能装！</b></span>
+    <span class="rp-text">肚子说饱了，<b>嘴说…</b></span>
     <button id="againBtn" class="comic-btn">再来一碗！</button>
   </div>
   <div id="titleCard">
@@ -39,8 +41,10 @@
         <use href="#lettering" stroke="#fff6c2" stroke-width="13"/>
         <use href="#lettering" stroke="url(#gold)" stroke-width="11"/>
         <g transform="translate(229 4) rotate(12 18 45)" stroke-linejoin="round">
-          <use href="#bang" y="6" stroke="#211633" stroke-width="10"/><use href="#bang" stroke="#211633" stroke-width="10" fill="#ff5845" paint-order="stroke"/>
-          <path d="M12 14l12 -1M12 83l2 -1" stroke="#ffcf95" stroke-width="5" stroke-linecap="round"/>
+          <g class="title-bang">
+            <use href="#bang" y="6" stroke="#211633" stroke-width="10"/><use href="#bang" stroke="#211633" stroke-width="10" fill="#ff5845" paint-order="stroke"/>
+            <path d="M12 14l12 -1M12 83l2 -1" stroke="#ffcf95" stroke-width="5" stroke-linecap="round"/>
+          </g>
         </g>
       </g>
       <use href="#flashes" transform="translate(353 149) rotate(12)"/>
@@ -88,6 +92,6 @@
         <use href="#star4" transform="translate(860 401) scale(1.55)"/><use href="#star4" transform="translate(826 343) scale(.75)"/>
       </g>
     </svg>
-    <button id="startBtn"><svg viewBox="0 0 28 32" aria-hidden="true"><path d="M4 4L24 16L4 28Z" fill="currentColor" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/></svg>开始泡面</button>
-    <div class="title-foot">点一点 · 拖一拖 · 趁热吃</div>
+    <button id="startBtn"><svg viewBox="0 0 28 32" aria-hidden="true"><path d="M4 4L24 16L4 28Z" fill="currentColor" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/></svg>开泡啦！</button>
+    <div class="title-foot">点一点，拖一拖，饿了别怪我</div>
   </div>

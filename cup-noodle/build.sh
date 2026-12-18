@@ -14,6 +14,13 @@ OUT=index.html
 <title>吸溜！一碗泡面的史诗（大概）</title>
 <style>
 HTML
+  # Keep the comic font subset and its license in the offline game.
+  echo '/*'
+  cat src/zcool-kuaile-OFL.txt
+  echo '*/'
+  printf '@font-face{font-family:"ZCOOL KuaiLe";src:url(data:font/woff2;base64,'
+  base64 < src/zcool-kuaile.woff2 | tr -d '\n'
+  echo ') format("woff2");font-display:swap;}'
   cat src/style.css
   cat <<'HTML'
 </style>

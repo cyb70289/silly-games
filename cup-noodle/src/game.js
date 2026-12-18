@@ -80,21 +80,22 @@
     putSpoon: { hx: 362, hy: 672, ang: 354 },
     cupGrip: { hx: SERVE.x - 109, hy: 548 + SERVE.dy, ang: 250 }
   };
+  // Speaker, highlighted action, punchline.
   const TEXT = {
-    tearLid: '撕开一半的盖子',
-    spoonOut: '把勺子拿出来，放到桌上',
-    sachetOut: '拿出调料包',
-    tearSachet: '撕开调料包',
-    pourPowder: '把调料倒进杯子里',
-    pourWater: '把开水倒进杯子里',
-    closeLid: '把盖子合上',
-    pressAlarm: '按下闹钟，等 3 分钟',
-    tearOff: '撕掉盖子',
-    takeSausage: '拿起火腿肠',
-    peelCasing: '撕掉火腿肠的外皮',
-    dropSausage: '把火腿肠放进碗里'
+    tearLid: ['面饼', '盖子撕一半', '，给我留个刘海！'],
+    spoonOut: ['勺子', '捞我上桌', '，我不会游泳！'],
+    sachetOut: ['调料包', '捞我出去', '，我也不会！'],
+    tearSachet: ['调料包', '撕个小口', '，别打喷嚏啊…'],
+    pourPowder: ['面饼', '倒进调料', '，给我上个妆！'],
+    pourWater: ['水壶', '倒开水', '，给面烫个头！'],
+    closeLid: ['面饼', '盖好盖子', '，我眯一会儿～'],
+    pressAlarm: ['闹钟', '按我一下', '，借你三分钟！'],
+    tearOff: ['面条', '撕掉盖子', '，看我的新发型！'],
+    takeSausage: ['火腿肠', '把我举高高', '，我要跳水！'],
+    peelCasing: ['火腿肠', '先剥皮', '，穿外套怎么跳？'],
+    dropSausage: ['火腿肠', '放我进碗', '，水花压得住！']
   };
-  const STEP_NAMES = { 2: '拆包加料', 3: '加水泡面', 4: '加根火腿肠', 5: '开吃！' };
+  const STEP_NAMES = { 2: '拆包奇遇', 3: '面条烫头', 4: '火腿跳水', 5: '吸溜大赛' };
   const NUDGE = {
     tearLid: '先撕开一半的盖子！', spoonOut: '嘿，先拿勺子！', sachetOut: '还有调料包没拿！',
     tearSachet: '先把调料包撕开！', pourPowder: '把调料倒进杯子里！',
@@ -182,12 +183,33 @@
     const g = svg('g', { transform: `translate(${x} ${y})` });
     const inner = svg('g', { class: 'fx' }, g);
     inner.style.setProperty('--r', rot + 'deg');
-    const t = svg('text', {
-      'text-anchor': 'middle', 'font-size': size, 'font-weight': 900, 'letter-spacing': 2,
-      fill: color, stroke: INK, 'stroke-width': Math.max(8, size * .22), 'stroke-linejoin': 'round',
-      'paint-order': 'stroke fill'
-    }, inner);
-    t.textContent = text;
+    // Lay out the sound in ems. A narrow, hand-drawn bang ends each shout.
+    const chars = [...text];
+    const width = ch => ch === '!' ? .52 : ch === '~' ? .75 : 1;
+    const span = chars.reduce((sum, ch) => sum + width(ch), 0);
+    const word = svg('g', { transform: `scale(${size})`, 'stroke-linejoin': 'round' }, inner);
+    let pen = -span / 2;
+    if (size >= 50) {
+      svg('path', { transform: `translate(${pen - .07} -.62)`, fill: color, stroke: INK,
+        'stroke-width': .065, d: 'M0 0L-.33 -.27Q-.37 -.41 -.19 -.41Z M-.07 .13L-.45 .08Q-.51 .2 -.4 .26Z' }, word);
+    }
+    chars.forEach((ch, i) => {
+      const x = pen + width(ch) / 2;
+      pen += width(ch);
+      const slot = svg('g', { transform: `translate(${x} ${i % 2 ? -.09 : 0}) rotate(${i % 2 ? 5 : -5})` }, word);
+      const glyph = svg('g', { class: 'fx-glyph', style: `animation-delay:${i * 42}ms` }, slot);
+      if (ch === '!') {
+        svg('use', { href: '#bang', transform: 'translate(-.18 -.92) scale(.01)', fill: '#ff5845', stroke: INK, 'stroke-width': 14, 'paint-order': 'stroke' }, glyph);
+      } else {
+        const letter = svg('text', { 'text-anchor': 'middle', 'font-size': 1, 'paint-order': 'stroke',
+          fill: color, stroke: INK, 'stroke-width': .18 }, glyph);
+        letter.textContent = ch;
+        const shadow = letter.cloneNode(true);
+        shadow.setAttribute('y', '.075');
+        shadow.setAttribute('fill', INK);
+        glyph.prepend(shadow);
+      }
+    });
     d.fxBursts.appendChild(g);
     after(1350, () => g.remove());
   }
@@ -242,13 +264,15 @@
   }
 
   /* ---------- instruction & chrome ---------- */
-  function setInstr(t, pop) {
+  function setInstr(speaker, cue, aside = '') {
     instr.classList.remove('off');
-    if (instrText === t) return;
-    instrText = t; instr.textContent = t;
-    if (pop !== false) {
-      instr.classList.remove('pop'); void instr.offsetWidth; instr.classList.add('pop');
-    }
+    const text = speaker + cue + aside;
+    if (instrText === text) return;
+    instrText = text;
+    $('speaker').textContent = speaker;
+    $('cue').textContent = cue;
+    $('aside').textContent = aside;
+    instr.classList.remove('pop'); void instr.offsetWidth; instr.classList.add('pop');
   }
   function updateStrip(n) {
     stepStrip.innerHTML = Object.keys(STEP_NAMES).map(step =>
@@ -349,7 +373,7 @@
     S.action = name; S.actionAt = performance.now();
     hideHint();
     if (!name) { game.classList.remove('can-grab'); return; }
-    if (TEXT[name]) setInstr(TEXT[name]);
+    if (TEXT[name]) setInstr(...TEXT[name]);
     game.classList.toggle('can-grab', hitActive(lastP));
     after(650, () => {
       if (S.action === name && !drag && S.screen === 'play') showHintFor(name);
@@ -641,7 +665,7 @@
   function startPowderPour() {
     if (S.powderPouring || S.powderIn) return;
     S.powderPouring = true; S.action = null; hideHint();
-    setInstr('一粒也不能浪费！');
+    setInstr('调料包', '抖抖抖！', '最后一粒也要下去！');
     Snd.hiss(1.05); Snd.crinkle();
     tweenPose(S.sp, PT.sachetPour, 170, Ease.outBack, setSachetPose, () => {
       const p0 = S.powder;
@@ -671,7 +695,7 @@
   function startPourWater() {
     if (S.pouring || S.kettleBusy) return;
     S.pouring = true; S.action = null; hideHint();
-    setInstr('咕嘟咕嘟…');
+    setInstr('面饼', '烫烫烫！', '我要大波浪！');
     Snd.pourStart(); Snd.setDuck(.65);
   }
   function finishPour() {
@@ -734,7 +758,7 @@
     S.action = null; hideHint();
     Snd.click(); Snd.timelapse(); Snd.setDuck(.8);
     d.clock.classList.add('ticking');
-    setInstr('快进中，假装等了 3 分钟…');
+    setInstr('闹钟', '三分钟快进中', '，眨眼算作弊！');
     after(1000, () => { if (S.step === 3) burst('滴答滴答…', 680, 330, '#FFD23F', { size: 46, rot: -5 }); });
     tween({ dur: 4500, ease: Ease.linear, update(t) {
       const rem = Math.max(0, Math.round(180 * (1 - t)));
@@ -751,7 +775,7 @@
     if (S.step !== 3) return;
     S.step = 4; S.stepAt = performance.now(); S.action = null;
     updateStrip(4); Snd.pop(); Snd.whoosh();
-    setInstr('撕掉盖子');
+    setInstr(...TEXT.tearOff);
     burst('泡好啦!', 600, 330, '#FFD23F', { size: 62, rot: -5 });
     after(280, () => { if (S.step === 4) setAction('tearOff'); });
   }
@@ -830,7 +854,7 @@
     if (S.step !== 4) return;
     S.action = null; hideHint();
     S.counting = true; S.tLeft = 10; setClock('10', true);
-    setInstr('火腿肠在泡温泉…');
+    setInstr('火腿肠', '满分入水！', '裁判在流口水…');
     d.cup.classList.add('impatient');
     Snd.pop(); Snd.whoosh(); Snd.setDuck(1);
     d.person.classList.add('show'); setMood('wait');
@@ -867,7 +891,7 @@
       showBubble(d.bubbleSniff, 1800); Snd.pop();
       d.armGroup.classList.add('eager');
     } else if (rem === 1) {
-      setInstr('准备开吃！');
+      setInstr('裁判', '预备——');
     } else if (rem === 0) {
       finale();
     }
@@ -877,7 +901,7 @@
       if (!S.counting) return;
       tweenArm(ARM.idle, ARM.tap, 90, Ease.outQuad, () => {
         Snd.tick(false);
-        burst('哒!', 458, 402, '#FFD23F', { size: 30, rot: i % 2 ? 8 : -8 });
+        burst('哒!', 365 + i * 61, 410 - i * 19, '#FFD23F', { size: 30 + i * 4, rot: i % 2 ? 8 : -8 });
         tweenArm(ARM.tap, ARM.idle, 110, Ease.outQuad, () => { if (i < 2) after(60, () => tap(i + 1)); });
       });
     };
@@ -961,7 +985,7 @@
     d.armGroup.classList.remove('eager');
     d.person.classList.remove('lean', 'tummy');
     d.bubbleGrowl.classList.remove('show'); d.bubbleSniff.classList.remove('show');
-    setInstr('开吃！'); Snd.setDuck(.45);
+    setInstr('裁判', '开吃！', '勺子选手率先出发！'); Snd.setDuck(.45);
 
     /* 1) the alarm goes berserk */
     d.clock.classList.add('ring'); Snd.alarm();
@@ -981,6 +1005,7 @@
   function runEatRound(round) {
     if (S.step !== 5) return;
     S.eatRound = round;
+    if (round === 2) setInstr('面条', '等等我！', '我还挂在勺子上！');
     const targetNoodle = round === 1 ? 0.52 : 0.22;
     const startNoodle = S.noodleLevel;
     tweenArm(S.arm, ARM.scoop, 350, Ease.inOutCubic, () => {
@@ -991,7 +1016,7 @@
         const lift = ARM.lift;
         tweenArm(dip, lift, 150, Ease.outQuad, () => {
           Snd.slurp();
-          burst(round === 1 ? '吸溜~!' : '再吸溜~!', 418, 318, '#FFD23F', { size: round === 1 ? 68 : 62, rot: round === 1 ? -7 : 6 });
+          burst(round === 1 ? '吸溜~!' : '嗦嗦嗦!', 418, 318, '#FFD23F', { size: round === 1 ? 68 : 62, rot: round === 1 ? -7 : 6 });
           d.slurpNoodles.setAttribute('opacity', 1);
           S.slurp = { on: true, retract: false, retractFrom: 0 };
           // Noodles visibly go down while slurping; soup level stays unchanged!
@@ -1037,7 +1062,7 @@
             /* crunch! sausage visibly shrinks */
             Snd.crunch(); shake(5);
             setSausageHeldStage(afterStage);
-            burst(round === 1 ? '咔滋!' : '再来一口!', 454, 318, '#FFD23F', { size: round === 1 ? 66 : 56, rot: round === 1 ? -7 : 5 });
+            burst(round === 1 ? '咔滋!' : '啊呜!', 454, 318, '#FFD23F', { size: round === 1 ? 66 : 56, rot: round === 1 ? -7 : 5 });
             spawnBits(SERVE.x, 392, 6, ['#FFC6AC', '#F9967F', '#FFE27A'], .55);
             after(240, () => {
               /* lower the smaller sausage back into the soup */
@@ -1067,7 +1092,7 @@
 
   function putDownSpoonAndDrink() {
     if (S.step !== 5) return;
-    setInstr('放下勺子，准备喝汤！');
+    setInstr('勺子', '我下班啦！');
     tweenArm(S.arm, ARM.putSpoon, 480, Ease.inOutCubic, () => {
       // Release the spoon onto the counter
       const sp = spoonInHand(S.arm);
@@ -1089,7 +1114,7 @@
 
   function drinkSoup() {
     if (S.step !== 5) return;
-    setInstr('咕咚咕咚喝汤！');
+    setInstr('汤', '说好一口闷', '，怎么分三口？');
     setMood('drink');
     d.person.classList.add('drink-tilt');
     Snd.whoosh();
@@ -1137,7 +1162,7 @@
 
   function sighFinale() {
     if (S.step !== 5) return;
-    setInstr('满足！');
+    setInstr('肚子', '饱了饱了！', '一根面都塞不下了！');
     setMood('sigh');
     d.person.classList.add('sigh-tilt');
     d.mouthBreath.classList.add('go');
@@ -1146,7 +1171,7 @@
     after(900, () => {
       if (S.step !== 5) return;
       Snd.yum();
-      burst('真香!', 476, 272, '#FFD23F', { size: 68, rot: -7 });
+      burst('嗝~!', 458, 306, '#FFD23F', { size: 68, rot: -7 });
       spawnHearts(880, 430, 5); spawnStars(862, 330, 6);
       d.person.classList.add('wiggle');
       after(2000, () => d.person.classList.remove('wiggle'));
