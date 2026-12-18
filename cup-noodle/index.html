@@ -97,8 +97,12 @@ svg text{font-family:var(--font);}
 #cupItems{opacity:0;transform:translateY(28px);transition:opacity .2s ease,transform .42s cubic-bezier(.34,1.56,.64,1);}
 #cupItems.show{opacity:1;transform:translateY(0);}
 #tearLine{opacity:0;transition:opacity .25s;}
-#tearLine.show{opacity:1;animation:tearDash 1.1s linear infinite;}
-@keyframes tearDash{to{stroke-dashoffset:-36;}}
+#tearLine.show{opacity:1;}
+#tearLine.show line{animation:tearDash 1.1s linear infinite;}
+@keyframes tearDash{to{stroke-dashoffset:-28;}}
+#lidFlap .lidBack{display:none;}
+#lidFlap.flipped .lidFront{display:none;}
+#lidFlap.flipped .lidBack{display:block;}
 .lidArt{transform-box:fill-box;transform-origin:center;}
 #cup.impatient #lidRight .lidArt{animation:lidRattleR .42s ease-in-out infinite;}
 #cup.impatient #lidFlap .lidArt{animation:lidRattleF .48s ease-in-out infinite;}
@@ -125,9 +129,13 @@ svg text{font-family:var(--font);}
 #person.mood-wait .eyes-normal,#person.mood-wait .brows-impatient,#person.mood-wait .mouth-wait{display:block;}
 #person.mood-hungry .eyes-normal,#person.mood-hungry .brows-impatient,#person.mood-hungry .mouth-hungry{display:block;}
 #person.mood-yum .eyes-sparkle,#person.mood-yum .brows-normal,#person.mood-yum .mouth-eat{display:block;}
+#person.mood-drink .eyes-drink,#person.mood-drink .brows-normal,#person.mood-drink .mouth-drink{display:block;}
+#person.mood-sigh .eyes-happy,#person.mood-sigh .brows-normal,#person.mood-sigh .mouth-sigh{display:block;}
 #person.mood-happy .eyes-happy,#person.mood-happy .brows-normal,#person.mood-happy .mouth-happy{display:block;}
 #personLean{transition:transform .45s cubic-bezier(.34,1.4,.64,1);}
 #person.lean #personLean{transform:translate(-28px,7px) rotate(-4deg);}
+#person.drink-tilt #personLean{transform:translateY(-18px);}
+#person.sigh-tilt #personLean{transform:translate(0,-16px) rotate(3deg);}
 #personBob{animation:personBob 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%;}
 @keyframes personBob{0%,100%{transform:translateY(0) scaleY(1);}50%{transform:translateY(-5px) scaleY(1.012);}}
 #person.wiggle #personBob{animation:personWiggle .5s ease-in-out 4;}
@@ -138,6 +146,7 @@ svg text{font-family:var(--font);}
 @keyframes droolGrow{0%{transform:scaleY(.15);opacity:0;}30%{opacity:1;}100%{transform:scaleY(1.15);opacity:1;}}
 #armGroup{opacity:0;}
 #armGroup.show{opacity:1;}
+#armGroup.no-spoon #spoonEat,#armGroup.no-spoon #spoonFist,#armGroup:not(.no-spoon) #gripPalm{display:none;}
 #armGroup.eager #armShake{animation:armShiver .1s linear infinite;}
 @keyframes armShiver{0%,100%{transform:translate(0,0);}25%{transform:translate(-1.6px,1px);}75%{transform:translate(1.6px,-1px);}}
 
@@ -199,7 +208,7 @@ svg text{font-family:var(--font);}
 @keyframes sachetWig{0%,100%{transform:rotate(0deg);}30%{transform:rotate(-7deg);}65%{transform:rotate(6deg);}}
 
 /* ============ sausage & casing ============ */
-.barePart,.bittenPart{display:none;}
+.barePart,.bittenPart,.stubPart{display:none;}
 #sausage.peeled .wrappedPart{display:none;}
 #sausage.peeled .barePart{display:block;}
 #sausageHeld{opacity:0;transition:opacity .12s;}
@@ -207,10 +216,36 @@ svg text{font-family:var(--font);}
 #sausageHeld .barePart{display:block;}
 #sausageHeld.bitten .barePart{display:none;}
 #sausageHeld.bitten .bittenPart{display:block;}
+#sausageHeld.stub .barePart,#sausageHeld.stub .bittenPart{display:none;}
+#sausageHeld.stub .stubPart{display:block;}
+#sausageInBowl .sg-full,#sausageInBowl .sg-bitten,#sausageInBowl .sg-stub{display:none;}
+#sausageInBowl.stage-0 .sg-full{display:block;}
+#sausageInBowl.stage-1 .sg-bitten{display:block;}
+#sausageInBowl.stage-2 .sg-stub{display:block;}
 #casingLitter{opacity:0;transition:opacity .12s;}
 #casingLitter.show{opacity:1;}
 #sausage.wig .sausageArt{animation:sausageWig .42s ease-in-out 1;transform-box:fill-box;transform-origin:center;}
 @keyframes sausageWig{0%,100%{transform:rotate(0deg);}30%{transform:rotate(-8deg);}65%{transform:rotate(7deg);}}
+
+/* ============ hot breath from mouth ("啊~") ============ */
+#mouthBreath{opacity:0;pointer-events:none;}
+#mouthBreath.go{opacity:1;}
+#mouthBreath .breath-puff{opacity:0;transform-box:fill-box;transform-origin:center;}
+#mouthBreath.go .breath-puff{animation:hotBreath 1.55s ease-out var(--bd,0s) infinite;}
+@keyframes hotBreath{
+  0%{opacity:0;transform:translate(0,0) scale(.22);}
+  18%{opacity:.95;}
+  72%{opacity:.65;}
+  100%{opacity:0;transform:translate(var(--bx,40px),var(--by,-45px)) scale(1.9);}
+}
+#mouthBreath .breath-wave{opacity:0;stroke-dasharray:120;stroke-dashoffset:120;}
+#mouthBreath.go .breath-wave{animation:breathWave 1.45s ease-out var(--bd,0s) infinite;}
+@keyframes breathWave{
+  0%{opacity:0;stroke-dashoffset:120;}
+  20%{opacity:.9;}
+  70%{opacity:.55;stroke-dashoffset:0;}
+  100%{opacity:0;stroke-dashoffset:-50;}
+}
 </style>
 </head>
 <body>
@@ -311,11 +346,11 @@ svg text{font-family:var(--font);}
     <linearGradient id="gKettle" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#6B9DF8"/><stop offset=".42" stop-color="#2E6BDC"/><stop offset="1" stop-color="#1B45A8"/>
     </linearGradient>
-    <linearGradient id="gLid" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#FAFBFD"/><stop offset=".5" stop-color="#E6EBF2"/><stop offset="1" stop-color="#C3CCD8"/>
+    <linearGradient id="gLidTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF785E"/><stop offset=".48" stop-color="#E8433F"/><stop offset="1" stop-color="#C12529"/>
     </linearGradient>
     <linearGradient id="gLidFlap" x1="1" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#FAFBFD"/><stop offset=".5" stop-color="#E9EEF4"/><stop offset="1" stop-color="#C9D2DD"/>
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset=".35" stop-color="#E5ECF5"/><stop offset=".72" stop-color="#C4D0DF"/><stop offset="1" stop-color="#EDF2F8"/>
     </linearGradient>
     <radialGradient id="gClockFace" cx=".4" cy=".35" r=".8">
       <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFF1CE"/>
@@ -332,9 +367,9 @@ svg text{font-family:var(--font);}
     </linearGradient>
 
     <!-- clips -->
-    <clipPath id="cupBodyClip">
-      <path d="M434 486 L468 640 C472 656 492 662 560 662 C628 662 648 656 652 640 L686 486 Z"/>
-    </clipPath>
+    <path id="cupWall" d="M434 486 L468 640 C472 656 492 662 560 662 C628 662 648 656 652 640 L686 486 Z"/>
+    <clipPath id="cupBodyClip"><use href="#cupWall"/></clipPath>
+    <path id="rimProfile" d="M434 486 A126 36 0 0 1 686 486 A126 36 0 0 1 434 486Z"/>
     <clipPath id="cupContentClip">
       <ellipse cx="560" cy="488" rx="110" ry="28.5"/>
     </clipPath>
@@ -345,6 +380,67 @@ svg text{font-family:var(--font);}
     <clipPath id="lidHalfClip">
       <path d="M560 451 A124 35 0 0 1 684 486 A124 35 0 0 1 560 521 Z"/>
     </clipPath>
+    <clipPath id="lidHalfClipLeft">
+      <path d="M560 451 A124 35 0 0 0 436 486 A124 35 0 0 0 560 521 Z"/>
+    </clipPath>
+
+    <!-- Silly & fancy cup-noodle foil cover (shared by left & right halves for seamless alignment) -->
+    <g id="lidCoverArt">
+      <ellipse cx="560" cy="486" rx="124" ry="35" fill="url(#gLidTop)"/>
+      <!-- festive sunburst stripes -->
+      <g fill="#FFD23F" opacity=".24">
+        <path d="M560 486 L445 462 L475 452 Z"/>
+        <path d="M560 486 L510 448 L542 448 Z"/>
+        <path d="M560 486 L578 448 L610 448 Z"/>
+        <path d="M560 486 L645 452 L675 462 Z"/>
+        <path d="M560 486 L675 510 L645 520 Z"/>
+        <path d="M560 486 L610 524 L578 524 Z"/>
+        <path d="M560 486 L542 524 L510 524 Z"/>
+        <path d="M560 486 L475 520 L445 510 Z"/>
+      </g>
+      <!-- foil crimp & fancy double border -->
+      <ellipse cx="560" cy="486" rx="117" ry="31.5" fill="none" stroke="#FFD23F" stroke-width="3.6" stroke-dasharray="9 6" stroke-linecap="round"/>
+      <ellipse cx="560" cy="486" rx="111" ry="28.5" fill="none" stroke="#FFF6DD" stroke-width="2" opacity=".88"/>
+      <!-- left side: wavy noodles + star + "特香" tag -->
+      <g fill="none" stroke-linecap="round">
+        <path d="M454 482 q6 -8 12 0 t12 0 t12 0" stroke="#1F2233" stroke-width="8.5"/>
+        <path d="M454 482 q6 -8 12 0 t12 0 t12 0" stroke="#FFE27A" stroke-width="4.5"/>
+      </g>
+      <g transform="translate(476 498) rotate(-8)">
+        <rect x="-21" y="-9.5" width="42" height="19" rx="9" fill="#FFD23F" stroke="#1F2233" stroke-width="3"/>
+        <text x="0" y="4.5" text-anchor="middle" font-size="12" font-weight="900" fill="#B82224">超香!</text>
+      </g>
+      <use href="#star4" transform="translate(494 467) scale(.33)" fill="#FFD23F" stroke="#1F2233" stroke-width="4"/>
+      <!-- right side: scallion + "3分" badge + mint star -->
+      <use href="#onion" transform="translate(651 478) rotate(14) scale(.62)"/>
+      <g transform="translate(642 498) rotate(7)">
+        <rect x="-21" y="-9.5" width="42" height="19" rx="9" fill="#FFF8DF" stroke="#1F2233" stroke-width="3"/>
+        <text x="0" y="4.5" text-anchor="middle" font-size="12" font-weight="900" fill="#D9322F">3分钟</text>
+      </g>
+      <use href="#star4" transform="translate(623 466) scale(.33)" fill="#7FE0C4" stroke="#1F2233" stroke-width="4"/>
+      <!-- center silly mascot medallion -->
+      <ellipse cx="560" cy="486" rx="53" ry="24.5" fill="#FFF9E6" stroke="#1F2233" stroke-width="4.5"/>
+      <ellipse cx="560" cy="486" rx="47" ry="20.5" fill="none" stroke="#FFD23F" stroke-width="2.5"/>
+      <!-- tiny goofy crown on top -->
+      <path d="M548 468 L550 459 L556 464 L560 456 L564 464 L570 459 L572 468 Z" fill="#FFD23F" stroke="#1F2233" stroke-width="2.8" stroke-linejoin="round"/>
+      <!-- lopsided googly eyes -->
+      <ellipse cx="539" cy="482" rx="9" ry="7.2" fill="#FFFFFF" stroke="#1F2233" stroke-width="3.2"/>
+      <circle cx="542" cy="482.5" r="3.8" fill="#1F2233"/>
+      <circle cx="540.5" cy="481" r="1.4" fill="#FFFFFF"/>
+      <ellipse cx="581" cy="481" rx="11" ry="8.4" fill="#FFFFFF" stroke="#1F2233" stroke-width="3.2"/>
+      <circle cx="577" cy="482" r="4.4" fill="#1F2233"/>
+      <circle cx="575.5" cy="480.2" r="1.6" fill="#FFFFFF"/>
+      <!-- rosy cheeks -->
+      <ellipse cx="523" cy="490" rx="7" ry="3.8" fill="#FF8C8C" opacity=".82"/>
+      <ellipse cx="597" cy="490" rx="7" ry="3.8" fill="#FF8C8C" opacity=".82"/>
+      <!-- silly wavy smile & sticking-out tongue -->
+      <path d="M562 496 Q566 507 572 496 Z" fill="#FF7681" stroke="#1F2233" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M548 494 Q554 500 560 494 Q566 500 572 494" fill="none" stroke="#1F2233" stroke-width="3.6" stroke-linecap="round"/>
+      <!-- glossy foil sheen -->
+      <path d="M480 456 L512 452 L492 518 L460 512 Z" fill="#FFFFFF" opacity=".18"/>
+      <path d="M604 452 L618 455 L598 520 L584 518 Z" fill="#FFFFFF" opacity=".15"/>
+      <path d="M466 467 A114 30 0 0 1 536 456" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+    </g>
 
     <!-- Shared with the title bowl -->
     <linearGradient id="porcelain"><stop stop-color="#ef995c"/><stop offset=".19" stop-color="#fff0b5"/><stop offset=".43" stop-color="#fff9d7"/><stop offset=".8" stop-color="#ffe399"/><stop offset="1" stop-color="#dd7854"/></linearGradient>
@@ -391,10 +487,18 @@ svg text{font-family:var(--font);}
     </g>
 
     <g id="artSausageBitten">
-      <path d="M42 20 L-28 20 C-52 16 -58 6 -40 2 C-34 0 -34 -4 -40 -8 C-56 -14 -48 -20 -28 -20 L42 -20 A20 20 0 0 1 62 0 A20 20 0 0 1 42 20 Z" fill="url(#gSausage)" stroke="#1F2233" stroke-width="6" stroke-linejoin="round"/>
-      <path d="M-8 -11 C8 -15 28 -15 42 -11" fill="none" stroke="#FFF3EC" stroke-width="5.5" stroke-linecap="round" opacity=".9"/>
+      <path d="M16 20 L-24 20 C-38 17 -41 8 -30 3 C-25 1 -25 -3 -31 -7 C-42 -13 -37 -20 -24 -20 L16 -20 A20 20 0 0 1 36 0 A20 20 0 0 1 16 20 Z" fill="url(#gSausage)" stroke="#1F2233" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M-18 -11 C-6 -14 8 -14 18 -11" fill="none" stroke="#FFF3EC" stroke-width="5.5" stroke-linecap="round" opacity=".9"/>
       <g fill="#DC6E63">
-        <ellipse cx="2" cy="6" rx="4" ry="2.7"/><ellipse cx="24" cy="-3" rx="3.6" ry="2.5"/><ellipse cx="42" cy="7" rx="3.4" ry="2.4"/><ellipse cx="18" cy="12" rx="2.8" ry="2"/>
+        <ellipse cx="-12" cy="6" rx="4" ry="2.7"/><ellipse cx="4" cy="-3" rx="3.6" ry="2.5"/><ellipse cx="18" cy="7" rx="3.4" ry="2.4"/><ellipse cx="-1" cy="12" rx="2.8" ry="2"/>
+      </g>
+    </g>
+
+    <g id="artSausageStub">
+      <path d="M1 20 L-11 20 C-22 17 -24 8 -15 3 C-11 1 -11 -3 -16 -7 C-24 -13 -20 -20 -11 -20 L1 -20 A20 20 0 0 1 21 0 A20 20 0 0 1 1 20 Z" fill="url(#gSausage)" stroke="#1F2233" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M-8 -11 C-2 -13 4 -13 8 -10" fill="none" stroke="#FFF3EC" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+      <g fill="#DC6E63">
+        <ellipse cx="-3" cy="4" rx="3.6" ry="2.5"/><ellipse cx="7" cy="-3" rx="3.2" ry="2.2"/><ellipse cx="5" cy="10" rx="3" ry="2.1"/>
       </g>
     </g>
   </defs>
@@ -441,6 +545,11 @@ svg text{font-family:var(--font);}
             <path d="M-44 4 Q-28 -18 -12 4" fill="none" stroke="#1F2233" stroke-width="8" stroke-linecap="round"/>
             <path d="M12 4 Q28 -18 44 4" fill="none" stroke="#1F2233" stroke-width="8" stroke-linecap="round"/>
           </g>
+          <!-- eyes: drinking soup (> <) -->
+          <g class="eyes eyes-drink">
+            <path d="M-42 -10 L-16 0 L-42 10" fill="none" stroke="#1F2233" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M42 -10 L16 0 L42 10" fill="none" stroke="#1F2233" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
           <!-- brows -->
           <g class="brows brows-normal">
             <path d="M-44 -32 Q-30 -40 -16 -33" fill="none" stroke="#1F2233" stroke-width="6" stroke-linecap="round"/>
@@ -464,6 +573,14 @@ svg text{font-family:var(--font);}
             <ellipse cx="0" cy="42" rx="21" ry="17" fill="#7E2A2A" stroke="#1F2233" stroke-width="6"/>
             <path d="M-15 28 Q0 35 15 28 L13 35 Q0 41 -13 35 Z" fill="#ffffff" stroke="#1F2233" stroke-width="3.5" stroke-linejoin="round"/>
             <ellipse cx="0" cy="50" rx="10" ry="6" fill="#FF8E8E"/>
+          </g>
+          <g class="mouth mouth-drink">
+            <ellipse cx="0" cy="40" rx="11" ry="9" fill="#7E2A2A" stroke="#1F2233" stroke-width="5"/>
+          </g>
+          <g class="mouth mouth-sigh">
+            <path d="M-24 27 Q0 34 24 27 Q26 62 0 62 Q-26 62 -24 27 Z" fill="#7E2A2A" stroke="#1F2233" stroke-width="6" stroke-linejoin="round"/>
+            <path d="M-15 29 Q0 34 15 29 L13 35 Q0 40 -13 35 Z" fill="#ffffff" stroke="#1F2233" stroke-width="3" stroke-linejoin="round"/>
+            <ellipse cx="0" cy="51" rx="13" ry="8" fill="#FF8488"/>
           </g>
           <g class="mouth mouth-happy">
             <path d="M-27 33 Q0 63 27 33" fill="none" stroke="#1F2233" stroke-width="7" stroke-linecap="round"/>
@@ -492,26 +609,37 @@ svg text{font-family:var(--font);}
 
     <!-- ============ CUP ============ -->
     <g id="cup">
-      <!-- body -->
-      <path d="M434 486 L468 640 C472 656 492 662 560 662 C628 662 648 656 652 640 L686 486 Z" fill="url(#gCup)" stroke="#1F2233" stroke-width="7" stroke-linejoin="round"/>
+      <use id="cupBody" href="#cupWall" fill="url(#gCup)" stroke="#1F2233" stroke-width="7" stroke-linejoin="round"/>
       <g clip-path="url(#cupBodyClip)">
         <path d="M636 486 C650 560 640 636 618 668 L710 668 L710 480 Z" fill="#000000" opacity=".13"/>
         <path d="M458 500 C466 558 474 606 490 646 L514 650 C498 608 490 558 484 500 Z" fill="#ffffff" opacity=".33"/>
-        <path d="M420 539Q560 566 700 539V601Q560 630 420 601Z" fill="url(#porcelain)" stroke="#1F2233" stroke-width="6"/>
-        <use href="#bowlFace" transform="translate(68 179) scale(.82)"/>
-        <text x="560" y="642" text-anchor="middle" font-size="24" font-weight="900" fill="#fff5ba" letter-spacing="4">吸溜！</text>
-        <use href="#star4" transform="translate(470 582) scale(.52)" fill="#FFD23F" stroke="#1F2233" stroke-width="4"/>
-        <use href="#star4" transform="translate(652 582) scale(.52)" fill="#58B69F" stroke="#1F2233" stroke-width="4"/>
+        <path id="cupBand" d="M420 539Q560 566 700 539V601Q560 630 420 601Z" fill="url(#porcelain)" stroke="#1F2233" stroke-width="6"/>
+        <g id="cupPrint">
+          <use href="#bowlFace" transform="translate(68 179) scale(.82)"/>
+          <text x="560" y="642" text-anchor="middle" font-size="24" font-weight="900" fill="#fff5ba" letter-spacing="4">吸溜！</text>
+        </g>
+        <g id="cupStars">
+          <use href="#star4" transform="translate(470 582) scale(.52)" fill="#FFD23F" stroke="#1F2233" stroke-width="4"/>
+          <use href="#star4" transform="translate(652 582) scale(.52)" fill="#58B69F" stroke="#1F2233" stroke-width="4"/>
+        </g>
         <path d="M467 619l5 16M648 617l-4 14" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".45"/>
       </g>
+      <!-- Recessed foot, revealed only when the rim tips away from us. -->
+      <g id="cupBase" visibility="hidden">
+        <ellipse id="cupFoot" fill="url(#porcelain)" stroke="#1F2233" stroke-width="7"/>
+        <g id="footInset">
+          <ellipse rx="84" ry="12" fill="#C06F45"/>
+          <ellipse cy="3" rx="82" ry="10" fill="#FFE2A4"/>
+        </g>
+      </g>
 
-      <!-- opening / interior -->
+      <g id="cupOpening">
       <ellipse cx="560" cy="488" rx="110" ry="28.5" fill="#FFF6E3" stroke="#1F2233" stroke-width="5"/>
       <g clip-path="url(#cupContentClip)">
         <rect x="430" y="450" width="260" height="90" fill="#F1D9B5"/>
         <path d="M452 490 C470 466 510 458 560 458 C610 458 650 466 668 490 L668 478 L452 478 Z" fill="#D8B98E" opacity=".85"/>
         <path d="M448 486 C462 510 492 525 520 529 L508 540 L440 540 Z" fill="#E0C39B" opacity=".8"/>
-        <ellipse cx="560" cy="497" rx="106" ry="24" fill="url(#dryCurls)"/>
+        <ellipse id="dryNoodles" cx="560" cy="497" rx="106" ry="24" fill="url(#dryCurls)"/>
         <!-- seasoning pile at the bottom of the mouth -->
         <g id="powderPile" opacity="0">
           <ellipse cx="560" cy="509" rx="56" ry="10" fill="#C97B2E" stroke="#1F2233" stroke-width="4"/>
@@ -522,38 +650,73 @@ svg text{font-family:var(--font);}
         <rect id="waterRect" x="440" y="517" width="240" height="70" fill="#5FBFEF" opacity="0"/>
         <ellipse id="waterTop" cx="560" cy="517" rx="58" ry="15" fill="#8AD6F8" opacity="0"/>
         <ellipse id="waterHi" cx="540" cy="519" rx="21" ry="4" fill="#D6F2FF" opacity="0"/>
-        <!-- noodles floating when full -->
-        <g id="noodlesInCup" opacity="0" fill="none" stroke-linecap="round" transform="translate(0 -9)">
-          <g stroke="#1F2233" stroke-width="14">
-            <path d="M486 503 q12 -13 24 0 t24 0 t24 0 t24 0 t24 0 t24 0"/>
-            <path d="M504 512 q11 -10 22 0 t22 0 t22 0 t22 0 t22 0"/>
-            <path d="M522 497 q10 -8 20 0 t20 0 t20 0 t20 0"/>
-          </g>
-          <g stroke="#FFE27A" stroke-width="8">
-            <path d="M486 503 q12 -13 24 0 t24 0 t24 0 t24 0 t24 0 t24 0"/>
-            <path d="M504 512 q11 -10 22 0 t22 0 t22 0 t22 0 t22 0"/>
-            <path d="M522 497 q10 -8 20 0 t20 0 t20 0 t20 0"/>
-          </g>
-          <use href="#onion" transform="translate(519 485) rotate(15) scale(.71)"/>
-          <use href="#onion" transform="translate(558 505) rotate(-12) scale(.65)"/>
-          <use href="#onion" transform="translate(618 490) rotate(-31) scale(.68)"/>
-          <path d="M488 502l6 3m45 -20l4 2m34 -6l3 -1m46 24l4 -1" stroke="#d64726" stroke-width="6"/>
-          <path d="M495 492l6 -2m81 -10l16 1m42 18l4 1" stroke="white" stroke-width="4" opacity=".8"/>
+        <!-- rich soup surface details (oil rings, broth sheen, specks) -->
+        <g id="soupDetails" opacity="0">
+          <ellipse cx="560" cy="0" rx="94" ry="22" fill="none" stroke="#FFE3A1" stroke-width="3" opacity=".55"/>
+          <ellipse cx="500" cy="-5" rx="14" ry="4.5" fill="#FFDA85" opacity=".75"/>
+          <ellipse cx="614" cy="4" rx="11" ry="3.8" fill="#FFDA85" opacity=".7"/>
+          <ellipse cx="534" cy="9" rx="8" ry="3" fill="#E8621E" opacity=".68"/>
+          <ellipse cx="585" cy="-9" rx="9" ry="3.2" fill="#E8621E" opacity=".65"/>
+          <ellipse cx="482" cy="4" rx="6" ry="2.4" fill="#FFF3C8" opacity=".82"/>
+          <ellipse cx="630" cy="-5" rx="6.5" ry="2.4" fill="#FFF3C8" opacity=".78"/>
+          <ellipse cx="556" cy="-12" rx="5.5" ry="2.2" fill="#FFDA85" opacity=".8"/>
+          <circle cx="514" cy="3" r="2.6" fill="#D9441E" opacity=".85"/>
+          <circle cx="603" cy="-3" r="2.4" fill="#D9441E" opacity=".85"/>
+          <circle cx="568" cy="11" r="2.5" fill="#5CB85C" opacity=".85"/>
+          <circle cx="527" cy="-9" r="2.3" fill="#5CB85C" opacity=".8"/>
         </g>
-        <!-- sausage floating in the soup -->
-        <g id="sausageInBowl" opacity="0">
-          <g transform="translate(592 492) rotate(-16) scale(.7)">
-            <rect x="-60" y="-19" width="120" height="38" rx="19" fill="url(#gSausage)" stroke="#1F2233" stroke-width="7"/>
-            <path d="M-44 -10 C-24 -14 20 -14 40 -10" fill="none" stroke="#FFF3EC" stroke-width="6" stroke-linecap="round" opacity=".9"/>
-            <g fill="#DC6E63"><ellipse cx="-30" cy="5" rx="4.5" ry="3"/><ellipse cx="-6" cy="-3" rx="4" ry="2.8"/><ellipse cx="18" cy="7" rx="4.5" ry="3"/><ellipse cx="40" cy="0" rx="3.6" ry="2.6"/></g>
+        <!-- noodles floating when full (layered so they shrink down cleanly as eaten) -->
+        <g id="noodlesInCup" opacity="0" fill="none" stroke-linecap="round" transform="translate(0 -9)">
+          <g id="noodleBase">
+            <g stroke="#1F2233" stroke-width="13">
+              <path d="M506 513 q11 -8 22 0 t22 0 t22 0 t22 0 t22 0"/>
+            </g>
+            <g stroke="#FFE27A" stroke-width="7.5">
+              <path d="M506 513 q11 -8 22 0 t22 0 t22 0 t22 0 t22 0"/>
+            </g>
+            <use href="#onion" transform="translate(558 507) rotate(-12) scale(.62)"/>
+          </g>
+          <g id="noodleMid">
+            <g stroke="#1F2233" stroke-width="14">
+              <path d="M486 503 q12 -13 24 0 t24 0 t24 0 t24 0 t24 0 t24 0"/>
+            </g>
+            <g stroke="#FFE27A" stroke-width="8">
+              <path d="M486 503 q12 -13 24 0 t24 0 t24 0 t24 0 t24 0 t24 0"/>
+            </g>
+            <use href="#onion" transform="translate(618 492) rotate(-31) scale(.66)"/>
+            <path d="M488 502l6 3m125 1l4 -1" stroke="#d64726" stroke-width="5.5"/>
+          </g>
+          <g id="noodleTop">
+            <g stroke="#1F2233" stroke-width="14">
+              <path d="M518 496 q10 -9 20 0 t20 0 t20 0 t20 0"/>
+            </g>
+            <g stroke="#FFE27A" stroke-width="8">
+              <path d="M518 496 q10 -9 20 0 t20 0 t20 0 t20 0"/>
+            </g>
+            <use href="#onion" transform="translate(519 485) rotate(15) scale(.71)"/>
+            <path d="M533 482l4 2m34 -6l3 -1" stroke="#d64726" stroke-width="5.5"/>
+            <path d="M495 492l6 -2m81 -10l16 1m42 18l4 1" stroke="white" stroke-width="4" opacity=".8"/>
+          </g>
+        </g>
+        <!-- sausage floating in the soup (3 stages: full, bitten, stub) -->
+        <g id="sausageInBowl" class="stage-0" opacity="0">
+          <g class="sg-full" transform="translate(592 492) rotate(-16) scale(.7)">
+            <use href="#artSausageBare"/>
+          </g>
+          <g class="sg-bitten" transform="translate(592 494) rotate(-14) scale(.7)">
+            <use href="#artSausageBitten"/>
+          </g>
+          <g class="sg-stub" transform="translate(592 496) rotate(-12) scale(.7)">
+            <use href="#artSausageStub"/>
           </g>
         </g>
       </g>
 
+      </g>
       <!-- rim -->
-      <ellipse cx="560" cy="486" rx="126" ry="36" fill="none" stroke="#1F2233" stroke-width="18"/>
-      <ellipse cx="560" cy="486" rx="126" ry="36" fill="none" stroke="#F25A4F" stroke-width="10"/>
-      <path d="M448 470 A124 35 0 0 1 500 456" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+      <use href="#rimProfile" fill="none" stroke="#1F2233" stroke-width="18" stroke-linecap="round"/>
+      <use id="rimColor" href="#rimProfile" fill="none" stroke="#F25A4F" stroke-width="10" stroke-linecap="round"/>
+      <path id="rimShine" d="M448 470 A124 35 0 0 1 500 456" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".55"/>
 
       <g clip-path="url(#cupItemsClip)">
         <g id="cupItems">
@@ -565,38 +728,60 @@ svg text{font-family:var(--font);}
       <!-- lid: right half (stays sealed until the finale) -->
       <g id="lidRight">
         <g class="lidArt">
-          <path d="M560 451 A124 35 0 0 1 684 486 A124 35 0 0 1 560 521 Z" fill="url(#gLid)" stroke="#1F2233" stroke-width="6" stroke-linejoin="round"/>
           <g clip-path="url(#lidHalfClip)">
-            <path d="M596 444 L622 444 L592 530 L566 530 Z" fill="#FFF3D9" opacity=".9"/>
-            <path d="M560 504 L692 468" fill="none" stroke="#E8433F" stroke-width="9"/>
-            <path d="M560 516 L692 480" fill="none" stroke="#E8433F" stroke-width="4" opacity=".7"/>
-            <use href="#star4" transform="translate(642 500) scale(.44)" fill="#FFD23F" stroke="#1F2233" stroke-width="4"/>
-            <use href="#star4" transform="translate(588 470) scale(.3)" fill="#58B69F" stroke="#1F2233" stroke-width="4"/>
+            <use href="#lidCoverArt"/>
           </g>
-          <path d="M576 462 A112 30 0 0 1 626 458" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+          <path d="M560 451 A124 35 0 0 1 684 486 A124 35 0 0 1 560 521" fill="none" stroke="#1F2233" stroke-width="6" stroke-linejoin="round"/>
+          <!-- perforated dot line right down the middle -->
+          <line x1="560" y1="454" x2="560" y2="518" stroke="#FFF8DF" stroke-width="6.5" stroke-linecap="round" stroke-dasharray="1 10"/>
+          <line x1="560" y1="454" x2="560" y2="518" stroke="#1F2233" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="1.5 8.5"/>
+          <path d="M555 450 L560 456 L565 450" fill="#FFD23F" stroke="#1F2233" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M555 522 L560 516 L565 522" fill="#FFD23F" stroke="#1F2233" stroke-width="2.5" stroke-linejoin="round"/>
         </g>
       </g>
 
-      <!-- lid: torn left half (drawn in right-half coords, mirrored by JS) -->
+      <!-- lid: torn left half (un-mirrored front when closed; shiny foil underside when peeled open) -->
       <g id="lidFlap">
         <g class="lidArt">
-          <path d="M560 451 A124 35 0 0 1 684 486 A124 35 0 0 1 560 521 Z" fill="url(#gLidFlap)" stroke="#1F2233" stroke-width="6" stroke-linejoin="round"/>
-          <g clip-path="url(#lidHalfClip)">
-            <path d="M612 444 L648 444 L638 530 L602 530 Z" fill="#E8433F" opacity=".85"/>
-            <path d="M560 508 L692 474" fill="none" stroke="#FFF3D9" stroke-width="8"/>
-            <use href="#star4" transform="translate(596 486) scale(.5)" fill="#FFD23F" stroke="#1F2233" stroke-width="4"/>
+          <g class="lidFront" transform="translate(560 0) scale(-1 1) translate(-560 0)">
+            <g clip-path="url(#lidHalfClipLeft)">
+              <use href="#lidCoverArt"/>
+            </g>
+            <path d="M560 451 A124 35 0 0 0 436 486 A124 35 0 0 0 560 521" fill="none" stroke="#1F2233" stroke-width="6" stroke-linejoin="round"/>
+            <line x1="560" y1="454" x2="560" y2="518" stroke="#FFF8DF" stroke-width="6.5" stroke-linecap="round" stroke-dasharray="1 10"/>
+            <line x1="560" y1="454" x2="560" y2="518" stroke="#1F2233" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="1.5 8.5"/>
+            <!-- pull tab on the free bottom-left edge -->
+            <g transform="rotate(-9 520 524)">
+              <rect x="496" y="511" width="46" height="23" rx="11" fill="#FFD23F" stroke="#1F2233" stroke-width="5"/>
+              <text id="pullTabLabel" x="519" y="527.5" text-anchor="middle" font-size="14" font-weight="900" fill="#B82224">撕</text>
+            </g>
           </g>
-          <path d="M576 462 A112 30 0 0 1 626 458" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".85"/>
-          <!-- pull tab on the free edge -->
-          <g transform="rotate(9 600 524)">
-            <rect x="580" y="512" width="42" height="21" rx="10" fill="#FFD23F" stroke="#1F2233" stroke-width="5"/>
-            <circle cx="601" cy="522.5" r="4" fill="#1F2233"/>
+          <g class="lidBack">
+            <path d="M560 451 A124 35 0 0 1 684 486 A124 35 0 0 1 560 521 Z" fill="url(#gLidFlap)" stroke="#1F2233" stroke-width="6" stroke-linejoin="round"/>
+            <g clip-path="url(#lidHalfClip)">
+              <!-- The folded left half shows its print in reverse through the foil. -->
+              <use href="#lidCoverArt" transform="translate(1120 0) scale(-1 1)" opacity=".32"/>
+              <path d="M590 444 L622 444 L590 530 L558 530 Z" fill="#FFFFFF" opacity=".48"/>
+              <path d="M642 444 L660 444 L628 530 L610 530 Z" fill="#FFFFFF" opacity=".48"/>
+              <path d="M578 468 Q624 476 668 470 M574 498 Q620 490 662 500" fill="none" stroke="#B6C3D4" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+              <ellipse cx="604" cy="482" rx="4.5" ry="3" fill="#B6E4FF" opacity=".75"/>
+              <ellipse cx="638" cy="494" rx="3.8" ry="2.6" fill="#B6E4FF" opacity=".7"/>
+              <ellipse cx="622" cy="468" rx="3" ry="2" fill="#FFFFFF" opacity=".9"/>
+            </g>
+            <line x1="560" y1="454" x2="560" y2="518" stroke="#1F2233" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="1.5 8.5"/>
+            <g transform="rotate(9 600 524)">
+              <rect x="578" y="511" width="46" height="23" rx="11" fill="#E5ECF5" stroke="#1F2233" stroke-width="5"/>
+              <use href="#pullTabLabel" transform="translate(1120 0) scale(-1 1)" opacity=".42"/>
+            </g>
           </g>
         </g>
       </g>
 
-      <!-- tear guide -->
-      <line id="tearLine" x1="560" y1="442" x2="560" y2="536" stroke="#E8433F" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 10"/>
+      <!-- animated tear dot-line highlight (active during tearLid) -->
+      <g id="tearLine">
+        <line x1="560" y1="444" x2="560" y2="530" stroke="#FFD23F" stroke-width="9" stroke-linecap="round" stroke-dasharray="2 12" opacity=".9"/>
+        <line x1="560" y1="444" x2="560" y2="530" stroke="#E8433F" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="2 12"/>
+      </g>
 
       <!-- steam rising from the sealed cup -->
       <g id="cupSteam">
@@ -779,20 +964,25 @@ svg text{font-family:var(--font);}
       <g id="restHand">
         <ellipse id="palmShadow" cx="854" cy="581" rx="39" ry="7" fill="#60233b" opacity=".25"/>
         <g id="palm" transform="translate(849 562)" fill="#FFDDBE" stroke="#1F2233" stroke-linecap="round">
-          <path d="M25 8C24 -10 14 -19 -2 -18C-19 -18 -29 -5 -27 7Q-26 17 -14 16Q-6 21 2 17Q17 20 25 8Z" stroke-width="6"/>
-          <path d="M-14 14q-2 -5 1 -10M2 15q-2 -5 0 -10" stroke-width="4"/>
+          <g id="palmShape">
+            <path d="M25 8C24 -10 14 -19 -2 -18C-19 -18 -29 -5 -27 7Q-26 17 -14 16Q-6 21 2 17Q17 20 25 8Z" stroke-width="6"/>
+            <path d="M-14 14q-2 -5 1 -10M2 15q-2 -5 0 -10" stroke-width="4"/>
+          </g>
         </g>
       </g>
       <g id="armShake">
-        <g fill="none" stroke="#1F2233" stroke-width="46">
+        <g id="spoonSleeve" fill="none" stroke="#1F2233" stroke-width="46">
           <path id="rightSleeve"/>
           <use href="#rightSleeve" stroke="#7FE0C4" stroke-width="33" stroke-linecap="round"/>
         </g>
         <g id="spoonEat"><use href="#spoonShape"/></g>
         <g id="hand" fill="#FFDDBE" stroke="#1F2233" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M-19 1Q-20 -14 -6 -16C8 -22 21 -11 21 3C22 16 10 22 -4 20Q-20 18 -19 1Z" stroke-width="6"/>
-          <path d="M-17 -5C-18 -17 -9 -23 -2 -22Q9 -22 8 -13Q8 -8 0 -5L-5 -1" stroke-width="5"/>
-          <path d="M-16 8l6 1" stroke-width="3.5"/>
+          <g id="spoonFist">
+            <path d="M-19 1Q-20 -14 -6 -16C8 -22 21 -11 21 3C22 16 10 22 -4 20Q-20 18 -19 1Z" stroke-width="6"/>
+            <path d="M-17 -5C-18 -17 -9 -23 -2 -22Q9 -22 8 -13Q8 -8 0 -5L-5 -1" stroke-width="5"/>
+            <path d="M-16 8l6 1" stroke-width="3.5"/>
+          </g>
+          <use id="gripPalm" href="#palmShape" transform="scale(-1 1) rotate(84)"/>
         </g>
       </g>
     </g>
@@ -801,6 +991,7 @@ svg text{font-family:var(--font);}
     <g id="sausageHeld">
       <g class="barePart"><use href="#artSausageBare"/></g>
       <g class="bittenPart"><use href="#artSausageBitten"/></g>
+      <g class="stubPart"><use href="#artSausageStub"/></g>
     </g>
 
     <!-- fx layer: bubbles, hint, bursts -->
@@ -824,6 +1015,16 @@ svg text{font-family:var(--font);}
             <path d="M0 -13 L56 -13 L56 -31 L104 0 L56 31 L56 13 L0 13 Z" fill="#FFD23F" stroke="#1F2233" stroke-width="6" stroke-linejoin="round"/>
           </g>
         </g>
+      </g>
+      <g id="mouthBreath" transform="translate(697 379)">
+        <g class="breath-puff" style="--bd:0s;--bx:172px;--by:-44px"><circle cx="0" cy="0" r="16" fill="#FFFFFF" opacity=".92"/><circle cx="14" cy="-8" r="12" fill="#FFF7E3" opacity=".88"/><circle cx="-10" cy="6" r="10" fill="#FFFFFF" opacity=".85"/></g>
+        <g class="breath-puff" style="--bd:.18s;--bx:146px;--by:-9px"><circle cx="0" cy="0" r="15" fill="#FFFFFF" opacity=".9"/><circle cx="-12" cy="-7" r="11" fill="#FFF7E3" opacity=".85"/></g>
+        <g class="breath-puff" style="--bd:.32s;--bx:170px;--by:-62px"><circle cx="0" cy="0" r="19" fill="#FFFFFF" opacity=".9"/><circle cx="15" cy="-10" r="14" fill="#FFF7E3" opacity=".85"/></g>
+        <g class="breath-puff" style="--bd:.5s;--bx:144px;--by:-35px"><circle cx="0" cy="0" r="17" fill="#FFFFFF" opacity=".88"/><circle cx="-11" cy="-9" r="12" fill="#FFF7E3" opacity=".82"/></g>
+        <g class="breath-puff" style="--bd:.68s;--bx:182px;--by:-18px"><circle cx="0" cy="0" r="14" fill="#FFFFFF" opacity=".86"/><circle cx="11" cy="-5" r="10" fill="#FFF7E3" opacity=".8"/></g>
+        <path class="breath-wave" style="--bd:.05s" d="M12 -2 Q28 -18 44 -14 Q60 -10 74 -28" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+        <path class="breath-wave" style="--bd:.25s" d="M8 4 Q28 12 52 4 T112 -4" fill="none" stroke="#FFF7E3" stroke-width="4.5" stroke-linecap="round" opacity=".8"/>
+        <path class="breath-wave" style="--bd:.42s" d="M36 -6 Q62 2 82 -18 T130 -36" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" opacity=".8"/>
       </g>
       <g id="fxBursts"></g>
     </g>
@@ -1109,6 +1310,17 @@ const Snd = (() => {
       tone({ f: 260, f2: 820, dur: 0.62, vol: 0.065, type: 'sawtooth', attack: 0.16, when: 0.04 });
       noiseHit({ dur: 0.18, vol: 0.18, f: 1800, f2: 3200, q: 2, when: 0.6 });
     },
+    gulp() {
+      tone({ f: 170, f2: 390, dur: 0.15, vol: 0.26, type: 'sine', attack: 0.015 });
+      tone({ f: 340, f2: 145, dur: 0.14, vol: 0.18, type: 'triangle', when: 0.11, attack: 0.01 });
+      noiseHit({ dur: 0.18, vol: 0.11, f: 680, f2: 360, q: 2.2, when: 0.03 });
+    },
+    sigh() {
+      noiseHit({ dur: 0.95, vol: 0.22, f: 1150, f2: 520, q: 1.6, attack: 0.09 });
+      noiseHit({ dur: 0.85, vol: 0.12, f: 2100, f2: 950, q: 2.0, attack: 0.12, when: 0.04 });
+      tone({ f: 390, f2: 225, dur: 0.82, vol: 0.11, type: 'triangle', attack: 0.08 });
+      tone({ f: 780, f2: 450, dur: 0.72, vol: 0.04, type: 'sine', attack: 0.1, when: 0.03 });
+    },
     yum() {
       [84, 88, 91, 96].forEach((n, i) => {
         tone({ f: mtof(n), dur: 0.36, vol: 0.12, type: 'triangle', when: i * 0.075 });
@@ -1224,11 +1436,12 @@ const Snd = (() => {
   const replayPanel = $('replayPanel'), againBtn = $('againBtn');
   const titleCard = $('titleCard'), startBtn = $('startBtn');
   const d = {};
-  ['cup', 'cupShadow', 'palm', 'palmShadow', 'cupItems', 'lidRight', 'lidFlap', 'tearLine', 'powderPile', 'waterRect', 'waterTop', 'waterHi',
-    'noodlesInCup', 'kettle', 'kettleTilt', 'kettleShadow', 'stream', 'clock', 'clockDigits',
+  ['cup', 'cupWall', 'cupOpening', 'cupBase', 'cupFoot', 'footInset', 'cupBand', 'cupPrint', 'cupStars', 'rimProfile', 'rimShine',
+    'cupShadow', 'palm', 'palmShadow', 'cupItems', 'lidRight', 'lidFlap', 'tearLine', 'dryNoodles', 'powderPile', 'waterRect', 'waterTop', 'waterHi', 'soupDetails',
+    'noodlesInCup', 'noodleBase', 'noodleMid', 'noodleTop', 'kettle', 'kettleTilt', 'kettleShadow', 'stream', 'clock', 'clockDigits',
     'spoonFree', 'sachetFree', 'sachetStrip', 'person', 'personBob', 'armGroup', 'leftSleeve', 'rightSleeve', 'spoonEat', 'hand',
     'slurpNoodles', 'sn1i', 'sn2i', 'sn3i', 'sn1', 'sn2', 'sn3', 'bubbleGrowl', 'bubbleSniff',
-    'hint', 'fxBursts', 'plumeSteam', 'sunburst', 'spoonCup', 'sachetCup', 'pupils',
+    'hint', 'fxBursts', 'plumeSteam', 'mouthBreath', 'sunburst', 'spoonCup', 'sachetCup', 'pupils',
     'sausage', 'casingLitter', 'sausageInBowl', 'sausageHeld'
   ].forEach(id => { d[id] = $(id); });
 
@@ -1263,7 +1476,9 @@ const Snd = (() => {
     sausage: { hx: 607, hy: 460, ang: 392 },
     lift: { hx: 546, hy: 420, ang: 377 },
     mouth: { hx: 562, hy: 400, ang: 354 },
-    rest: { hx: 506, hy: 407, ang: 369 }
+    rest: { hx: 506, hy: 407, ang: 369 },
+    putSpoon: { hx: 362, hy: 672, ang: 354 },
+    cupGrip: { hx: SERVE.x - 109, hy: 548 + SERVE.dy, ang: 250 }
   };
   const TEXT = {
     tearLid: '撕开一半的盖子',
@@ -1293,7 +1508,9 @@ const Snd = (() => {
       screen: 'title', step: 0, stepAt: 0, action: null, actionAt: 0,
       lidOpen: false, lidClosed: false, spoonOut: false, sachetOut: false, torn: false, empty: false,
       powder: 0, powderIn: false, powderPouring: false,
-      fill: 0, pouring: false, kettleBusy: false, kettle: { x: K.home.x, y: K.home.y, ang: 0 },
+      fill: 0, noodleLevel: 1, sausageStage: 0, eatRound: 0,
+      drink: { lift: 0, tip: 0, ty: 0, grip: false },
+      pouring: false, kettleBusy: false, kettle: { x: K.home.x, y: K.home.y, ang: 0 },
       flap: { sx: -1, sy: 1, fx: 0, fy: 0, fr: 0 }, lid2: { sx: 1, sy: 1, fx: 0, fy: 0, fr: 0 },
       sg: { x: SA.home.x, y: SA.home.y, rot: SA.home.rot, sc: SA.home.sc },
       litter: { x: SA.litter.x, y: SA.litter.y, rot: SA.litter.rot, sc: SA.litter.sc },
@@ -1448,7 +1665,7 @@ const Snd = (() => {
     }
   }
   function setMood(m) {
-    d.person.classList.remove('mood-wait', 'mood-hungry', 'mood-yum', 'mood-happy');
+    d.person.classList.remove('mood-wait', 'mood-hungry', 'mood-yum', 'mood-drink', 'mood-sigh', 'mood-happy');
     d.person.classList.add('mood-' + m);
   }
   function showBubble(g, ms) {
@@ -1555,11 +1772,38 @@ const Snd = (() => {
   /* ---------- lid / water / kettle / sachet / arm visuals ---------- */
   function applyFlap() {
     const f = S.flap;
+    d.lidFlap.classList.toggle('flipped', f.sx >= 0);
     d.lidFlap.setAttribute('transform', `translate(${f.fx} ${f.fy}) rotate(${f.fr} 622 486) translate(560 486) scale(${f.sx} ${f.sy}) translate(-560 -486)`);
   }
   function applyLidRight() {
     const l = S.lid2;
     d.lidRight.setAttribute('transform', `translate(${l.fx} ${l.fy}) rotate(${l.fr} 622 486) translate(560 486) scale(${l.sx} ${l.sy}) translate(-560 -486)`);
+  }
+  function setSausageBowlStage(stage) {
+    S.sausageStage = stage;
+    d.sausageInBowl.classList.remove('stage-0', 'stage-1', 'stage-2');
+    d.sausageInBowl.classList.add('stage-' + stage);
+  }
+  function setSausageHeldStage(stage) {
+    d.sausageHeld.classList.remove('bitten', 'stub');
+    if (stage === 1) d.sausageHeld.classList.add('bitten');
+    else if (stage === 2) d.sausageHeld.classList.add('stub');
+  }
+  function updateNoodles() {
+    const f = S.fill;
+    const nl = S.noodleLevel;
+    const fillVis = clamp((f - .42) * 2.1, 0, 1);
+    const soupSink = (1 - f) * 22;
+    const width = .4 + .6 * nl;
+    d.noodlesInCup.setAttribute('opacity', (fillVis * clamp(nl * 2.6, 0, 1)).toFixed(3));
+    d.noodlesInCup.setAttribute('transform', `translate(560 ${-9 + soupSink}) scale(${width} 1) translate(-560 0)`);
+    d.noodleTop.setAttribute('opacity', clamp((nl - .58) / .34, 0, 1).toFixed(3));
+    d.noodleMid.setAttribute('opacity', clamp((nl - .28) / .28, 0, 1).toFixed(3));
+    d.noodleBase.setAttribute('opacity', clamp(nl * 4, 0, 1).toFixed(3));
+    if (S.sausageIn && !S.heldOn) {
+      d.sausageInBowl.setAttribute('transform', `translate(0 ${soupSink.toFixed(1)})`);
+      d.sausageInBowl.setAttribute('opacity', clamp((f - .25) * 2.2, 0, 1).toFixed(3));
+    }
   }
   function updateWater() {
     const f = S.fill;
@@ -1567,14 +1811,23 @@ const Snd = (() => {
     const rw = 58 + 44 * f;
     const op = f > 0.004 ? 1 : 0;
     const soup = S.powderIn;
+    // Only the initial pour dissolves the seasoning and covers the dry noodle block.
+    const dry = S.step >= 4 ? 0 : clamp(1 - f * 1.5, 0, 1);
+    d.dryNoodles.setAttribute('opacity', dry);
+    d.powderPile.setAttribute('opacity', S.powder * dry);
     d.waterRect.setAttribute('y', yw); d.waterRect.setAttribute('opacity', op);
-    d.waterRect.setAttribute('fill', soup ? '#E39A45' : '#5FBFEF');
+    d.waterRect.setAttribute('fill', soup ? '#D9822B' : '#5FBFEF');
     d.waterTop.setAttribute('cy', yw); d.waterTop.setAttribute('rx', rw); d.waterTop.setAttribute('ry', rw * .26);
-    d.waterTop.setAttribute('opacity', op); d.waterTop.setAttribute('fill', soup ? '#F2B86A' : '#8AD6F8');
+    d.waterTop.setAttribute('opacity', op); d.waterTop.setAttribute('fill', soup ? '#F2A949' : '#8AD6F8');
+    d.waterTop.setAttribute('stroke', soup ? '#C66E1E' : 'none');
+    d.waterTop.setAttribute('stroke-width', soup ? '2.5' : '0');
     d.waterHi.setAttribute('cx', 538); d.waterHi.setAttribute('cy', yw + 2);
     d.waterHi.setAttribute('rx', rw * .36); d.waterHi.setAttribute('ry', rw * .08);
-    d.waterHi.setAttribute('opacity', op * .75); d.waterHi.setAttribute('fill', soup ? '#FFD9A0' : '#D6F2FF');
-    d.noodlesInCup.setAttribute('opacity', clamp((f - .52) * 2.1, 0, 1));
+    d.waterHi.setAttribute('opacity', op * .78); d.waterHi.setAttribute('fill', soup ? '#FFE4A8' : '#D6F2FF');
+    const sc = (rw / 102).toFixed(3);
+    d.soupDetails.setAttribute('transform', `translate(560 ${yw.toFixed(1)}) scale(${sc}) translate(-560 0)`);
+    d.soupDetails.setAttribute('opacity', soup ? clamp((f - .08) * 1.4, 0, 1).toFixed(3) : 0);
+    updateNoodles();
   }
   function kettleTip(bx, by, ang) {
     const a = rad(ang), c = Math.cos(a), s = Math.sin(a);
@@ -1616,7 +1869,8 @@ const Snd = (() => {
   function syncHeld() {
     if (!S.heldOn) return;
     const bowl = spoonInHand(S.arm).bowl;
-    const cx = bowl.x + S.heldK * 41, cy = bowl.y - 2 + S.heldK * 5;
+    const offX = S.eatRound >= 2 ? 22 : 41;
+    const cx = bowl.x + S.heldK * offX, cy = bowl.y - 2 + S.heldK * 5;
     d.sausageHeld.setAttribute('transform', `translate(${cx.toFixed(1)} ${cy.toFixed(1)}) rotate(${S.heldRot.toFixed(1)}) scale(${SA.heldScale})`);
   }
   function tweenPose(from, to, dur, ease, apply, done, tag) {
@@ -1647,14 +1901,36 @@ const Snd = (() => {
     const { a, b, c, d: scaleY, e, f } = stage.inverse().multiply(torso);
     const shoulder = x => ({ x: a * x - c * 123 + e, y: b * x - scaleY * 123 + f });
     const left = shoulder(54), right = shoulder(-54);
-    const { reach, pull } = S;
+    const { reach, pull, drink } = S;
     const slide = (SERVE.x - PT.cupTop.x) * pull;
-    // Once the fingers make contact they travel with the rim, not the shoulder.
-    const px = lerp(849, 669, reach) + slide;
-    const py = lerp(562, 548, reach) - 34 * Math.sin(Math.PI * reach) + SERVE.dy * pull;
-    d.palm.setAttribute('transform', `translate(${px} ${py}) rotate(${reach * 84})`);
-    const elbow = left.x + 47 + 61 * pull;
-    d.leftSleeve.setAttribute('d', `M${left.x} ${left.y} Q${elbow} ${left.y + 23} ${elbow} ${526 + 23 * pull} Q${elbow} ${py - 12} ${px + 12} ${py}`);
+    if (drink.lift || drink.ty) {
+      // The drinking mouth sits 172 units above the torso origin, including its idle bob.
+      const mouthY = f - scaleY * 172;
+      const depth = rimDepth(drink.tip);
+      const lip = 486 + SERVE.dy - Math.max(depth, -depth * .7);
+      drink.ty = lerp(0, mouthY - lip, drink.lift);
+      positionCup(pull);
+    }
+    const px = lerp(849, 669, reach) + slide + 3 * drink.tip;
+    const py = lerp(562, 548, reach) - 34 * Math.sin(Math.PI * reach) + SERVE.dy * pull + drink.ty - 12 * drink.tip;
+    const palmRot = reach * 84;
+    d.palm.setAttribute('transform', `translate(${px.toFixed(1)} ${py.toFixed(1)}) rotate(${palmRot.toFixed(1)})`);
+    if (drink.grip) {
+      // Mirror the supporting palm and round both sleeves back in towards the cup.
+      const opposite = 2 * SERVE.x - px;
+      setArm(opposite, py, ARM.cupGrip.ang);
+      const wrap = (shoulder, wrist, side) => {
+        const elbow = wrist + side * (106 - 24 * drink.lift);
+        const bend = 98 * drink.lift;
+        return `M${shoulder.x} ${shoulder.y} C${elbow} ${shoulder.y + 12 + bend} ${elbow} ${py + 22 + bend} ${wrist} ${py}`;
+      };
+      d.leftSleeve.setAttribute('d', wrap(left, px, 1));
+      d.rightSleeve.setAttribute('d', wrap(right, opposite, -1));
+      return;
+    }
+    const elbowX = left.x + 47 + 61 * pull;
+    const elbowY = Math.min(526 + 23 * pull, Math.max(left.y + 38, py + 22));
+    d.leftSleeve.setAttribute('d', `M${left.x} ${left.y} Q${elbowX} ${left.y + 23} ${elbowX} ${elbowY} Q${elbowX} ${py - 12} ${px + 12} ${py}`);
 
     // One continuous sleeve from shoulder to fist. The moving hand bends it.
     const { hx, hy } = S.arm;
@@ -2010,8 +2286,50 @@ const Snd = (() => {
 
   function positionCup(pull) {
     S.pull = pull;
-    const shift = `translate(${(SERVE.x - PT.cupTop.x) * pull} ${SERVE.dy * pull})`;
-    for (const el of [d.cup, d.cupShadow, d.plumeSteam]) el.setAttribute('transform', shift);
+    const baseX = (SERVE.x - PT.cupTop.x) * pull, baseY = SERVE.dy * pull;
+    const { ty } = S.drink;
+    const move = `translate(${baseX} ${baseY + ty})`;
+    d.cup.setAttribute('transform', move);
+    d.plumeSteam.setAttribute('transform', move);
+    d.cupShadow.setAttribute('transform', `translate(${baseX} ${baseY})`);
+    d.cupShadow.setAttribute('opacity', clamp(.15 * (1 + ty / 150), .04, .15).toFixed(3));
+  }
+
+  // Positive depth shows the soup; past edge-on we see only the near lip and the foot.
+  const rimDepth = tip => 36 - 54 * tip;
+  function setCupDrink(lift, tip) {
+    S.drink.lift = lift; S.drink.tip = tip;
+    if (S.drink.grip) d.person.setAttribute('transform', `translate(${SERVE.x} ${560 - 20 * tip * tip})`);
+    const depth = rimDepth(tip), underside = Math.max(0, -depth);
+    const round = Math.max(0, depth) / 36;
+    // A single rounded stroke replaces the ellipse as its two edges meet.
+    const crest = `Q560 ${486 - 2 * underside}`;
+    const rim = depth > 2 ? `A126 ${depth} 0 0 1 686 486 A126 ${depth} 0 0 1 434 486Z` : `${crest} 686 486`;
+    d.rimProfile.setAttribute('d', `M434 486 ${rim}`);
+    const pivot = scale => `translate(0 486) scale(1 ${scale}) translate(0 -486)`;
+    d.cupOpening.setAttribute('transform', pivot(round));
+    d.rimShine.setAttribute('transform', pivot(Math.abs(depth) / 36));
+
+    // Keep the walls tall and let the base come forward a little as the wrists turn.
+    const y = 640 - 8 * tip * tip, r = 92 + 6 * tip;
+    const left = 560 - r, right = 560 + r;
+    const bottom = `C${left + 4} ${y + 16 * round} 492 ${y + 22 * round} 560 ${y + 22 * round}
+      S${right - 4} ${y + 16 * round} ${right} ${y}`;
+    d.cupWall.setAttribute('d', `M434 486 L${left} ${y} ${bottom} L686 486 ${crest} 434 486Z`);
+    d.cupBase.setAttribute('visibility', underside ? 'visible' : 'hidden');
+    if (underside) {
+      d.cupBase.setAttribute('transform', `translate(560 ${y})`);
+      d.cupFoot.setAttribute('rx', r);
+      d.cupFoot.setAttribute('ry', underside);
+      d.footInset.setAttribute('transform', `scale(${r / 98} ${underside / 18})`);
+    }
+
+    // Bend the band around the cup, but slide its artwork without squashing the face.
+    const top = 539 - 19 * tip, curve = depth / 36;
+    d.cupBand.setAttribute('d', `M420 ${top} Q560 ${top + 27 * curve} 700 ${top}
+      v62 Q560 ${top + 62 + 29 * curve} 420 ${top + 62}Z`);
+    d.cupPrint.setAttribute('transform', `translate(0 ${-40 * tip})`);
+    d.cupStars.setAttribute('transform', `translate(0 ${-31 * tip})`);
   }
 
   function bringCupOver(done) {
@@ -2056,26 +2374,37 @@ const Snd = (() => {
     setMood('yum'); Snd.ding(); shake(4);
     spawnDrops(560, 496, 10);
 
-    /* 3) noodle slurp, then the sausage */
-    bringCupOver(() => {
-      tweenArm(S.arm, ARM.scoop, 360, Ease.inOutCubic, () => {
-        const scoop = ARM.scoop;
-        const dip = { hx: scoop.hx + 6, hy: scoop.hy + 7, ang: scoop.ang + 4 };
-        tweenArm(scoop, dip, 100, Ease.outQuad, () => {
-          Snd.pop();
-          const lift = ARM.lift;
-          tweenArm(dip, lift, 150, Ease.outQuad, () => {
-            Snd.slurp();
-            burst('吸溜~!', 418, 318, '#FFD23F', { size: 68, rot: -7 });
-            d.slurpNoodles.setAttribute('opacity', 1);
-            S.slurp = { on: true, retract: false, retractFrom: 0 };
-            tweenArm(lift, ARM.mouth, 600, Ease.inOutQuad, () => {
-              S.slurp.retract = true; S.slurp.retractFrom = performance.now();
-              after(280, () => {
-                S.slurp.on = false; d.slurpNoodles.setAttribute('opacity', 0);
-                spawnStars(SERVE.x - 40, 332, 3);
-                after(170, sausageBeat);
-              });
+    /* 3) eat twice (noodles + sausage each round), then drink soup, then sigh! */
+    bringCupOver(() => runEatRound(1));
+  }
+
+  function runEatRound(round) {
+    if (S.step !== 5) return;
+    S.eatRound = round;
+    const targetNoodle = round === 1 ? 0.52 : 0.22;
+    const startNoodle = S.noodleLevel;
+    tweenArm(S.arm, ARM.scoop, 350, Ease.inOutCubic, () => {
+      const scoop = ARM.scoop;
+      const dip = { hx: scoop.hx + 6, hy: scoop.hy + 7, ang: scoop.ang + 4 };
+      tweenArm(scoop, dip, 100, Ease.outQuad, () => {
+        Snd.pop();
+        const lift = ARM.lift;
+        tweenArm(dip, lift, 150, Ease.outQuad, () => {
+          Snd.slurp();
+          burst(round === 1 ? '吸溜~!' : '再吸溜~!', 418, 318, '#FFD23F', { size: round === 1 ? 68 : 62, rot: round === 1 ? -7 : 6 });
+          d.slurpNoodles.setAttribute('opacity', 1);
+          S.slurp = { on: true, retract: false, retractFrom: 0 };
+          // Noodles visibly go down while slurping; soup level stays unchanged!
+          tween({ tag: 'noodleEat', dur: 600, ease: Ease.inOutQuad, update(t) {
+            S.noodleLevel = lerp(startNoodle, targetNoodle, t);
+            updateNoodles();
+          } });
+          tweenArm(lift, ARM.mouth, 600, Ease.inOutQuad, () => {
+            S.slurp.retract = true; S.slurp.retractFrom = performance.now();
+            after(280, () => {
+              S.slurp.on = false; d.slurpNoodles.setAttribute('opacity', 0);
+              spawnStars(SERVE.x - 40, 332, 3);
+              after(160, () => sausageBeat(round));
             });
           });
         });
@@ -2083,44 +2412,151 @@ const Snd = (() => {
     });
   }
 
-  function sausageBeat() {
+  function sausageBeat(round) {
     if (S.step !== 5) return;
-    tweenArm(S.arm, ARM.sausage, 480, Ease.inOutQuad, () => {
+    const beforeStage = round - 1; // 0 in round 1, 1 in round 2
+    const afterStage = round;      // 1 in round 1, 2 in round 2
+    tweenArm(S.arm, ARM.sausage, 430, Ease.inOutQuad, () => {
       const scoop = ARM.sausage;
       const dip = { hx: scoop.hx + 6, hy: scoop.hy + 8, ang: scoop.ang + 4 };
       tweenArm(scoop, dip, 110, Ease.outQuad, () => {
         /* fish the sausage out of the soup */
         d.sausageInBowl.setAttribute('opacity', 0);
+        setSausageHeldStage(beforeStage);
         d.sausageHeld.classList.add('show');
-        d.sausageHeld.classList.remove('bitten');
         S.heldOn = true; S.heldK = 0; S.heldRot = -24;
         Snd.pop();
         const lift = { hx: 590, hy: 425, ang: 381 };
-        tweenArm(dip, lift, 170, Ease.outQuad, () => {
+        tweenArm(dip, lift, 160, Ease.outQuad, () => {
           Snd.whoosh();
           const fromArm = { hx: S.arm.hx, hy: S.arm.hy, ang: S.arm.ang };
-          tween({ tag: 'arm', dur: 600, ease: Ease.inOutQuad, update(t) {
+          tween({ tag: 'arm', dur: 560, ease: Ease.inOutQuad, update(t) {
             setArm(lerp(fromArm.hx, ARM.mouth.hx, t), lerp(fromArm.hy, ARM.mouth.hy, t), lerp(fromArm.ang, ARM.mouth.ang, t));
             S.heldK = t; S.heldRot = lerp(-24, 12, t);
           }, done() {
-            /* crunch! */
+            /* crunch! sausage visibly shrinks */
             Snd.crunch(); shake(5);
-            d.sausageHeld.classList.add('bitten');
-            burst('咔滋!', 454, 318, '#FFD23F', { size: 66, rot: -7 });
+            setSausageHeldStage(afterStage);
+            burst(round === 1 ? '咔滋!' : '再来一口!', 454, 318, '#FFD23F', { size: round === 1 ? 66 : 56, rot: round === 1 ? -7 : 5 });
             spawnBits(SERVE.x, 392, 6, ['#FFC6AC', '#F9967F', '#FFE27A'], .55);
             after(240, () => {
-              setMood('happy'); Snd.yum();
-              burst('真香!', 906, 240, '#FFD23F', { size: 74, rot: 8 });
-              spawnHearts(880, 430, 5); spawnStars(862, 330, 6);
-              d.person.classList.add('wiggle');
-              after(2100, () => d.person.classList.remove('wiggle'));
-              tweenArm(S.arm, ARM.rest, 380, Ease.outBack);
-              tween({ dur: 380, ease: Ease.outCubic, update(t) { S.heldK = lerp(1, 0, t); S.heldRot = lerp(12, 72, t); } });
-              after(3500, () => { if (S.step === 5) showReplay(); });
+              /* lower the smaller sausage back into the soup */
+              const backFrom = { hx: S.arm.hx, hy: S.arm.hy, ang: S.arm.ang };
+              tween({ tag: 'arm', dur: 360, ease: Ease.inOutQuad, update(t) {
+                setArm(lerp(backFrom.hx, ARM.sausage.hx, t), lerp(backFrom.hy, ARM.sausage.hy, t), lerp(backFrom.ang, ARM.sausage.ang, t));
+                S.heldK = lerp(1, 0, t); S.heldRot = lerp(12, -18, t);
+              }, done() {
+                S.heldOn = false;
+                d.sausageHeld.classList.remove('show');
+                setSausageBowlStage(afterStage);
+                d.sausageInBowl.setAttribute('opacity', 1);
+                Snd.plop();
+                spawnDrops(SERVE.x + 12, 520, 5);
+                if (round === 1) {
+                  after(220, () => runEatRound(2));
+                } else {
+                  after(260, putDownSpoonAndDrink);
+                }
+              } });
             });
           } });
         });
       });
+    });
+  }
+
+  function putDownSpoonAndDrink() {
+    if (S.step !== 5) return;
+    setInstr('放下勺子，准备喝汤！');
+    tweenArm(S.arm, ARM.putSpoon, 480, Ease.inOutCubic, () => {
+      // Release the spoon onto the counter
+      const sp = spoonInHand(S.arm);
+      setSpoonPose(sp.x, sp.y, sp.rot, sp.sc);
+      $('fg').insertBefore(d.spoonFree, d.armGroup);
+      d.spoonFree.classList.add('show');
+      d.armGroup.classList.add('no-spoon');
+      Snd.clink();
+      burst('叮!', sp.x, sp.y - 54, '#FFD23F', { size: 42, rot: -8 });
+      after(180, () => {
+        // Right hand swings up to grip the left side of the cup
+        tweenArm(S.arm, ARM.cupGrip, 360, Ease.outCubic, () => {
+          S.drink.grip = true;
+          drinkSoup();
+        });
+      });
+    });
+  }
+
+  function drinkSoup() {
+    if (S.step !== 5) return;
+    setInstr('咕咚咕咚喝汤！');
+    setMood('drink');
+    d.person.classList.add('drink-tilt');
+    Snd.whoosh();
+    // Both sleeves now pass behind the cup, with just the hands over the rim.
+    $('supportArm').appendChild($('spoonSleeve'));
+    tween({ tag: 'drink', dur: 600, ease: Ease.inOutCubic, update(t) {
+      setCupDrink(t, .25 * t);
+    }, done() {
+      const gulps = [
+        { targetFill: .70, text: '咕咚!', bx: 466, by: 340, tip: .5 },
+        { targetFill: .42, text: '咕咚!', bx: 894, by: 328, tip: .83 },
+        { targetFill: .15, text: '咕咚~!', bx: 456, by: 314, tip: 1 }
+      ];
+      const doGulp = i => {
+        if (S.step !== 5) return;
+        const g = gulps[i];
+        const f0 = S.fill, tip = S.drink.tip;
+        Snd.gulp();
+        burst(g.text, g.bx, g.by, '#8AD6F8', { size: 52, rot: i % 2 ? 7 : -7 });
+        if (i === 2) d.plumeSteam.classList.remove('go');
+        tween({ tag: 'drink', dur: 380, ease: Ease.inOutQuad, update(t) {
+          setCupDrink(1, lerp(tip, g.tip, t));
+          S.fill = lerp(f0, g.targetFill, t);
+          updateWater();
+        }, done() {
+          if (i + 1 < gulps.length) after(80, () => doGulp(i + 1));
+          else after(120, putDownCupAndSigh);
+        } });
+      };
+      doGulp(0);
+    } });
+  }
+
+  function putDownCupAndSigh() {
+    if (S.step !== 5) return;
+    d.person.classList.remove('drink-tilt');
+    tween({ tag: 'drink', dur: 560, ease: Ease.inOutCubic, update(t) {
+      setCupDrink(1 - t, (1 - t) ** 2);
+    }, done() {
+      Snd.thud(); shake(4);
+      burst('咚!', SERVE.x, 476, '#FFD23F', { size: 48, rot: -5 });
+      after(260, sighFinale);
+    } });
+  }
+
+  function sighFinale() {
+    if (S.step !== 5) return;
+    setInstr('满足！');
+    setMood('sigh');
+    d.person.classList.add('sigh-tilt');
+    d.mouthBreath.classList.add('go');
+    Snd.sigh();
+    burst('啊——!', 432, 334, '#FFD23F', { size: 70, rot: -7 });
+    after(900, () => {
+      if (S.step !== 5) return;
+      Snd.yum();
+      burst('真香!', 476, 272, '#FFD23F', { size: 68, rot: -7 });
+      spawnHearts(880, 430, 5); spawnStars(862, 330, 6);
+      d.person.classList.add('wiggle');
+      after(2000, () => d.person.classList.remove('wiggle'));
+    });
+    after(2100, () => {
+      if (S.step !== 5) return;
+      d.mouthBreath.classList.remove('go');
+      d.person.classList.remove('sigh-tilt');
+      setMood('happy');
+      showReplay();
     });
   }
 
@@ -2298,6 +2734,7 @@ const Snd = (() => {
     scene.style.transform = '';
     replayPanel.classList.remove('show'); instr.classList.remove('off', 'pop');
     // cup
+    setCupDrink(0, 0);
     positionCup(0);
     d.cup.classList.remove('simmering', 'impatient');
     d.sunburst.classList.remove('show');
@@ -2318,7 +2755,9 @@ const Snd = (() => {
     updateWater();
     // sausage & casing litter
     d.sausage.classList.remove('peeled', 'wig'); d.sausage.style.opacity = '';
-    d.sausageHeld.classList.remove('show', 'bitten'); d.sausageHeld.setAttribute('transform', 'translate(0 0)');
+    d.sausageHeld.classList.remove('show', 'bitten', 'stub'); d.sausageHeld.setAttribute('transform', 'translate(0 0)');
+    setSausageBowlStage(0);
+    d.sausageInBowl.setAttribute('transform', 'translate(0 0)');
     d.sausageInBowl.setAttribute('opacity', 0);
     d.casingLitter.classList.remove('show');
     setSausagePose(SA.home.x, SA.home.y, SA.home.rot, SA.home.sc);
@@ -2332,15 +2771,17 @@ const Snd = (() => {
     setClock('3:00', false);
     d.clockDigits.classList.remove('pop');
     // person & arm
-    d.person.classList.remove('show', 'lean', 'tummy', 'wiggle', 'mood-wait', 'mood-hungry', 'mood-yum', 'mood-happy');
+    d.person.classList.remove('show', 'lean', 'drink-tilt', 'sigh-tilt', 'tummy', 'wiggle', 'mood-wait', 'mood-hungry', 'mood-yum', 'mood-drink', 'mood-sigh', 'mood-happy');
     d.cup.classList.remove('wig'); d.kettle.classList.remove('wig'); d.clock.classList.remove('wig'); d.sachetFree.classList.remove('wig');
     d.person.setAttribute('transform', 'translate(800 860)');
+    $('armShake').prepend($('spoonSleeve'));
     d.leftSleeve.removeAttribute('d');
     d.palmShadow.setAttribute('opacity', .25);
-    d.armGroup.classList.remove('show', 'eager');
+    d.armGroup.classList.remove('show', 'eager', 'no-spoon');
     setArm(ARM.idle.hx, ARM.idle.hy, ARM.idle.ang);
     d.slurpNoodles.setAttribute('opacity', 0);
     d.plumeSteam.classList.remove('go');
+    d.mouthBreath.classList.remove('go');
     d.bubbleGrowl.classList.remove('show'); d.bubbleSniff.classList.remove('show');
     hideHint();
   }

@@ -11,11 +11,11 @@
     <linearGradient id="gKettle" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#6B9DF8"/><stop offset=".42" stop-color="#2E6BDC"/><stop offset="1" stop-color="#1B45A8"/>
     </linearGradient>
-    <linearGradient id="gLid" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#FAFBFD"/><stop offset=".5" stop-color="#E6EBF2"/><stop offset="1" stop-color="#C3CCD8"/>
+    <linearGradient id="gLidTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF785E"/><stop offset=".48" stop-color="#E8433F"/><stop offset="1" stop-color="#C12529"/>
     </linearGradient>
     <linearGradient id="gLidFlap" x1="1" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#FAFBFD"/><stop offset=".5" stop-color="#E9EEF4"/><stop offset="1" stop-color="#C9D2DD"/>
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset=".35" stop-color="#E5ECF5"/><stop offset=".72" stop-color="#C4D0DF"/><stop offset="1" stop-color="#EDF2F8"/>
     </linearGradient>
     <radialGradient id="gClockFace" cx=".4" cy=".35" r=".8">
       <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFF1CE"/>
@@ -32,9 +32,9 @@
     </linearGradient>
 
     <!-- clips -->
-    <clipPath id="cupBodyClip">
-      <path d="M434 486 L468 640 C472 656 492 662 560 662 C628 662 648 656 652 640 L686 486 Z"/>
-    </clipPath>
+    <path id="cupWall" d="M434 486 L468 640 C472 656 492 662 560 662 C628 662 648 656 652 640 L686 486 Z"/>
+    <clipPath id="cupBodyClip"><use href="#cupWall"/></clipPath>
+    <path id="rimProfile" d="M434 486 A126 36 0 0 1 686 486 A126 36 0 0 1 434 486Z"/>
     <clipPath id="cupContentClip">
       <ellipse cx="560" cy="488" rx="110" ry="28.5"/>
     </clipPath>
@@ -45,6 +45,67 @@
     <clipPath id="lidHalfClip">
       <path d="M560 451 A124 35 0 0 1 684 486 A124 35 0 0 1 560 521 Z"/>
     </clipPath>
+    <clipPath id="lidHalfClipLeft">
+      <path d="M560 451 A124 35 0 0 0 436 486 A124 35 0 0 0 560 521 Z"/>
+    </clipPath>
+
+    <!-- Silly & fancy cup-noodle foil cover (shared by left & right halves for seamless alignment) -->
+    <g id="lidCoverArt">
+      <ellipse cx="560" cy="486" rx="124" ry="35" fill="url(#gLidTop)"/>
+      <!-- festive sunburst stripes -->
+      <g fill="#FFD23F" opacity=".24">
+        <path d="M560 486 L445 462 L475 452 Z"/>
+        <path d="M560 486 L510 448 L542 448 Z"/>
+        <path d="M560 486 L578 448 L610 448 Z"/>
+        <path d="M560 486 L645 452 L675 462 Z"/>
+        <path d="M560 486 L675 510 L645 520 Z"/>
+        <path d="M560 486 L610 524 L578 524 Z"/>
+        <path d="M560 486 L542 524 L510 524 Z"/>
+        <path d="M560 486 L475 520 L445 510 Z"/>
+      </g>
+      <!-- foil crimp & fancy double border -->
+      <ellipse cx="560" cy="486" rx="117" ry="31.5" fill="none" stroke="#FFD23F" stroke-width="3.6" stroke-dasharray="9 6" stroke-linecap="round"/>
+      <ellipse cx="560" cy="486" rx="111" ry="28.5" fill="none" stroke="#FFF6DD" stroke-width="2" opacity=".88"/>
+      <!-- left side: wavy noodles + star + "特香" tag -->
+      <g fill="none" stroke-linecap="round">
+        <path d="M454 482 q6 -8 12 0 t12 0 t12 0" stroke="#1F2233" stroke-width="8.5"/>
+        <path d="M454 482 q6 -8 12 0 t12 0 t12 0" stroke="#FFE27A" stroke-width="4.5"/>
+      </g>
+      <g transform="translate(476 498) rotate(-8)">
+        <rect x="-21" y="-9.5" width="42" height="19" rx="9" fill="#FFD23F" stroke="#1F2233" stroke-width="3"/>
+        <text x="0" y="4.5" text-anchor="middle" font-size="12" font-weight="900" fill="#B82224">超香!</text>
+      </g>
+      <use href="#star4" transform="translate(494 467) scale(.33)" fill="#FFD23F" stroke="#1F2233" stroke-width="4"/>
+      <!-- right side: scallion + "3分" badge + mint star -->
+      <use href="#onion" transform="translate(651 478) rotate(14) scale(.62)"/>
+      <g transform="translate(642 498) rotate(7)">
+        <rect x="-21" y="-9.5" width="42" height="19" rx="9" fill="#FFF8DF" stroke="#1F2233" stroke-width="3"/>
+        <text x="0" y="4.5" text-anchor="middle" font-size="12" font-weight="900" fill="#D9322F">3分钟</text>
+      </g>
+      <use href="#star4" transform="translate(623 466) scale(.33)" fill="#7FE0C4" stroke="#1F2233" stroke-width="4"/>
+      <!-- center silly mascot medallion -->
+      <ellipse cx="560" cy="486" rx="53" ry="24.5" fill="#FFF9E6" stroke="#1F2233" stroke-width="4.5"/>
+      <ellipse cx="560" cy="486" rx="47" ry="20.5" fill="none" stroke="#FFD23F" stroke-width="2.5"/>
+      <!-- tiny goofy crown on top -->
+      <path d="M548 468 L550 459 L556 464 L560 456 L564 464 L570 459 L572 468 Z" fill="#FFD23F" stroke="#1F2233" stroke-width="2.8" stroke-linejoin="round"/>
+      <!-- lopsided googly eyes -->
+      <ellipse cx="539" cy="482" rx="9" ry="7.2" fill="#FFFFFF" stroke="#1F2233" stroke-width="3.2"/>
+      <circle cx="542" cy="482.5" r="3.8" fill="#1F2233"/>
+      <circle cx="540.5" cy="481" r="1.4" fill="#FFFFFF"/>
+      <ellipse cx="581" cy="481" rx="11" ry="8.4" fill="#FFFFFF" stroke="#1F2233" stroke-width="3.2"/>
+      <circle cx="577" cy="482" r="4.4" fill="#1F2233"/>
+      <circle cx="575.5" cy="480.2" r="1.6" fill="#FFFFFF"/>
+      <!-- rosy cheeks -->
+      <ellipse cx="523" cy="490" rx="7" ry="3.8" fill="#FF8C8C" opacity=".82"/>
+      <ellipse cx="597" cy="490" rx="7" ry="3.8" fill="#FF8C8C" opacity=".82"/>
+      <!-- silly wavy smile & sticking-out tongue -->
+      <path d="M562 496 Q566 507 572 496 Z" fill="#FF7681" stroke="#1F2233" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M548 494 Q554 500 560 494 Q566 500 572 494" fill="none" stroke="#1F2233" stroke-width="3.6" stroke-linecap="round"/>
+      <!-- glossy foil sheen -->
+      <path d="M480 456 L512 452 L492 518 L460 512 Z" fill="#FFFFFF" opacity=".18"/>
+      <path d="M604 452 L618 455 L598 520 L584 518 Z" fill="#FFFFFF" opacity=".15"/>
+      <path d="M466 467 A114 30 0 0 1 536 456" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+    </g>
 
     <!-- Shared with the title bowl -->
     <linearGradient id="porcelain"><stop stop-color="#ef995c"/><stop offset=".19" stop-color="#fff0b5"/><stop offset=".43" stop-color="#fff9d7"/><stop offset=".8" stop-color="#ffe399"/><stop offset="1" stop-color="#dd7854"/></linearGradient>
@@ -91,10 +152,18 @@
     </g>
 
     <g id="artSausageBitten">
-      <path d="M42 20 L-28 20 C-52 16 -58 6 -40 2 C-34 0 -34 -4 -40 -8 C-56 -14 -48 -20 -28 -20 L42 -20 A20 20 0 0 1 62 0 A20 20 0 0 1 42 20 Z" fill="url(#gSausage)" stroke="#1F2233" stroke-width="6" stroke-linejoin="round"/>
-      <path d="M-8 -11 C8 -15 28 -15 42 -11" fill="none" stroke="#FFF3EC" stroke-width="5.5" stroke-linecap="round" opacity=".9"/>
+      <path d="M16 20 L-24 20 C-38 17 -41 8 -30 3 C-25 1 -25 -3 -31 -7 C-42 -13 -37 -20 -24 -20 L16 -20 A20 20 0 0 1 36 0 A20 20 0 0 1 16 20 Z" fill="url(#gSausage)" stroke="#1F2233" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M-18 -11 C-6 -14 8 -14 18 -11" fill="none" stroke="#FFF3EC" stroke-width="5.5" stroke-linecap="round" opacity=".9"/>
       <g fill="#DC6E63">
-        <ellipse cx="2" cy="6" rx="4" ry="2.7"/><ellipse cx="24" cy="-3" rx="3.6" ry="2.5"/><ellipse cx="42" cy="7" rx="3.4" ry="2.4"/><ellipse cx="18" cy="12" rx="2.8" ry="2"/>
+        <ellipse cx="-12" cy="6" rx="4" ry="2.7"/><ellipse cx="4" cy="-3" rx="3.6" ry="2.5"/><ellipse cx="18" cy="7" rx="3.4" ry="2.4"/><ellipse cx="-1" cy="12" rx="2.8" ry="2"/>
+      </g>
+    </g>
+
+    <g id="artSausageStub">
+      <path d="M1 20 L-11 20 C-22 17 -24 8 -15 3 C-11 1 -11 -3 -16 -7 C-24 -13 -20 -20 -11 -20 L1 -20 A20 20 0 0 1 21 0 A20 20 0 0 1 1 20 Z" fill="url(#gSausage)" stroke="#1F2233" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M-8 -11 C-2 -13 4 -13 8 -10" fill="none" stroke="#FFF3EC" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+      <g fill="#DC6E63">
+        <ellipse cx="-3" cy="4" rx="3.6" ry="2.5"/><ellipse cx="7" cy="-3" rx="3.2" ry="2.2"/><ellipse cx="5" cy="10" rx="3" ry="2.1"/>
       </g>
     </g>
   </defs>
@@ -141,6 +210,11 @@
             <path d="M-44 4 Q-28 -18 -12 4" fill="none" stroke="#1F2233" stroke-width="8" stroke-linecap="round"/>
             <path d="M12 4 Q28 -18 44 4" fill="none" stroke="#1F2233" stroke-width="8" stroke-linecap="round"/>
           </g>
+          <!-- eyes: drinking soup (> <) -->
+          <g class="eyes eyes-drink">
+            <path d="M-42 -10 L-16 0 L-42 10" fill="none" stroke="#1F2233" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M42 -10 L16 0 L42 10" fill="none" stroke="#1F2233" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
           <!-- brows -->
           <g class="brows brows-normal">
             <path d="M-44 -32 Q-30 -40 -16 -33" fill="none" stroke="#1F2233" stroke-width="6" stroke-linecap="round"/>
@@ -164,6 +238,14 @@
             <ellipse cx="0" cy="42" rx="21" ry="17" fill="#7E2A2A" stroke="#1F2233" stroke-width="6"/>
             <path d="M-15 28 Q0 35 15 28 L13 35 Q0 41 -13 35 Z" fill="#ffffff" stroke="#1F2233" stroke-width="3.5" stroke-linejoin="round"/>
             <ellipse cx="0" cy="50" rx="10" ry="6" fill="#FF8E8E"/>
+          </g>
+          <g class="mouth mouth-drink">
+            <ellipse cx="0" cy="40" rx="11" ry="9" fill="#7E2A2A" stroke="#1F2233" stroke-width="5"/>
+          </g>
+          <g class="mouth mouth-sigh">
+            <path d="M-24 27 Q0 34 24 27 Q26 62 0 62 Q-26 62 -24 27 Z" fill="#7E2A2A" stroke="#1F2233" stroke-width="6" stroke-linejoin="round"/>
+            <path d="M-15 29 Q0 34 15 29 L13 35 Q0 40 -13 35 Z" fill="#ffffff" stroke="#1F2233" stroke-width="3" stroke-linejoin="round"/>
+            <ellipse cx="0" cy="51" rx="13" ry="8" fill="#FF8488"/>
           </g>
           <g class="mouth mouth-happy">
             <path d="M-27 33 Q0 63 27 33" fill="none" stroke="#1F2233" stroke-width="7" stroke-linecap="round"/>
@@ -192,26 +274,37 @@
 
     <!-- ============ CUP ============ -->
     <g id="cup">
-      <!-- body -->
-      <path d="M434 486 L468 640 C472 656 492 662 560 662 C628 662 648 656 652 640 L686 486 Z" fill="url(#gCup)" stroke="#1F2233" stroke-width="7" stroke-linejoin="round"/>
+      <use id="cupBody" href="#cupWall" fill="url(#gCup)" stroke="#1F2233" stroke-width="7" stroke-linejoin="round"/>
       <g clip-path="url(#cupBodyClip)">
         <path d="M636 486 C650 560 640 636 618 668 L710 668 L710 480 Z" fill="#000000" opacity=".13"/>
         <path d="M458 500 C466 558 474 606 490 646 L514 650 C498 608 490 558 484 500 Z" fill="#ffffff" opacity=".33"/>
-        <path d="M420 539Q560 566 700 539V601Q560 630 420 601Z" fill="url(#porcelain)" stroke="#1F2233" stroke-width="6"/>
-        <use href="#bowlFace" transform="translate(68 179) scale(.82)"/>
-        <text x="560" y="642" text-anchor="middle" font-size="24" font-weight="900" fill="#fff5ba" letter-spacing="4">吸溜！</text>
-        <use href="#star4" transform="translate(470 582) scale(.52)" fill="#FFD23F" stroke="#1F2233" stroke-width="4"/>
-        <use href="#star4" transform="translate(652 582) scale(.52)" fill="#58B69F" stroke="#1F2233" stroke-width="4"/>
+        <path id="cupBand" d="M420 539Q560 566 700 539V601Q560 630 420 601Z" fill="url(#porcelain)" stroke="#1F2233" stroke-width="6"/>
+        <g id="cupPrint">
+          <use href="#bowlFace" transform="translate(68 179) scale(.82)"/>
+          <text x="560" y="642" text-anchor="middle" font-size="24" font-weight="900" fill="#fff5ba" letter-spacing="4">吸溜！</text>
+        </g>
+        <g id="cupStars">
+          <use href="#star4" transform="translate(470 582) scale(.52)" fill="#FFD23F" stroke="#1F2233" stroke-width="4"/>
+          <use href="#star4" transform="translate(652 582) scale(.52)" fill="#58B69F" stroke="#1F2233" stroke-width="4"/>
+        </g>
         <path d="M467 619l5 16M648 617l-4 14" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".45"/>
       </g>
+      <!-- Recessed foot, revealed only when the rim tips away from us. -->
+      <g id="cupBase" visibility="hidden">
+        <ellipse id="cupFoot" fill="url(#porcelain)" stroke="#1F2233" stroke-width="7"/>
+        <g id="footInset">
+          <ellipse rx="84" ry="12" fill="#C06F45"/>
+          <ellipse cy="3" rx="82" ry="10" fill="#FFE2A4"/>
+        </g>
+      </g>
 
-      <!-- opening / interior -->
+      <g id="cupOpening">
       <ellipse cx="560" cy="488" rx="110" ry="28.5" fill="#FFF6E3" stroke="#1F2233" stroke-width="5"/>
       <g clip-path="url(#cupContentClip)">
         <rect x="430" y="450" width="260" height="90" fill="#F1D9B5"/>
         <path d="M452 490 C470 466 510 458 560 458 C610 458 650 466 668 490 L668 478 L452 478 Z" fill="#D8B98E" opacity=".85"/>
         <path d="M448 486 C462 510 492 525 520 529 L508 540 L440 540 Z" fill="#E0C39B" opacity=".8"/>
-        <ellipse cx="560" cy="497" rx="106" ry="24" fill="url(#dryCurls)"/>
+        <ellipse id="dryNoodles" cx="560" cy="497" rx="106" ry="24" fill="url(#dryCurls)"/>
         <!-- seasoning pile at the bottom of the mouth -->
         <g id="powderPile" opacity="0">
           <ellipse cx="560" cy="509" rx="56" ry="10" fill="#C97B2E" stroke="#1F2233" stroke-width="4"/>
@@ -222,38 +315,73 @@
         <rect id="waterRect" x="440" y="517" width="240" height="70" fill="#5FBFEF" opacity="0"/>
         <ellipse id="waterTop" cx="560" cy="517" rx="58" ry="15" fill="#8AD6F8" opacity="0"/>
         <ellipse id="waterHi" cx="540" cy="519" rx="21" ry="4" fill="#D6F2FF" opacity="0"/>
-        <!-- noodles floating when full -->
-        <g id="noodlesInCup" opacity="0" fill="none" stroke-linecap="round" transform="translate(0 -9)">
-          <g stroke="#1F2233" stroke-width="14">
-            <path d="M486 503 q12 -13 24 0 t24 0 t24 0 t24 0 t24 0 t24 0"/>
-            <path d="M504 512 q11 -10 22 0 t22 0 t22 0 t22 0 t22 0"/>
-            <path d="M522 497 q10 -8 20 0 t20 0 t20 0 t20 0"/>
-          </g>
-          <g stroke="#FFE27A" stroke-width="8">
-            <path d="M486 503 q12 -13 24 0 t24 0 t24 0 t24 0 t24 0 t24 0"/>
-            <path d="M504 512 q11 -10 22 0 t22 0 t22 0 t22 0 t22 0"/>
-            <path d="M522 497 q10 -8 20 0 t20 0 t20 0 t20 0"/>
-          </g>
-          <use href="#onion" transform="translate(519 485) rotate(15) scale(.71)"/>
-          <use href="#onion" transform="translate(558 505) rotate(-12) scale(.65)"/>
-          <use href="#onion" transform="translate(618 490) rotate(-31) scale(.68)"/>
-          <path d="M488 502l6 3m45 -20l4 2m34 -6l3 -1m46 24l4 -1" stroke="#d64726" stroke-width="6"/>
-          <path d="M495 492l6 -2m81 -10l16 1m42 18l4 1" stroke="white" stroke-width="4" opacity=".8"/>
+        <!-- rich soup surface details (oil rings, broth sheen, specks) -->
+        <g id="soupDetails" opacity="0">
+          <ellipse cx="560" cy="0" rx="94" ry="22" fill="none" stroke="#FFE3A1" stroke-width="3" opacity=".55"/>
+          <ellipse cx="500" cy="-5" rx="14" ry="4.5" fill="#FFDA85" opacity=".75"/>
+          <ellipse cx="614" cy="4" rx="11" ry="3.8" fill="#FFDA85" opacity=".7"/>
+          <ellipse cx="534" cy="9" rx="8" ry="3" fill="#E8621E" opacity=".68"/>
+          <ellipse cx="585" cy="-9" rx="9" ry="3.2" fill="#E8621E" opacity=".65"/>
+          <ellipse cx="482" cy="4" rx="6" ry="2.4" fill="#FFF3C8" opacity=".82"/>
+          <ellipse cx="630" cy="-5" rx="6.5" ry="2.4" fill="#FFF3C8" opacity=".78"/>
+          <ellipse cx="556" cy="-12" rx="5.5" ry="2.2" fill="#FFDA85" opacity=".8"/>
+          <circle cx="514" cy="3" r="2.6" fill="#D9441E" opacity=".85"/>
+          <circle cx="603" cy="-3" r="2.4" fill="#D9441E" opacity=".85"/>
+          <circle cx="568" cy="11" r="2.5" fill="#5CB85C" opacity=".85"/>
+          <circle cx="527" cy="-9" r="2.3" fill="#5CB85C" opacity=".8"/>
         </g>
-        <!-- sausage floating in the soup -->
-        <g id="sausageInBowl" opacity="0">
-          <g transform="translate(592 492) rotate(-16) scale(.7)">
-            <rect x="-60" y="-19" width="120" height="38" rx="19" fill="url(#gSausage)" stroke="#1F2233" stroke-width="7"/>
-            <path d="M-44 -10 C-24 -14 20 -14 40 -10" fill="none" stroke="#FFF3EC" stroke-width="6" stroke-linecap="round" opacity=".9"/>
-            <g fill="#DC6E63"><ellipse cx="-30" cy="5" rx="4.5" ry="3"/><ellipse cx="-6" cy="-3" rx="4" ry="2.8"/><ellipse cx="18" cy="7" rx="4.5" ry="3"/><ellipse cx="40" cy="0" rx="3.6" ry="2.6"/></g>
+        <!-- noodles floating when full (layered so they shrink down cleanly as eaten) -->
+        <g id="noodlesInCup" opacity="0" fill="none" stroke-linecap="round" transform="translate(0 -9)">
+          <g id="noodleBase">
+            <g stroke="#1F2233" stroke-width="13">
+              <path d="M506 513 q11 -8 22 0 t22 0 t22 0 t22 0 t22 0"/>
+            </g>
+            <g stroke="#FFE27A" stroke-width="7.5">
+              <path d="M506 513 q11 -8 22 0 t22 0 t22 0 t22 0 t22 0"/>
+            </g>
+            <use href="#onion" transform="translate(558 507) rotate(-12) scale(.62)"/>
+          </g>
+          <g id="noodleMid">
+            <g stroke="#1F2233" stroke-width="14">
+              <path d="M486 503 q12 -13 24 0 t24 0 t24 0 t24 0 t24 0 t24 0"/>
+            </g>
+            <g stroke="#FFE27A" stroke-width="8">
+              <path d="M486 503 q12 -13 24 0 t24 0 t24 0 t24 0 t24 0 t24 0"/>
+            </g>
+            <use href="#onion" transform="translate(618 492) rotate(-31) scale(.66)"/>
+            <path d="M488 502l6 3m125 1l4 -1" stroke="#d64726" stroke-width="5.5"/>
+          </g>
+          <g id="noodleTop">
+            <g stroke="#1F2233" stroke-width="14">
+              <path d="M518 496 q10 -9 20 0 t20 0 t20 0 t20 0"/>
+            </g>
+            <g stroke="#FFE27A" stroke-width="8">
+              <path d="M518 496 q10 -9 20 0 t20 0 t20 0 t20 0"/>
+            </g>
+            <use href="#onion" transform="translate(519 485) rotate(15) scale(.71)"/>
+            <path d="M533 482l4 2m34 -6l3 -1" stroke="#d64726" stroke-width="5.5"/>
+            <path d="M495 492l6 -2m81 -10l16 1m42 18l4 1" stroke="white" stroke-width="4" opacity=".8"/>
+          </g>
+        </g>
+        <!-- sausage floating in the soup (3 stages: full, bitten, stub) -->
+        <g id="sausageInBowl" class="stage-0" opacity="0">
+          <g class="sg-full" transform="translate(592 492) rotate(-16) scale(.7)">
+            <use href="#artSausageBare"/>
+          </g>
+          <g class="sg-bitten" transform="translate(592 494) rotate(-14) scale(.7)">
+            <use href="#artSausageBitten"/>
+          </g>
+          <g class="sg-stub" transform="translate(592 496) rotate(-12) scale(.7)">
+            <use href="#artSausageStub"/>
           </g>
         </g>
       </g>
 
+      </g>
       <!-- rim -->
-      <ellipse cx="560" cy="486" rx="126" ry="36" fill="none" stroke="#1F2233" stroke-width="18"/>
-      <ellipse cx="560" cy="486" rx="126" ry="36" fill="none" stroke="#F25A4F" stroke-width="10"/>
-      <path d="M448 470 A124 35 0 0 1 500 456" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+      <use href="#rimProfile" fill="none" stroke="#1F2233" stroke-width="18" stroke-linecap="round"/>
+      <use id="rimColor" href="#rimProfile" fill="none" stroke="#F25A4F" stroke-width="10" stroke-linecap="round"/>
+      <path id="rimShine" d="M448 470 A124 35 0 0 1 500 456" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".55"/>
 
       <g clip-path="url(#cupItemsClip)">
         <g id="cupItems">
@@ -265,38 +393,60 @@
       <!-- lid: right half (stays sealed until the finale) -->
       <g id="lidRight">
         <g class="lidArt">
-          <path d="M560 451 A124 35 0 0 1 684 486 A124 35 0 0 1 560 521 Z" fill="url(#gLid)" stroke="#1F2233" stroke-width="6" stroke-linejoin="round"/>
           <g clip-path="url(#lidHalfClip)">
-            <path d="M596 444 L622 444 L592 530 L566 530 Z" fill="#FFF3D9" opacity=".9"/>
-            <path d="M560 504 L692 468" fill="none" stroke="#E8433F" stroke-width="9"/>
-            <path d="M560 516 L692 480" fill="none" stroke="#E8433F" stroke-width="4" opacity=".7"/>
-            <use href="#star4" transform="translate(642 500) scale(.44)" fill="#FFD23F" stroke="#1F2233" stroke-width="4"/>
-            <use href="#star4" transform="translate(588 470) scale(.3)" fill="#58B69F" stroke="#1F2233" stroke-width="4"/>
+            <use href="#lidCoverArt"/>
           </g>
-          <path d="M576 462 A112 30 0 0 1 626 458" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+          <path d="M560 451 A124 35 0 0 1 684 486 A124 35 0 0 1 560 521" fill="none" stroke="#1F2233" stroke-width="6" stroke-linejoin="round"/>
+          <!-- perforated dot line right down the middle -->
+          <line x1="560" y1="454" x2="560" y2="518" stroke="#FFF8DF" stroke-width="6.5" stroke-linecap="round" stroke-dasharray="1 10"/>
+          <line x1="560" y1="454" x2="560" y2="518" stroke="#1F2233" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="1.5 8.5"/>
+          <path d="M555 450 L560 456 L565 450" fill="#FFD23F" stroke="#1F2233" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M555 522 L560 516 L565 522" fill="#FFD23F" stroke="#1F2233" stroke-width="2.5" stroke-linejoin="round"/>
         </g>
       </g>
 
-      <!-- lid: torn left half (drawn in right-half coords, mirrored by JS) -->
+      <!-- lid: torn left half (un-mirrored front when closed; shiny foil underside when peeled open) -->
       <g id="lidFlap">
         <g class="lidArt">
-          <path d="M560 451 A124 35 0 0 1 684 486 A124 35 0 0 1 560 521 Z" fill="url(#gLidFlap)" stroke="#1F2233" stroke-width="6" stroke-linejoin="round"/>
-          <g clip-path="url(#lidHalfClip)">
-            <path d="M612 444 L648 444 L638 530 L602 530 Z" fill="#E8433F" opacity=".85"/>
-            <path d="M560 508 L692 474" fill="none" stroke="#FFF3D9" stroke-width="8"/>
-            <use href="#star4" transform="translate(596 486) scale(.5)" fill="#FFD23F" stroke="#1F2233" stroke-width="4"/>
+          <g class="lidFront" transform="translate(560 0) scale(-1 1) translate(-560 0)">
+            <g clip-path="url(#lidHalfClipLeft)">
+              <use href="#lidCoverArt"/>
+            </g>
+            <path d="M560 451 A124 35 0 0 0 436 486 A124 35 0 0 0 560 521" fill="none" stroke="#1F2233" stroke-width="6" stroke-linejoin="round"/>
+            <line x1="560" y1="454" x2="560" y2="518" stroke="#FFF8DF" stroke-width="6.5" stroke-linecap="round" stroke-dasharray="1 10"/>
+            <line x1="560" y1="454" x2="560" y2="518" stroke="#1F2233" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="1.5 8.5"/>
+            <!-- pull tab on the free bottom-left edge -->
+            <g transform="rotate(-9 520 524)">
+              <rect x="496" y="511" width="46" height="23" rx="11" fill="#FFD23F" stroke="#1F2233" stroke-width="5"/>
+              <text id="pullTabLabel" x="519" y="527.5" text-anchor="middle" font-size="14" font-weight="900" fill="#B82224">撕</text>
+            </g>
           </g>
-          <path d="M576 462 A112 30 0 0 1 626 458" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".85"/>
-          <!-- pull tab on the free edge -->
-          <g transform="rotate(9 600 524)">
-            <rect x="580" y="512" width="42" height="21" rx="10" fill="#FFD23F" stroke="#1F2233" stroke-width="5"/>
-            <circle cx="601" cy="522.5" r="4" fill="#1F2233"/>
+          <g class="lidBack">
+            <path d="M560 451 A124 35 0 0 1 684 486 A124 35 0 0 1 560 521 Z" fill="url(#gLidFlap)" stroke="#1F2233" stroke-width="6" stroke-linejoin="round"/>
+            <g clip-path="url(#lidHalfClip)">
+              <!-- The folded left half shows its print in reverse through the foil. -->
+              <use href="#lidCoverArt" transform="translate(1120 0) scale(-1 1)" opacity=".32"/>
+              <path d="M590 444 L622 444 L590 530 L558 530 Z" fill="#FFFFFF" opacity=".48"/>
+              <path d="M642 444 L660 444 L628 530 L610 530 Z" fill="#FFFFFF" opacity=".48"/>
+              <path d="M578 468 Q624 476 668 470 M574 498 Q620 490 662 500" fill="none" stroke="#B6C3D4" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+              <ellipse cx="604" cy="482" rx="4.5" ry="3" fill="#B6E4FF" opacity=".75"/>
+              <ellipse cx="638" cy="494" rx="3.8" ry="2.6" fill="#B6E4FF" opacity=".7"/>
+              <ellipse cx="622" cy="468" rx="3" ry="2" fill="#FFFFFF" opacity=".9"/>
+            </g>
+            <line x1="560" y1="454" x2="560" y2="518" stroke="#1F2233" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="1.5 8.5"/>
+            <g transform="rotate(9 600 524)">
+              <rect x="578" y="511" width="46" height="23" rx="11" fill="#E5ECF5" stroke="#1F2233" stroke-width="5"/>
+              <use href="#pullTabLabel" transform="translate(1120 0) scale(-1 1)" opacity=".42"/>
+            </g>
           </g>
         </g>
       </g>
 
-      <!-- tear guide -->
-      <line id="tearLine" x1="560" y1="442" x2="560" y2="536" stroke="#E8433F" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 10"/>
+      <!-- animated tear dot-line highlight (active during tearLid) -->
+      <g id="tearLine">
+        <line x1="560" y1="444" x2="560" y2="530" stroke="#FFD23F" stroke-width="9" stroke-linecap="round" stroke-dasharray="2 12" opacity=".9"/>
+        <line x1="560" y1="444" x2="560" y2="530" stroke="#E8433F" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="2 12"/>
+      </g>
 
       <!-- steam rising from the sealed cup -->
       <g id="cupSteam">
@@ -479,20 +629,25 @@
       <g id="restHand">
         <ellipse id="palmShadow" cx="854" cy="581" rx="39" ry="7" fill="#60233b" opacity=".25"/>
         <g id="palm" transform="translate(849 562)" fill="#FFDDBE" stroke="#1F2233" stroke-linecap="round">
-          <path d="M25 8C24 -10 14 -19 -2 -18C-19 -18 -29 -5 -27 7Q-26 17 -14 16Q-6 21 2 17Q17 20 25 8Z" stroke-width="6"/>
-          <path d="M-14 14q-2 -5 1 -10M2 15q-2 -5 0 -10" stroke-width="4"/>
+          <g id="palmShape">
+            <path d="M25 8C24 -10 14 -19 -2 -18C-19 -18 -29 -5 -27 7Q-26 17 -14 16Q-6 21 2 17Q17 20 25 8Z" stroke-width="6"/>
+            <path d="M-14 14q-2 -5 1 -10M2 15q-2 -5 0 -10" stroke-width="4"/>
+          </g>
         </g>
       </g>
       <g id="armShake">
-        <g fill="none" stroke="#1F2233" stroke-width="46">
+        <g id="spoonSleeve" fill="none" stroke="#1F2233" stroke-width="46">
           <path id="rightSleeve"/>
           <use href="#rightSleeve" stroke="#7FE0C4" stroke-width="33" stroke-linecap="round"/>
         </g>
         <g id="spoonEat"><use href="#spoonShape"/></g>
         <g id="hand" fill="#FFDDBE" stroke="#1F2233" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M-19 1Q-20 -14 -6 -16C8 -22 21 -11 21 3C22 16 10 22 -4 20Q-20 18 -19 1Z" stroke-width="6"/>
-          <path d="M-17 -5C-18 -17 -9 -23 -2 -22Q9 -22 8 -13Q8 -8 0 -5L-5 -1" stroke-width="5"/>
-          <path d="M-16 8l6 1" stroke-width="3.5"/>
+          <g id="spoonFist">
+            <path d="M-19 1Q-20 -14 -6 -16C8 -22 21 -11 21 3C22 16 10 22 -4 20Q-20 18 -19 1Z" stroke-width="6"/>
+            <path d="M-17 -5C-18 -17 -9 -23 -2 -22Q9 -22 8 -13Q8 -8 0 -5L-5 -1" stroke-width="5"/>
+            <path d="M-16 8l6 1" stroke-width="3.5"/>
+          </g>
+          <use id="gripPalm" href="#palmShape" transform="scale(-1 1) rotate(84)"/>
         </g>
       </g>
     </g>
@@ -501,6 +656,7 @@
     <g id="sausageHeld">
       <g class="barePart"><use href="#artSausageBare"/></g>
       <g class="bittenPart"><use href="#artSausageBitten"/></g>
+      <g class="stubPart"><use href="#artSausageStub"/></g>
     </g>
 
     <!-- fx layer: bubbles, hint, bursts -->
@@ -524,6 +680,16 @@
             <path d="M0 -13 L56 -13 L56 -31 L104 0 L56 31 L56 13 L0 13 Z" fill="#FFD23F" stroke="#1F2233" stroke-width="6" stroke-linejoin="round"/>
           </g>
         </g>
+      </g>
+      <g id="mouthBreath" transform="translate(697 379)">
+        <g class="breath-puff" style="--bd:0s;--bx:172px;--by:-44px"><circle cx="0" cy="0" r="16" fill="#FFFFFF" opacity=".92"/><circle cx="14" cy="-8" r="12" fill="#FFF7E3" opacity=".88"/><circle cx="-10" cy="6" r="10" fill="#FFFFFF" opacity=".85"/></g>
+        <g class="breath-puff" style="--bd:.18s;--bx:146px;--by:-9px"><circle cx="0" cy="0" r="15" fill="#FFFFFF" opacity=".9"/><circle cx="-12" cy="-7" r="11" fill="#FFF7E3" opacity=".85"/></g>
+        <g class="breath-puff" style="--bd:.32s;--bx:170px;--by:-62px"><circle cx="0" cy="0" r="19" fill="#FFFFFF" opacity=".9"/><circle cx="15" cy="-10" r="14" fill="#FFF7E3" opacity=".85"/></g>
+        <g class="breath-puff" style="--bd:.5s;--bx:144px;--by:-35px"><circle cx="0" cy="0" r="17" fill="#FFFFFF" opacity=".88"/><circle cx="-11" cy="-9" r="12" fill="#FFF7E3" opacity=".82"/></g>
+        <g class="breath-puff" style="--bd:.68s;--bx:182px;--by:-18px"><circle cx="0" cy="0" r="14" fill="#FFFFFF" opacity=".86"/><circle cx="11" cy="-5" r="10" fill="#FFF7E3" opacity=".8"/></g>
+        <path class="breath-wave" style="--bd:.05s" d="M12 -2 Q28 -18 44 -14 Q60 -10 74 -28" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+        <path class="breath-wave" style="--bd:.25s" d="M8 4 Q28 12 52 4 T112 -4" fill="none" stroke="#FFF7E3" stroke-width="4.5" stroke-linecap="round" opacity=".8"/>
+        <path class="breath-wave" style="--bd:.42s" d="M36 -6 Q62 2 82 -18 T130 -36" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" opacity=".8"/>
       </g>
       <g id="fxBursts"></g>
     </g>

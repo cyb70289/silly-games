@@ -183,6 +183,17 @@ const Snd = (() => {
       tone({ f: 260, f2: 820, dur: 0.62, vol: 0.065, type: 'sawtooth', attack: 0.16, when: 0.04 });
       noiseHit({ dur: 0.18, vol: 0.18, f: 1800, f2: 3200, q: 2, when: 0.6 });
     },
+    gulp() {
+      tone({ f: 170, f2: 390, dur: 0.15, vol: 0.26, type: 'sine', attack: 0.015 });
+      tone({ f: 340, f2: 145, dur: 0.14, vol: 0.18, type: 'triangle', when: 0.11, attack: 0.01 });
+      noiseHit({ dur: 0.18, vol: 0.11, f: 680, f2: 360, q: 2.2, when: 0.03 });
+    },
+    sigh() {
+      noiseHit({ dur: 0.95, vol: 0.22, f: 1150, f2: 520, q: 1.6, attack: 0.09 });
+      noiseHit({ dur: 0.85, vol: 0.12, f: 2100, f2: 950, q: 2.0, attack: 0.12, when: 0.04 });
+      tone({ f: 390, f2: 225, dur: 0.82, vol: 0.11, type: 'triangle', attack: 0.08 });
+      tone({ f: 780, f2: 450, dur: 0.72, vol: 0.04, type: 'sine', attack: 0.1, when: 0.03 });
+    },
     yum() {
       [84, 88, 91, 96].forEach((n, i) => {
         tone({ f: mtof(n), dur: 0.36, vol: 0.12, type: 'triangle', when: i * 0.075 });

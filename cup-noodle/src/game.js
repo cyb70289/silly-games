@@ -36,11 +36,12 @@
   const replayPanel = $('replayPanel'), againBtn = $('againBtn');
   const titleCard = $('titleCard'), startBtn = $('startBtn');
   const d = {};
-  ['cup', 'cupShadow', 'palm', 'palmShadow', 'cupItems', 'lidRight', 'lidFlap', 'tearLine', 'powderPile', 'waterRect', 'waterTop', 'waterHi',
-    'noodlesInCup', 'kettle', 'kettleTilt', 'kettleShadow', 'stream', 'clock', 'clockDigits',
+  ['cup', 'cupWall', 'cupOpening', 'cupBase', 'cupFoot', 'footInset', 'cupBand', 'cupPrint', 'cupStars', 'rimProfile', 'rimShine',
+    'cupShadow', 'palm', 'palmShadow', 'cupItems', 'lidRight', 'lidFlap', 'tearLine', 'dryNoodles', 'powderPile', 'waterRect', 'waterTop', 'waterHi', 'soupDetails',
+    'noodlesInCup', 'noodleBase', 'noodleMid', 'noodleTop', 'kettle', 'kettleTilt', 'kettleShadow', 'stream', 'clock', 'clockDigits',
     'spoonFree', 'sachetFree', 'sachetStrip', 'person', 'personBob', 'armGroup', 'leftSleeve', 'rightSleeve', 'spoonEat', 'hand',
     'slurpNoodles', 'sn1i', 'sn2i', 'sn3i', 'sn1', 'sn2', 'sn3', 'bubbleGrowl', 'bubbleSniff',
-    'hint', 'fxBursts', 'plumeSteam', 'sunburst', 'spoonCup', 'sachetCup', 'pupils',
+    'hint', 'fxBursts', 'plumeSteam', 'mouthBreath', 'sunburst', 'spoonCup', 'sachetCup', 'pupils',
     'sausage', 'casingLitter', 'sausageInBowl', 'sausageHeld'
   ].forEach(id => { d[id] = $(id); });
 
@@ -75,7 +76,9 @@
     sausage: { hx: 607, hy: 460, ang: 392 },
     lift: { hx: 546, hy: 420, ang: 377 },
     mouth: { hx: 562, hy: 400, ang: 354 },
-    rest: { hx: 506, hy: 407, ang: 369 }
+    rest: { hx: 506, hy: 407, ang: 369 },
+    putSpoon: { hx: 362, hy: 672, ang: 354 },
+    cupGrip: { hx: SERVE.x - 109, hy: 548 + SERVE.dy, ang: 250 }
   };
   const TEXT = {
     tearLid: '撕开一半的盖子',
@@ -105,7 +108,9 @@
       screen: 'title', step: 0, stepAt: 0, action: null, actionAt: 0,
       lidOpen: false, lidClosed: false, spoonOut: false, sachetOut: false, torn: false, empty: false,
       powder: 0, powderIn: false, powderPouring: false,
-      fill: 0, pouring: false, kettleBusy: false, kettle: { x: K.home.x, y: K.home.y, ang: 0 },
+      fill: 0, noodleLevel: 1, sausageStage: 0, eatRound: 0,
+      drink: { lift: 0, tip: 0, ty: 0, grip: false },
+      pouring: false, kettleBusy: false, kettle: { x: K.home.x, y: K.home.y, ang: 0 },
       flap: { sx: -1, sy: 1, fx: 0, fy: 0, fr: 0 }, lid2: { sx: 1, sy: 1, fx: 0, fy: 0, fr: 0 },
       sg: { x: SA.home.x, y: SA.home.y, rot: SA.home.rot, sc: SA.home.sc },
       litter: { x: SA.litter.x, y: SA.litter.y, rot: SA.litter.rot, sc: SA.litter.sc },
@@ -260,7 +265,7 @@
     }
   }
   function setMood(m) {
-    d.person.classList.remove('mood-wait', 'mood-hungry', 'mood-yum', 'mood-happy');
+    d.person.classList.remove('mood-wait', 'mood-hungry', 'mood-yum', 'mood-drink', 'mood-sigh', 'mood-happy');
     d.person.classList.add('mood-' + m);
   }
   function showBubble(g, ms) {
@@ -367,11 +372,38 @@
   /* ---------- lid / water / kettle / sachet / arm visuals ---------- */
   function applyFlap() {
     const f = S.flap;
+    d.lidFlap.classList.toggle('flipped', f.sx >= 0);
     d.lidFlap.setAttribute('transform', `translate(${f.fx} ${f.fy}) rotate(${f.fr} 622 486) translate(560 486) scale(${f.sx} ${f.sy}) translate(-560 -486)`);
   }
   function applyLidRight() {
     const l = S.lid2;
     d.lidRight.setAttribute('transform', `translate(${l.fx} ${l.fy}) rotate(${l.fr} 622 486) translate(560 486) scale(${l.sx} ${l.sy}) translate(-560 -486)`);
+  }
+  function setSausageBowlStage(stage) {
+    S.sausageStage = stage;
+    d.sausageInBowl.classList.remove('stage-0', 'stage-1', 'stage-2');
+    d.sausageInBowl.classList.add('stage-' + stage);
+  }
+  function setSausageHeldStage(stage) {
+    d.sausageHeld.classList.remove('bitten', 'stub');
+    if (stage === 1) d.sausageHeld.classList.add('bitten');
+    else if (stage === 2) d.sausageHeld.classList.add('stub');
+  }
+  function updateNoodles() {
+    const f = S.fill;
+    const nl = S.noodleLevel;
+    const fillVis = clamp((f - .42) * 2.1, 0, 1);
+    const soupSink = (1 - f) * 22;
+    const width = .4 + .6 * nl;
+    d.noodlesInCup.setAttribute('opacity', (fillVis * clamp(nl * 2.6, 0, 1)).toFixed(3));
+    d.noodlesInCup.setAttribute('transform', `translate(560 ${-9 + soupSink}) scale(${width} 1) translate(-560 0)`);
+    d.noodleTop.setAttribute('opacity', clamp((nl - .58) / .34, 0, 1).toFixed(3));
+    d.noodleMid.setAttribute('opacity', clamp((nl - .28) / .28, 0, 1).toFixed(3));
+    d.noodleBase.setAttribute('opacity', clamp(nl * 4, 0, 1).toFixed(3));
+    if (S.sausageIn && !S.heldOn) {
+      d.sausageInBowl.setAttribute('transform', `translate(0 ${soupSink.toFixed(1)})`);
+      d.sausageInBowl.setAttribute('opacity', clamp((f - .25) * 2.2, 0, 1).toFixed(3));
+    }
   }
   function updateWater() {
     const f = S.fill;
@@ -379,14 +411,23 @@
     const rw = 58 + 44 * f;
     const op = f > 0.004 ? 1 : 0;
     const soup = S.powderIn;
+    // Only the initial pour dissolves the seasoning and covers the dry noodle block.
+    const dry = S.step >= 4 ? 0 : clamp(1 - f * 1.5, 0, 1);
+    d.dryNoodles.setAttribute('opacity', dry);
+    d.powderPile.setAttribute('opacity', S.powder * dry);
     d.waterRect.setAttribute('y', yw); d.waterRect.setAttribute('opacity', op);
-    d.waterRect.setAttribute('fill', soup ? '#E39A45' : '#5FBFEF');
+    d.waterRect.setAttribute('fill', soup ? '#D9822B' : '#5FBFEF');
     d.waterTop.setAttribute('cy', yw); d.waterTop.setAttribute('rx', rw); d.waterTop.setAttribute('ry', rw * .26);
-    d.waterTop.setAttribute('opacity', op); d.waterTop.setAttribute('fill', soup ? '#F2B86A' : '#8AD6F8');
+    d.waterTop.setAttribute('opacity', op); d.waterTop.setAttribute('fill', soup ? '#F2A949' : '#8AD6F8');
+    d.waterTop.setAttribute('stroke', soup ? '#C66E1E' : 'none');
+    d.waterTop.setAttribute('stroke-width', soup ? '2.5' : '0');
     d.waterHi.setAttribute('cx', 538); d.waterHi.setAttribute('cy', yw + 2);
     d.waterHi.setAttribute('rx', rw * .36); d.waterHi.setAttribute('ry', rw * .08);
-    d.waterHi.setAttribute('opacity', op * .75); d.waterHi.setAttribute('fill', soup ? '#FFD9A0' : '#D6F2FF');
-    d.noodlesInCup.setAttribute('opacity', clamp((f - .52) * 2.1, 0, 1));
+    d.waterHi.setAttribute('opacity', op * .78); d.waterHi.setAttribute('fill', soup ? '#FFE4A8' : '#D6F2FF');
+    const sc = (rw / 102).toFixed(3);
+    d.soupDetails.setAttribute('transform', `translate(560 ${yw.toFixed(1)}) scale(${sc}) translate(-560 0)`);
+    d.soupDetails.setAttribute('opacity', soup ? clamp((f - .08) * 1.4, 0, 1).toFixed(3) : 0);
+    updateNoodles();
   }
   function kettleTip(bx, by, ang) {
     const a = rad(ang), c = Math.cos(a), s = Math.sin(a);
@@ -428,7 +469,8 @@
   function syncHeld() {
     if (!S.heldOn) return;
     const bowl = spoonInHand(S.arm).bowl;
-    const cx = bowl.x + S.heldK * 41, cy = bowl.y - 2 + S.heldK * 5;
+    const offX = S.eatRound >= 2 ? 22 : 41;
+    const cx = bowl.x + S.heldK * offX, cy = bowl.y - 2 + S.heldK * 5;
     d.sausageHeld.setAttribute('transform', `translate(${cx.toFixed(1)} ${cy.toFixed(1)}) rotate(${S.heldRot.toFixed(1)}) scale(${SA.heldScale})`);
   }
   function tweenPose(from, to, dur, ease, apply, done, tag) {
@@ -459,14 +501,36 @@
     const { a, b, c, d: scaleY, e, f } = stage.inverse().multiply(torso);
     const shoulder = x => ({ x: a * x - c * 123 + e, y: b * x - scaleY * 123 + f });
     const left = shoulder(54), right = shoulder(-54);
-    const { reach, pull } = S;
+    const { reach, pull, drink } = S;
     const slide = (SERVE.x - PT.cupTop.x) * pull;
-    // Once the fingers make contact they travel with the rim, not the shoulder.
-    const px = lerp(849, 669, reach) + slide;
-    const py = lerp(562, 548, reach) - 34 * Math.sin(Math.PI * reach) + SERVE.dy * pull;
-    d.palm.setAttribute('transform', `translate(${px} ${py}) rotate(${reach * 84})`);
-    const elbow = left.x + 47 + 61 * pull;
-    d.leftSleeve.setAttribute('d', `M${left.x} ${left.y} Q${elbow} ${left.y + 23} ${elbow} ${526 + 23 * pull} Q${elbow} ${py - 12} ${px + 12} ${py}`);
+    if (drink.lift || drink.ty) {
+      // The drinking mouth sits 172 units above the torso origin, including its idle bob.
+      const mouthY = f - scaleY * 172;
+      const depth = rimDepth(drink.tip);
+      const lip = 486 + SERVE.dy - Math.max(depth, -depth * .7);
+      drink.ty = lerp(0, mouthY - lip, drink.lift);
+      positionCup(pull);
+    }
+    const px = lerp(849, 669, reach) + slide + 3 * drink.tip;
+    const py = lerp(562, 548, reach) - 34 * Math.sin(Math.PI * reach) + SERVE.dy * pull + drink.ty - 12 * drink.tip;
+    const palmRot = reach * 84;
+    d.palm.setAttribute('transform', `translate(${px.toFixed(1)} ${py.toFixed(1)}) rotate(${palmRot.toFixed(1)})`);
+    if (drink.grip) {
+      // Mirror the supporting palm and round both sleeves back in towards the cup.
+      const opposite = 2 * SERVE.x - px;
+      setArm(opposite, py, ARM.cupGrip.ang);
+      const wrap = (shoulder, wrist, side) => {
+        const elbow = wrist + side * (106 - 24 * drink.lift);
+        const bend = 98 * drink.lift;
+        return `M${shoulder.x} ${shoulder.y} C${elbow} ${shoulder.y + 12 + bend} ${elbow} ${py + 22 + bend} ${wrist} ${py}`;
+      };
+      d.leftSleeve.setAttribute('d', wrap(left, px, 1));
+      d.rightSleeve.setAttribute('d', wrap(right, opposite, -1));
+      return;
+    }
+    const elbowX = left.x + 47 + 61 * pull;
+    const elbowY = Math.min(526 + 23 * pull, Math.max(left.y + 38, py + 22));
+    d.leftSleeve.setAttribute('d', `M${left.x} ${left.y} Q${elbowX} ${left.y + 23} ${elbowX} ${elbowY} Q${elbowX} ${py - 12} ${px + 12} ${py}`);
 
     // One continuous sleeve from shoulder to fist. The moving hand bends it.
     const { hx, hy } = S.arm;
@@ -822,8 +886,50 @@
 
   function positionCup(pull) {
     S.pull = pull;
-    const shift = `translate(${(SERVE.x - PT.cupTop.x) * pull} ${SERVE.dy * pull})`;
-    for (const el of [d.cup, d.cupShadow, d.plumeSteam]) el.setAttribute('transform', shift);
+    const baseX = (SERVE.x - PT.cupTop.x) * pull, baseY = SERVE.dy * pull;
+    const { ty } = S.drink;
+    const move = `translate(${baseX} ${baseY + ty})`;
+    d.cup.setAttribute('transform', move);
+    d.plumeSteam.setAttribute('transform', move);
+    d.cupShadow.setAttribute('transform', `translate(${baseX} ${baseY})`);
+    d.cupShadow.setAttribute('opacity', clamp(.15 * (1 + ty / 150), .04, .15).toFixed(3));
+  }
+
+  // Positive depth shows the soup; past edge-on we see only the near lip and the foot.
+  const rimDepth = tip => 36 - 54 * tip;
+  function setCupDrink(lift, tip) {
+    S.drink.lift = lift; S.drink.tip = tip;
+    if (S.drink.grip) d.person.setAttribute('transform', `translate(${SERVE.x} ${560 - 20 * tip * tip})`);
+    const depth = rimDepth(tip), underside = Math.max(0, -depth);
+    const round = Math.max(0, depth) / 36;
+    // A single rounded stroke replaces the ellipse as its two edges meet.
+    const crest = `Q560 ${486 - 2 * underside}`;
+    const rim = depth > 2 ? `A126 ${depth} 0 0 1 686 486 A126 ${depth} 0 0 1 434 486Z` : `${crest} 686 486`;
+    d.rimProfile.setAttribute('d', `M434 486 ${rim}`);
+    const pivot = scale => `translate(0 486) scale(1 ${scale}) translate(0 -486)`;
+    d.cupOpening.setAttribute('transform', pivot(round));
+    d.rimShine.setAttribute('transform', pivot(Math.abs(depth) / 36));
+
+    // Keep the walls tall and let the base come forward a little as the wrists turn.
+    const y = 640 - 8 * tip * tip, r = 92 + 6 * tip;
+    const left = 560 - r, right = 560 + r;
+    const bottom = `C${left + 4} ${y + 16 * round} 492 ${y + 22 * round} 560 ${y + 22 * round}
+      S${right - 4} ${y + 16 * round} ${right} ${y}`;
+    d.cupWall.setAttribute('d', `M434 486 L${left} ${y} ${bottom} L686 486 ${crest} 434 486Z`);
+    d.cupBase.setAttribute('visibility', underside ? 'visible' : 'hidden');
+    if (underside) {
+      d.cupBase.setAttribute('transform', `translate(560 ${y})`);
+      d.cupFoot.setAttribute('rx', r);
+      d.cupFoot.setAttribute('ry', underside);
+      d.footInset.setAttribute('transform', `scale(${r / 98} ${underside / 18})`);
+    }
+
+    // Bend the band around the cup, but slide its artwork without squashing the face.
+    const top = 539 - 19 * tip, curve = depth / 36;
+    d.cupBand.setAttribute('d', `M420 ${top} Q560 ${top + 27 * curve} 700 ${top}
+      v62 Q560 ${top + 62 + 29 * curve} 420 ${top + 62}Z`);
+    d.cupPrint.setAttribute('transform', `translate(0 ${-40 * tip})`);
+    d.cupStars.setAttribute('transform', `translate(0 ${-31 * tip})`);
   }
 
   function bringCupOver(done) {
@@ -868,26 +974,37 @@
     setMood('yum'); Snd.ding(); shake(4);
     spawnDrops(560, 496, 10);
 
-    /* 3) noodle slurp, then the sausage */
-    bringCupOver(() => {
-      tweenArm(S.arm, ARM.scoop, 360, Ease.inOutCubic, () => {
-        const scoop = ARM.scoop;
-        const dip = { hx: scoop.hx + 6, hy: scoop.hy + 7, ang: scoop.ang + 4 };
-        tweenArm(scoop, dip, 100, Ease.outQuad, () => {
-          Snd.pop();
-          const lift = ARM.lift;
-          tweenArm(dip, lift, 150, Ease.outQuad, () => {
-            Snd.slurp();
-            burst('吸溜~!', 418, 318, '#FFD23F', { size: 68, rot: -7 });
-            d.slurpNoodles.setAttribute('opacity', 1);
-            S.slurp = { on: true, retract: false, retractFrom: 0 };
-            tweenArm(lift, ARM.mouth, 600, Ease.inOutQuad, () => {
-              S.slurp.retract = true; S.slurp.retractFrom = performance.now();
-              after(280, () => {
-                S.slurp.on = false; d.slurpNoodles.setAttribute('opacity', 0);
-                spawnStars(SERVE.x - 40, 332, 3);
-                after(170, sausageBeat);
-              });
+    /* 3) eat twice (noodles + sausage each round), then drink soup, then sigh! */
+    bringCupOver(() => runEatRound(1));
+  }
+
+  function runEatRound(round) {
+    if (S.step !== 5) return;
+    S.eatRound = round;
+    const targetNoodle = round === 1 ? 0.52 : 0.22;
+    const startNoodle = S.noodleLevel;
+    tweenArm(S.arm, ARM.scoop, 350, Ease.inOutCubic, () => {
+      const scoop = ARM.scoop;
+      const dip = { hx: scoop.hx + 6, hy: scoop.hy + 7, ang: scoop.ang + 4 };
+      tweenArm(scoop, dip, 100, Ease.outQuad, () => {
+        Snd.pop();
+        const lift = ARM.lift;
+        tweenArm(dip, lift, 150, Ease.outQuad, () => {
+          Snd.slurp();
+          burst(round === 1 ? '吸溜~!' : '再吸溜~!', 418, 318, '#FFD23F', { size: round === 1 ? 68 : 62, rot: round === 1 ? -7 : 6 });
+          d.slurpNoodles.setAttribute('opacity', 1);
+          S.slurp = { on: true, retract: false, retractFrom: 0 };
+          // Noodles visibly go down while slurping; soup level stays unchanged!
+          tween({ tag: 'noodleEat', dur: 600, ease: Ease.inOutQuad, update(t) {
+            S.noodleLevel = lerp(startNoodle, targetNoodle, t);
+            updateNoodles();
+          } });
+          tweenArm(lift, ARM.mouth, 600, Ease.inOutQuad, () => {
+            S.slurp.retract = true; S.slurp.retractFrom = performance.now();
+            after(280, () => {
+              S.slurp.on = false; d.slurpNoodles.setAttribute('opacity', 0);
+              spawnStars(SERVE.x - 40, 332, 3);
+              after(160, () => sausageBeat(round));
             });
           });
         });
@@ -895,44 +1012,151 @@
     });
   }
 
-  function sausageBeat() {
+  function sausageBeat(round) {
     if (S.step !== 5) return;
-    tweenArm(S.arm, ARM.sausage, 480, Ease.inOutQuad, () => {
+    const beforeStage = round - 1; // 0 in round 1, 1 in round 2
+    const afterStage = round;      // 1 in round 1, 2 in round 2
+    tweenArm(S.arm, ARM.sausage, 430, Ease.inOutQuad, () => {
       const scoop = ARM.sausage;
       const dip = { hx: scoop.hx + 6, hy: scoop.hy + 8, ang: scoop.ang + 4 };
       tweenArm(scoop, dip, 110, Ease.outQuad, () => {
         /* fish the sausage out of the soup */
         d.sausageInBowl.setAttribute('opacity', 0);
+        setSausageHeldStage(beforeStage);
         d.sausageHeld.classList.add('show');
-        d.sausageHeld.classList.remove('bitten');
         S.heldOn = true; S.heldK = 0; S.heldRot = -24;
         Snd.pop();
         const lift = { hx: 590, hy: 425, ang: 381 };
-        tweenArm(dip, lift, 170, Ease.outQuad, () => {
+        tweenArm(dip, lift, 160, Ease.outQuad, () => {
           Snd.whoosh();
           const fromArm = { hx: S.arm.hx, hy: S.arm.hy, ang: S.arm.ang };
-          tween({ tag: 'arm', dur: 600, ease: Ease.inOutQuad, update(t) {
+          tween({ tag: 'arm', dur: 560, ease: Ease.inOutQuad, update(t) {
             setArm(lerp(fromArm.hx, ARM.mouth.hx, t), lerp(fromArm.hy, ARM.mouth.hy, t), lerp(fromArm.ang, ARM.mouth.ang, t));
             S.heldK = t; S.heldRot = lerp(-24, 12, t);
           }, done() {
-            /* crunch! */
+            /* crunch! sausage visibly shrinks */
             Snd.crunch(); shake(5);
-            d.sausageHeld.classList.add('bitten');
-            burst('咔滋!', 454, 318, '#FFD23F', { size: 66, rot: -7 });
+            setSausageHeldStage(afterStage);
+            burst(round === 1 ? '咔滋!' : '再来一口!', 454, 318, '#FFD23F', { size: round === 1 ? 66 : 56, rot: round === 1 ? -7 : 5 });
             spawnBits(SERVE.x, 392, 6, ['#FFC6AC', '#F9967F', '#FFE27A'], .55);
             after(240, () => {
-              setMood('happy'); Snd.yum();
-              burst('真香!', 906, 240, '#FFD23F', { size: 74, rot: 8 });
-              spawnHearts(880, 430, 5); spawnStars(862, 330, 6);
-              d.person.classList.add('wiggle');
-              after(2100, () => d.person.classList.remove('wiggle'));
-              tweenArm(S.arm, ARM.rest, 380, Ease.outBack);
-              tween({ dur: 380, ease: Ease.outCubic, update(t) { S.heldK = lerp(1, 0, t); S.heldRot = lerp(12, 72, t); } });
-              after(3500, () => { if (S.step === 5) showReplay(); });
+              /* lower the smaller sausage back into the soup */
+              const backFrom = { hx: S.arm.hx, hy: S.arm.hy, ang: S.arm.ang };
+              tween({ tag: 'arm', dur: 360, ease: Ease.inOutQuad, update(t) {
+                setArm(lerp(backFrom.hx, ARM.sausage.hx, t), lerp(backFrom.hy, ARM.sausage.hy, t), lerp(backFrom.ang, ARM.sausage.ang, t));
+                S.heldK = lerp(1, 0, t); S.heldRot = lerp(12, -18, t);
+              }, done() {
+                S.heldOn = false;
+                d.sausageHeld.classList.remove('show');
+                setSausageBowlStage(afterStage);
+                d.sausageInBowl.setAttribute('opacity', 1);
+                Snd.plop();
+                spawnDrops(SERVE.x + 12, 520, 5);
+                if (round === 1) {
+                  after(220, () => runEatRound(2));
+                } else {
+                  after(260, putDownSpoonAndDrink);
+                }
+              } });
             });
           } });
         });
       });
+    });
+  }
+
+  function putDownSpoonAndDrink() {
+    if (S.step !== 5) return;
+    setInstr('放下勺子，准备喝汤！');
+    tweenArm(S.arm, ARM.putSpoon, 480, Ease.inOutCubic, () => {
+      // Release the spoon onto the counter
+      const sp = spoonInHand(S.arm);
+      setSpoonPose(sp.x, sp.y, sp.rot, sp.sc);
+      $('fg').insertBefore(d.spoonFree, d.armGroup);
+      d.spoonFree.classList.add('show');
+      d.armGroup.classList.add('no-spoon');
+      Snd.clink();
+      burst('叮!', sp.x, sp.y - 54, '#FFD23F', { size: 42, rot: -8 });
+      after(180, () => {
+        // Right hand swings up to grip the left side of the cup
+        tweenArm(S.arm, ARM.cupGrip, 360, Ease.outCubic, () => {
+          S.drink.grip = true;
+          drinkSoup();
+        });
+      });
+    });
+  }
+
+  function drinkSoup() {
+    if (S.step !== 5) return;
+    setInstr('咕咚咕咚喝汤！');
+    setMood('drink');
+    d.person.classList.add('drink-tilt');
+    Snd.whoosh();
+    // Both sleeves now pass behind the cup, with just the hands over the rim.
+    $('supportArm').appendChild($('spoonSleeve'));
+    tween({ tag: 'drink', dur: 600, ease: Ease.inOutCubic, update(t) {
+      setCupDrink(t, .25 * t);
+    }, done() {
+      const gulps = [
+        { targetFill: .70, text: '咕咚!', bx: 466, by: 340, tip: .5 },
+        { targetFill: .42, text: '咕咚!', bx: 894, by: 328, tip: .83 },
+        { targetFill: .15, text: '咕咚~!', bx: 456, by: 314, tip: 1 }
+      ];
+      const doGulp = i => {
+        if (S.step !== 5) return;
+        const g = gulps[i];
+        const f0 = S.fill, tip = S.drink.tip;
+        Snd.gulp();
+        burst(g.text, g.bx, g.by, '#8AD6F8', { size: 52, rot: i % 2 ? 7 : -7 });
+        if (i === 2) d.plumeSteam.classList.remove('go');
+        tween({ tag: 'drink', dur: 380, ease: Ease.inOutQuad, update(t) {
+          setCupDrink(1, lerp(tip, g.tip, t));
+          S.fill = lerp(f0, g.targetFill, t);
+          updateWater();
+        }, done() {
+          if (i + 1 < gulps.length) after(80, () => doGulp(i + 1));
+          else after(120, putDownCupAndSigh);
+        } });
+      };
+      doGulp(0);
+    } });
+  }
+
+  function putDownCupAndSigh() {
+    if (S.step !== 5) return;
+    d.person.classList.remove('drink-tilt');
+    tween({ tag: 'drink', dur: 560, ease: Ease.inOutCubic, update(t) {
+      setCupDrink(1 - t, (1 - t) ** 2);
+    }, done() {
+      Snd.thud(); shake(4);
+      burst('咚!', SERVE.x, 476, '#FFD23F', { size: 48, rot: -5 });
+      after(260, sighFinale);
+    } });
+  }
+
+  function sighFinale() {
+    if (S.step !== 5) return;
+    setInstr('满足！');
+    setMood('sigh');
+    d.person.classList.add('sigh-tilt');
+    d.mouthBreath.classList.add('go');
+    Snd.sigh();
+    burst('啊——!', 432, 334, '#FFD23F', { size: 70, rot: -7 });
+    after(900, () => {
+      if (S.step !== 5) return;
+      Snd.yum();
+      burst('真香!', 476, 272, '#FFD23F', { size: 68, rot: -7 });
+      spawnHearts(880, 430, 5); spawnStars(862, 330, 6);
+      d.person.classList.add('wiggle');
+      after(2000, () => d.person.classList.remove('wiggle'));
+    });
+    after(2100, () => {
+      if (S.step !== 5) return;
+      d.mouthBreath.classList.remove('go');
+      d.person.classList.remove('sigh-tilt');
+      setMood('happy');
+      showReplay();
     });
   }
 
@@ -1110,6 +1334,7 @@
     scene.style.transform = '';
     replayPanel.classList.remove('show'); instr.classList.remove('off', 'pop');
     // cup
+    setCupDrink(0, 0);
     positionCup(0);
     d.cup.classList.remove('simmering', 'impatient');
     d.sunburst.classList.remove('show');
@@ -1130,7 +1355,9 @@
     updateWater();
     // sausage & casing litter
     d.sausage.classList.remove('peeled', 'wig'); d.sausage.style.opacity = '';
-    d.sausageHeld.classList.remove('show', 'bitten'); d.sausageHeld.setAttribute('transform', 'translate(0 0)');
+    d.sausageHeld.classList.remove('show', 'bitten', 'stub'); d.sausageHeld.setAttribute('transform', 'translate(0 0)');
+    setSausageBowlStage(0);
+    d.sausageInBowl.setAttribute('transform', 'translate(0 0)');
     d.sausageInBowl.setAttribute('opacity', 0);
     d.casingLitter.classList.remove('show');
     setSausagePose(SA.home.x, SA.home.y, SA.home.rot, SA.home.sc);
@@ -1144,15 +1371,17 @@
     setClock('3:00', false);
     d.clockDigits.classList.remove('pop');
     // person & arm
-    d.person.classList.remove('show', 'lean', 'tummy', 'wiggle', 'mood-wait', 'mood-hungry', 'mood-yum', 'mood-happy');
+    d.person.classList.remove('show', 'lean', 'drink-tilt', 'sigh-tilt', 'tummy', 'wiggle', 'mood-wait', 'mood-hungry', 'mood-yum', 'mood-drink', 'mood-sigh', 'mood-happy');
     d.cup.classList.remove('wig'); d.kettle.classList.remove('wig'); d.clock.classList.remove('wig'); d.sachetFree.classList.remove('wig');
     d.person.setAttribute('transform', 'translate(800 860)');
+    $('armShake').prepend($('spoonSleeve'));
     d.leftSleeve.removeAttribute('d');
     d.palmShadow.setAttribute('opacity', .25);
-    d.armGroup.classList.remove('show', 'eager');
+    d.armGroup.classList.remove('show', 'eager', 'no-spoon');
     setArm(ARM.idle.hx, ARM.idle.hy, ARM.idle.ang);
     d.slurpNoodles.setAttribute('opacity', 0);
     d.plumeSteam.classList.remove('go');
+    d.mouthBreath.classList.remove('go');
     d.bubbleGrowl.classList.remove('show'); d.bubbleSniff.classList.remove('show');
     hideHint();
   }

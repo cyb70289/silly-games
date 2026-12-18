@@ -70,15 +70,62 @@ async function play() {
     const cup = await page.locator('#waterTop').boundingBox();
     const mouth = await page.locator('.mouth-eat ellipse').first().boundingBox();
     const fingers = await page.locator('#palm').boundingBox();
+    const upright = await page.locator('#cupBody').evaluate(el => el.getBoundingClientRect().height);
     assert.ok(Math.abs(cup.x + cup.width / 2 - mouth.x - mouth.width / 2) < 10, 'Cup centered below mouth');
     assert.ok(fingers.x < cup.x + cup.width && fingers.x + fingers.width > cup.x + cup.width &&
       fingers.y > cup.y && fingers.y < cup.y + 100, 'Left hand grips the side of the cup');
-    await page.waitForSelector('#sausageHeld.bitten .bittenPart');
+    const bowl = () => page.evaluate(() => ({
+      soupY: document.querySelector('#waterTop').cy.baseVal.value,
+      noodles: document.querySelector('#noodleBase').getBoundingClientRect().width,
+      sausage: document.querySelector('#sausageInBowl').getBoundingClientRect().width
+    }));
+    let previous = await bowl();
+    for (const piece of ['.sg-bitten', '.sg-stub']) {
+      await page.waitForSelector('#sausageInBowl ' + piece);
+      const current = await bowl();
+      assert.ok(current.noodles < previous.noodles, 'Noodle portion shrinks each round');
+      assert.ok(current.sausage < previous.sausage, 'Sausage shrinks each round');
+      assert.equal(current.soupY, previous.soupY, 'Eating leaves the soup level unchanged');
+      previous = current;
+    }
+    await page.waitForSelector('#spoonFree.show');
+    await page.waitForFunction(() => window.__slurp.S.fill < 0.95);
+    assert.ok(!await page.locator('#spoonEat').isVisible(), 'Spoon released before drinking');
+    const raised = await page.locator('#cup').boundingBox();
+    for (const id of ['#palm', '#hand']) {
+      const hand = await page.locator(id).boundingBox();
+      assert.ok(hand.y < cup.y && hand.x < raised.x + raised.width && hand.x + hand.width > raised.x,
+        'Both hands lift with the cup');
+    }
+    const firstRim = await page.locator('#rimColor').evaluate(el => el.getBoundingClientRect().height);
+    await page.waitForFunction(() => window.__slurp.S.fill < .2);
+    // Sample the animated paths together, without the extra bounds of the thick SVG strokes.
+    const gulp = await page.evaluate(() => {
+      const bounds = selector => document.querySelector(selector).getBoundingClientRect();
+      const rim = bounds('#rimColor'), lips = bounds('.mouth-drink ellipse');
+      return { touching: rim.top >= lips.top && rim.top <= lips.bottom,
+        rimHeight: rim.height, bodyHeight: bounds('#cupBody').height };
+    });
+    assert.ok(gulp.touching, 'Rim touches the lips during the last gulp');
+    assert.ok(gulp.rimHeight < firstRim, 'Cup tips up as the soup runs out');
+    assert.ok(gulp.bodyHeight > .85 * upright, 'The cup stays tall through the last gulp');
+    await page.waitForSelector('#person.mood-sigh');
+    await page.waitForSelector('#mouthBreath.go');
+    assert.ok((await bowl()).soupY > previous.soupY, 'Soup level drops after drinking');
+    assert.equal(await page.evaluate(() => window.__slurp.S.drink.ty), 0, 'Cup is back on the table for the sigh');
+    await page.waitForSelector('#person.mood-happy');
+    const left = await page.locator('#palm').boundingBox();
+    const right = await page.locator('#hand').boundingBox();
+    const rim = await page.locator('#rimColor').boundingBox();
+    assert.ok(Math.abs(left.y - right.y) < 2 && Math.abs(left.width - right.width) < 2 &&
+      Math.abs(left.x + right.x + right.width - (2 * rim.x + rim.width)) < 2,
+      'Both hands stay mirrored on the sides of the cup');
     await page.click('#againBtn');
     await page.waitForFunction(() => window.__slurp.S.action === 'tearLid');
     assert.deepEqual(errors, []);
     assert.equal(await page.locator('#cup').getAttribute('transform'), 'translate(0 0)');
-    console.log('WebKit: waiting pose, centered cup, grip, curved sleeve, slurp, bite and replay passed');
+    assert.equal(await page.locator('#dryNoodles').getAttribute('opacity'), '1');
+    console.log('WebKit: waiting pose, sleeves, two rounds, soup, sigh and replay passed');
   } finally {
     await browser.close();
   }
