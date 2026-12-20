@@ -1,0 +1,59 @@
+<header id="hud">
+  <div id="logo"><span id="logoText">整理桌子</span><span id="timer">00:00</span></div>
+  <div id="chips" role="list" aria-label="整理进度"></div>
+  <div id="cue"><span id="cueWho">小管家</span><span id="cueText"></span></div>
+  <button id="muteBtn" aria-label="声音开关" title="声音开关">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M4 12H9L17 6V26L9 20H4Z" fill="#FFD23F" stroke="#2A2338" stroke-width="3" stroke-linejoin="round"/>
+      <path class="waves" fill="none" stroke="#2A2338" stroke-width="3" stroke-linecap="round" d="M21 11Q25 16 21 21M25 8Q32 16 25 24"/>
+      <path class="slash" d="M21 12L29 21M29 12L21 21" fill="none" stroke="#E8433F" stroke-width="3.8" stroke-linecap="round"/>
+    </svg>
+  </button>
+</header>
+<div id="bubbles" aria-hidden="true"></div>
+
+<div id="titleCard">
+  <div class="tc-inner">
+    <svg class="tc-doodle d-left" viewBox="0 0 150 70" aria-hidden="true">
+      <g transform="rotate(-16 75 35)" stroke="#2A2338" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M22 26H108V44H22L6 35Z" fill="#ffcf6b"/>
+        <path d="M22 26L6 35L22 44Z" fill="#f7d9a8"/>
+        <path d="M6 35L17 30.5V39.5Z" fill="#2A2338"/>
+        <path d="M108 26H121V44H108Z" fill="#cfd6e4"/>
+        <path d="M121 25H136A6 6 0 0 1 142 31V39A6 6 0 0 1 136 45H121Z" fill="#f79ab1"/>
+        <path d="M40 31H92" stroke="#fff" stroke-width="4" opacity=".55"/>
+      </g>
+    </svg>
+    <svg class="tc-doodle d-right" viewBox="0 0 96 96" aria-hidden="true">
+      <g stroke="#2A2338" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M46 8L70 18L84 42L76 68L50 86L22 78L8 54L14 28L30 12Z" fill="#fbf6e8"/>
+        <path d="M30 32L46 40L57 26M46 40L54 62L69 55M46 40L25 55" fill="none" stroke="#b7ae97"/>
+      </g>
+    </svg>
+    <div class="tc-tag">天哪！</div>
+    <h1 class="tc-title">整理桌子</h1>
+    <svg class="tc-squiggle" viewBox="0 0 440 26" aria-hidden="true"><path d="M8 16q26 -18 52 0t52 0t52 0t52 0t52 0t52 0t52 0t52 0" fill="none" stroke="#E8433F" stroke-width="7" stroke-linecap="round"/></svg>
+    <p class="tc-sub">乱成一锅粥啦，快帮我把桌子收拾干净！</p>
+    <ul class="tc-list">
+      <li><i class="dot" style="background:#fbf6e8"></i>废纸 → 垃圾桶</li>
+      <li><i class="dot" style="background:#ffc93c"></i>铅笔 → 笔筒</li>
+      <li><i class="dot" style="background:#ee5a4f"></i>书 · 本子 · 尺子 → 摆整齐</li>
+      <li><i class="dot" style="background:#f7a3b9"></i>橡皮屑 → 吸尘器</li>
+    </ul>
+    <button id="startBtn" class="comic-btn">开始整理！</button>
+    <p class="tc-tip">用鼠标按住小物件，拖到它该去的地方</p>
+  </div>
+</div>
+
+<div id="finale">
+  <div class="fin-card">
+    <div class="fin-stamp">整洁<br>小达人</div>
+    <svg class="fin-star s1" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2l5 13 13 5-13 5-5 13-5-13L2 20l13-5z" fill="#ffd23f" stroke="#2A2338" stroke-width="3.5" stroke-linejoin="round"/></svg>
+    <svg class="fin-star s2" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2l5 13 13 5-13 5-5 13-5-13L2 20l13-5z" fill="#7fd8c0" stroke="#2A2338" stroke-width="3.5" stroke-linejoin="round"/></svg>
+    <svg class="fin-star s3" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2l5 13 13 5-13 5-5 13-5-13L2 20l13-5z" fill="#ff8fb5" stroke="#2A2338" stroke-width="3.5" stroke-linejoin="round"/></svg>
+    <h2 class="fin-title">焕然一新！</h2>
+    <p class="fin-sub">桌子干净得发亮，像新的一样！</p>
+    <p class="fin-time">用时 <b id="finTime">00:00</b> · 全部整理完成</p>
+    <button id="againBtn" class="comic-btn">再乱一次！</button>
+  </div>
+</div>
