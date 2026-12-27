@@ -9,6 +9,11 @@ Personal repo for vibe-coding small 解压小游戏 with kids, to spark their in
 - Simple, funny, cartoon-style UI; controls must work on a MacBook touchpad.
 - No per-game README — code and UI explain themselves. Minimal tests only.
 
+## Publishing
+
+- While developing or changing a game, do not update `README.md` and do not create a snapshot.
+- Only when the user asks to publish a game: capture an attractive `<game>/snapshot.png` (600×375), add its column in `README.md` (image links to `https://cyb70289.github.io/silly-games/<game>/`), commit and push. GitHub Pages redeploys automatically on push.
+
 ## Language
 
 - In-game text: Chinese.
