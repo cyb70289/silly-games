@@ -1,0 +1,551 @@
+<svg id="stage" viewBox="0 0 1200 750" aria-hidden="true">
+<defs>
+  <pattern id="wallStripe" width="56" height="56" patternUnits="userSpaceOnUse">
+    <rect width="56" height="56" fill="#ffe1b0"/>
+    <rect x="0" width="26" height="56" fill="#ffd69b" opacity=".55"/>
+  </pattern>
+  <pattern id="wallStripe2" width="64" height="64" patternUnits="userSpaceOnUse">
+    <rect width="64" height="64" fill="#ffe6bb"/>
+    <rect x="0" width="30" height="64" fill="#ffdc9e" opacity=".6"/>
+  </pattern>
+  <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#23346b"/><stop offset="1" stop-color="#4a5da0"/>
+  </linearGradient>
+  <linearGradient id="gTv" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffe07a"/><stop offset="1" stop-color="#ff9d4d"/>
+  </linearGradient>
+  <linearGradient id="gTable" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#f0bc7d"/><stop offset="1" stop-color="#dc9c5a"/>
+  </linearGradient>
+  <radialGradient id="gLamp" cx=".5" cy=".2" r=".8">
+    <stop offset="0" stop-color="#fff3b0" stop-opacity=".6"/><stop offset="1" stop-color="#fff3b0" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="gPhone" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#454060"/><stop offset="1" stop-color="#1d1a2a"/>
+  </linearGradient>
+  <radialGradient id="gFireGlow" cx=".5" cy=".5" r=".5">
+    <stop offset="0" stop-color="#ff8a2a" stop-opacity=".55"/><stop offset="1" stop-color="#ff8a2a" stop-opacity="0"/>
+  </radialGradient>
+  <clipPath id="tvClip"><rect x="800" y="168" width="310" height="226" rx="6"/></clipPath>
+  <clipPath id="doorwayClip"><rect x="424" y="80" width="352" height="544"/></clipPath>
+  <g id="handShape">
+    <circle r="21" fill="#ffd9b3" stroke="#2A2338" stroke-width="6"/>
+    <path d="M-11 2 Q-2 10 8 4" fill="none" stroke="#e8b184" stroke-width="4" stroke-linecap="round"/>
+    <path d="M-6 -12 Q-2 -6 2 -11" fill="none" stroke="#e8b184" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g id="flameShape">
+    <path d="M0 2 Q-24 -6 -20 -32 Q-8 -22 -6 -48 Q8 -32 10 -52 Q24 -28 22 -10 Q20 -2 12 2 Z" fill="#ff7a1a" stroke="#2A2338" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M0 -2 Q-11 -8 -8 -22 Q-1 -15 2 -30 Q9 -18 10 -8 Q9 -2 4 -1 Z" fill="#ffe066"/>
+  </g>
+</defs>
+
+<!-- ============================================================ -->
+<!-- SCENE 1 : LIVING ROOM                                        -->
+<!-- ============================================================ -->
+<g id="scSofa" class="scene">
+  <rect width="1200" height="750" fill="url(#wallStripe)"/>
+  <rect y="592" width="1200" height="158" fill="#c97a4b"/>
+  <g stroke="#b0623a" stroke-width="3" opacity=".5" fill="none">
+    <path d="M0 640H1200M0 694H1200M150 592V750M430 592V750M780 592V750M1060 592V750"/>
+  </g>
+  <rect y="578" width="1200" height="18" fill="#fff3d9" stroke="#2A2338" stroke-width="5"/>
+  <ellipse cx="560" cy="702" rx="430" ry="46" fill="#7fd8c0" stroke="#2A2338" stroke-width="5"/>
+  <ellipse cx="560" cy="702" rx="384" ry="33" fill="none" stroke="#fff3d9" stroke-width="6" stroke-dasharray="18 14"/>
+
+  <!-- window -->
+  <g id="sofaWindow">
+    <rect x="62" y="62" width="246" height="262" rx="10" fill="#8a5a3a" stroke="#2A2338" stroke-width="6"/>
+    <rect x="78" y="78" width="214" height="218" rx="4" fill="url(#gSky)" stroke="#2A2338" stroke-width="5"/>
+    <circle cx="236" cy="124" r="26" fill="#fff1b8"/>
+    <circle cx="222" cy="116" r="22" fill="#2b3d79"/>
+    <g fill="#ffe9a8">
+      <circle cx="108" cy="112" r="3"/><circle cx="150" cy="150" r="2.5"/><circle cx="128" cy="206" r="2.5"/>
+      <circle cx="252" cy="176" r="3"/><circle cx="182" cy="102" r="2"/>
+    </g>
+    <g fill="#1a2650">
+      <rect x="90" y="232" width="34" height="64"/><rect x="130" y="212" width="40" height="84"/>
+      <rect x="176" y="242" width="30" height="54"/><rect x="212" y="222" width="44" height="74"/>
+      <rect x="260" y="248" width="28" height="48"/>
+    </g>
+    <g fill="#ffd76a">
+      <rect x="100" y="246" width="7" height="9"/><rect x="142" y="230" width="7" height="9"/>
+      <rect x="156" y="252" width="7" height="9"/><rect x="222" y="240" width="7" height="9"/>
+      <rect x="238" y="260" width="7" height="9"/><rect x="270" y="262" width="7" height="9"/>
+    </g>
+    <path d="M185 78V296M78 188H292" stroke="#8a5a3a" stroke-width="7"/>
+    <rect x="78" y="78" width="214" height="218" rx="4" fill="none" stroke="#2A2338" stroke-width="5"/>
+    <path d="M40 52 Q84 60 88 96 L96 356 Q60 344 44 360 Z" fill="#e8554b" stroke="#2A2338" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M330 52 Q286 60 282 96 L274 356 Q310 344 326 360 Z" fill="#e8554b" stroke="#2A2338" stroke-width="6" stroke-linejoin="round"/>
+    <rect x="34" y="40" width="302" height="18" rx="9" fill="#b96a3f" stroke="#2A2338" stroke-width="5"/>
+    <path d="M66 112 L74 330M304 112 L296 330" stroke="#c53a33" stroke-width="5" stroke-linecap="round" opacity=".65"/>
+  </g>
+
+  <!-- TV + stand -->
+  <g id="sofaTv">
+    <ellipse cx="955" cy="420" rx="210" ry="150" fill="url(#gFireGlow)" opacity=".5"/>
+    <rect x="782" y="150" width="346" height="262" rx="22" fill="#2A2338" stroke="#2A2338" stroke-width="6"/>
+    <rect x="800" y="168" width="310" height="226" rx="8" fill="url(#gTv)"/>
+    <g clip-path="url(#tvClip)">
+      <g opacity=".22" fill="#fff7c2">
+        <path d="M955 280 L800 168 L870 168 Z"/><path d="M955 280 L1110 168 L1040 168 Z"/>
+        <path d="M955 280 L800 394 L850 394 Z"/><path d="M955 280 L1110 394 L1060 394 Z"/>
+      </g>
+      <ellipse cx="955" cy="366" rx="102" ry="18" fill="#fff3d9" stroke="#2A2338" stroke-width="5"/>
+      <g id="tvBurger" class="tv-burger">
+        <path d="M900 352 Q900 346 912 346 H998 Q1010 346 1010 352 Q1010 360 996 360 H914 Q900 360 900 352 Z" fill="#e8a04c" stroke="#2A2338" stroke-width="5"/>
+        <rect x="896" y="324" width="118" height="22" rx="10" fill="#7a3b22" stroke="#2A2338" stroke-width="5"/>
+        <path d="M898 322 L914 334 L930 322 L946 336 L962 322 L978 334 L994 322 L1012 332 L1010 318 H898 Z" fill="#ffcf3f" stroke="#2A2338" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M902 318 Q896 286 918 274 Q924 256 946 262 Q960 246 978 258 Q1002 258 1004 280 Q1022 296 1010 318 Z" fill="#edaa55" stroke="#2A2338" stroke-width="5" stroke-linejoin="round"/>
+        <g fill="#fff3d9"><ellipse cx="930" cy="284" rx="7" ry="4" transform="rotate(-20 930 284)"/><ellipse cx="962" cy="272" rx="7" ry="4" transform="rotate(10 962 272)"/><ellipse cx="988" cy="292" rx="7" ry="4" transform="rotate(24 988 292)"/></g>
+        <!-- happy face on the burger -->
+        <circle cx="936" cy="300" r="6" fill="#2A2338"/><circle cx="978" cy="300" r="6" fill="#2A2338"/>
+        <path d="M942 310 Q957 322 972 310" fill="none" stroke="#2A2338" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="926" cy="310" r="6" fill="#ff8b7d" opacity=".7"/><circle cx="988" cy="310" r="6" fill="#ff8b7d" opacity=".7"/>
+      </g>
+      <g fill="none" stroke="#fff7d6" stroke-width="5" stroke-linecap="round" opacity=".85" class="tv-steam">
+        <path d="M920 252 Q912 238 922 226"/><path d="M996 250 Q1004 236 994 224"/>
+      </g>
+      <g fill="#fff7d6" class="tv-spark">
+        <path d="M862 222 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4 z"/>
+        <path d="M1056 250 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 z"/>
+      </g>
+      <rect x="812" y="178" width="120" height="30" rx="15" fill="#fffdf5" stroke="#2A2338" stroke-width="4"/>
+      <text x="872" y="200" text-anchor="middle" class="comic" font-size="19" fill="#E8433F">美食频道</text>
+      <rect x="806" y="360" width="298" height="30" rx="8" fill="#2A2338" opacity=".72"/>
+      <text x="955" y="382" text-anchor="middle" class="comic" font-size="19" fill="#fff7d6">深夜食堂 · 香喷喷大汉堡</text>
+    </g>
+    <path d="M818 176 L912 170 L812 240 Z" fill="#fff" opacity=".16"/>
+    <rect x="800" y="168" width="310" height="226" rx="8" fill="none" stroke="#2A2338" stroke-width="5"/>
+    <circle cx="955" cy="405" r="4.5" fill="#7fe0c4"/>
+    <rect x="822" y="412" width="34" height="14" rx="4" fill="#2A2338"/>
+    <rect x="1054" y="412" width="34" height="14" rx="4" fill="#2A2338"/>
+    <!-- stand -->
+    <rect x="774" y="428" width="362" height="22" rx="8" fill="#b96a3f" stroke="#2A2338" stroke-width="6"/>
+    <rect x="792" y="450" width="326" height="140" rx="14" fill="#a55a33" stroke="#2A2338" stroke-width="6"/>
+    <rect x="810" y="468" width="136" height="104" rx="10" fill="#b96a3f" stroke="#2A2338" stroke-width="5"/>
+    <rect x="964" y="468" width="136" height="104" rx="10" fill="#b96a3f" stroke="#2A2338" stroke-width="5"/>
+    <circle cx="932" cy="522" r="8" fill="#ffd23f" stroke="#2A2338" stroke-width="4"/>
+    <circle cx="978" cy="522" r="8" fill="#ffd23f" stroke="#2A2338" stroke-width="4"/>
+  </g>
+
+  <!-- sofa -->
+  <g id="sofa">
+    <rect x="228" y="612" width="34" height="30" rx="6" fill="#6b4429" stroke="#2A2338" stroke-width="5"/>
+    <rect x="662" y="612" width="34" height="30" rx="6" fill="#6b4429" stroke="#2A2338" stroke-width="5"/>
+    <rect x="212" y="358" width="500" height="200" rx="48" fill="#4fa391" stroke="#2A2338" stroke-width="6"/>
+    <path d="M262 396 Q336 372 410 392M520 392 Q590 370 664 396" fill="none" stroke="#3c8477" stroke-width="6" stroke-linecap="round" opacity=".7"/>
+    <rect x="196" y="520" width="532" height="98" rx="28" fill="#3f8a7a" stroke="#2A2338" stroke-width="6"/>
+    <rect x="172" y="438" width="78" height="182" rx="32" fill="#5cb7a5" stroke="#2A2338" stroke-width="6"/>
+    <rect x="666" y="438" width="78" height="182" rx="32" fill="#5cb7a5" stroke="#2A2338" stroke-width="6"/>
+    <g transform="rotate(-8 322 452)"><rect x="268" y="404" width="112" height="98" rx="20" fill="#ffd23f" stroke="#2A2338" stroke-width="6"/><path d="M292 440 Q324 420 356 440" fill="none" stroke="#e8a317" stroke-width="5" stroke-linecap="round"/></g>
+    <g transform="rotate(7 606 446)"><rect x="556" y="400" width="100" height="92" rx="20" fill="#ff9fb5" stroke="#2A2338" stroke-width="6"/><circle cx="606" cy="446" r="18" fill="#fff3d9" stroke="#2A2338" stroke-width="4"/></g>
+  </g>
+
+  <!-- person on sofa -->
+  <g id="sofaGuy">
+    <!-- legs -->
+    <g id="sofaLegs">
+      <!-- far leg -->
+      <path d="M508 560 Q588 562 646 582" fill="none" stroke="#2A2338" stroke-width="58" stroke-linecap="round"/>
+      <path d="M508 560 Q588 562 646 582" fill="none" stroke="#3a66bd" stroke-width="46" stroke-linecap="round"/>
+      <path d="M646 584 Q648 616 644 650" fill="none" stroke="#2A2338" stroke-width="52" stroke-linecap="round"/>
+      <path d="M646 584 Q648 616 644 650" fill="none" stroke="#3a66bd" stroke-width="40" stroke-linecap="round"/>
+      <g transform="translate(654 670)">
+        <path d="M-34 -12 Q-4 -28 36 -14 Q58 -6 56 8 Q54 20 32 20 H-26 Q-42 14 -34 -12 Z" fill="#ffd23f" stroke="#2A2338" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M-26 -6 Q2 -16 32 -7" fill="none" stroke="#e8a317" stroke-width="4" stroke-linecap="round"/>
+        <path d="M40 -4 Q50 2 44 10" fill="none" stroke="#e8a317" stroke-width="4" stroke-linecap="round"/>
+      </g>
+      <!-- near leg -->
+      <path d="M468 566 Q546 570 604 594" fill="none" stroke="#2A2338" stroke-width="62" stroke-linecap="round"/>
+      <path d="M468 566 Q546 570 604 594" fill="none" stroke="#4f80d8" stroke-width="50" stroke-linecap="round"/>
+      <path d="M604 596 Q604 630 600 660" fill="none" stroke="#2A2338" stroke-width="56" stroke-linecap="round"/>
+      <path d="M604 596 Q604 630 600 660" fill="none" stroke="#4f80d8" stroke-width="44" stroke-linecap="round"/>
+      <g transform="translate(612 680)">
+        <path d="M-36 -12 Q-6 -30 38 -15 Q62 -6 60 8 Q58 22 34 22 H-28 Q-44 16 -36 -12 Z" fill="#ffd23f" stroke="#2A2338" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M-28 -6 Q4 -18 34 -8" fill="none" stroke="#e8a317" stroke-width="4" stroke-linecap="round"/>
+        <path d="M42 -4 Q52 2 46 10" fill="none" stroke="#e8a317" stroke-width="4" stroke-linecap="round"/>
+        <path d="M-30 8 Q-8 0 14 2" fill="none" stroke="#e8a317" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+      </g>
+    </g>
+    <!-- torso: plain hoodie -->
+    <path d="M398 560 Q394 402 446 366 Q482 348 522 368 Q576 398 580 560 Z" fill="#ff8a3d" stroke="#2A2338" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M446 536 Q448 494 486 492 Q524 494 526 536" fill="none" stroke="#c95f1f" stroke-width="5" stroke-linecap="round"/>
+    <path d="M466 390 Q460 418 466 438M490 392 Q496 418 490 438" fill="none" stroke="#fff3d9" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="466" cy="442" r="5.5" fill="#fff3d9" stroke="#2A2338" stroke-width="3.5"/>
+    <circle cx="490" cy="442" r="5.5" fill="#fff3d9" stroke="#2A2338" stroke-width="3.5"/>
+    <path d="M398 430 Q402 444 400 462M580 430 Q576 444 578 462" fill="none" stroke="#e8742c" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+    <!-- left arm: resting on the armrest normally, clutching the tummy when starving -->
+    <g id="sofaArmRest">
+      <path d="M424 408 Q372 430 344 478" fill="none" stroke="#2A2338" stroke-width="54" stroke-linecap="round"/>
+      <path d="M424 408 Q372 430 344 478" fill="none" stroke="#ff8a3d" stroke-width="42" stroke-linecap="round"/>
+      <circle cx="336" cy="490" r="20" fill="#ffd9b3" stroke="#2A2338" stroke-width="6"/>
+    </g>
+    <g id="sofaArmBelly">
+      <path d="M420 406 Q384 470 478 482" fill="none" stroke="#2A2338" stroke-width="54" stroke-linecap="round"/>
+      <path d="M420 406 Q384 470 478 482" fill="none" stroke="#ff8a3d" stroke-width="42" stroke-linecap="round"/>
+      <circle cx="494" cy="484" r="20" fill="#ffd9b3" stroke="#2A2338" stroke-width="6"/>
+      <path d="M482 488 Q494 496 506 488" fill="none" stroke="#e8b184" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <!-- head -->
+    <rect x="462" y="340" width="38" height="40" rx="15" fill="#ffd0a3" stroke="#2A2338" stroke-width="6"/>
+    <g id="sofaHead">
+      <ellipse cx="412" cy="300" rx="15" ry="20" fill="#ffd0a3" stroke="#2A2338" stroke-width="6"/>
+      <ellipse cx="480" cy="294" rx="68" ry="66" fill="#ffd9b3" stroke="#2A2338" stroke-width="6"/>
+      <circle cx="442" cy="322" r="15" fill="#ff8b7d" opacity=".5"/>
+      <circle cx="528" cy="324" r="13" fill="#ff8b7d" opacity=".5"/>
+      <!-- normal face: watching TV -->
+      <g id="sofaFaceNormal">
+        <ellipse cx="462" cy="292" rx="14" ry="16" fill="#fffdf5" stroke="#2A2338" stroke-width="5"/>
+        <ellipse cx="518" cy="290" rx="13" ry="15" fill="#fffdf5" stroke="#2A2338" stroke-width="5"/>
+        <circle cx="469" cy="294" r="6.5" fill="#2A2338"/><circle cx="525" cy="292" r="6.5" fill="#2A2338"/>
+        <circle cx="471" cy="291" r="2.2" fill="#fff"/><circle cx="527" cy="289" r="2.2" fill="#fff"/>
+        <path d="M446 268 Q462 258 478 266" fill="none" stroke="#2A2338" stroke-width="6" stroke-linecap="round"/>
+        <path d="M504 264 Q520 256 534 266" fill="none" stroke="#2A2338" stroke-width="6" stroke-linecap="round"/>
+        <path d="M488 328 Q504 340 520 326" fill="none" stroke="#2A2338" stroke-width="6" stroke-linecap="round"/>
+      </g>
+      <!-- starving face: scrunched eyes, wobbly mouth, drool, sweat -->
+      <g id="sofaFaceHungry">
+        <path d="M444 284 L461 298 L444 312" fill="none" stroke="#2A2338" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M526 284 L509 298 L526 312" fill="none" stroke="#2A2338" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M440 274 L470 258" fill="none" stroke="#2A2338" stroke-width="6.5" stroke-linecap="round"/>
+        <path d="M510 256 L538 272" fill="none" stroke="#2A2338" stroke-width="6.5" stroke-linecap="round"/>
+        <path d="M480 324 Q490 314 500 324 Q507 332 515 322 Q522 314 532 324 Q536 340 516 347 Q498 353 484 342 Q474 334 480 324 Z" fill="#5e1b28" stroke="#2A2338" stroke-width="5.5" stroke-linejoin="round"/>
+        <path class="hd-drool" d="M508 344 Q502 356 507 365 Q514 356 510 344 Z" fill="#8fdcff" stroke="#2A2338" stroke-width="4" stroke-linejoin="round"/>
+        <path class="hd-drop" d="M414 256 Q406 272 414 278 Q422 272 414 256 Z" fill="#8fdcff" stroke="#2A2338" stroke-width="4"/>
+        <path class="hd-drop d2" d="M542 238 Q534 254 542 260 Q550 254 542 238 Z" fill="#8fdcff" stroke="#2A2338" stroke-width="4"/>
+      </g>
+      <ellipse cx="514" cy="308" rx="10" ry="8" fill="#ffc69a" stroke="#2A2338" stroke-width="5"/>
+      <!-- hair -->
+      <path d="M414 292 Q400 236 446 220 Q480 200 516 218 Q548 228 546 282 Q530 250 500 248 Q472 262 446 254 Q426 262 414 292 Z" fill="#2A2338"/>
+      <path d="M462 214 Q474 190 494 198 Q482 208 484 220 Z" fill="#2A2338"/>
+    </g>
+    <!-- phone hand (appears when he takes it out) -->
+    <g id="sofaPhoneWrap">
+      <path d="M560 420 Q596 414 606 426" fill="none" stroke="#2A2338" stroke-width="50" stroke-linecap="round"/>
+      <path d="M560 420 Q596 414 606 426" fill="none" stroke="#ff8a3d" stroke-width="38" stroke-linecap="round"/>
+      <g transform="translate(614 384) rotate(10)">
+        <rect x="-26" y="-42" width="52" height="84" rx="10" fill="url(#gPhone)" stroke="#2A2338" stroke-width="5"/>
+        <rect x="-19" y="-33" width="38" height="66" rx="4" fill="#fff3d9"/>
+        <rect x="-13" y="-25" width="26" height="20" rx="4" fill="#ffcf6b"/>
+        <rect x="-13" y="2" width="11" height="10" rx="2" fill="#ff9fb5"/>
+        <rect x="2" y="2" width="11" height="10" rx="2" fill="#7fe0c4"/>
+        <circle cx="0" cy="32" r="3" fill="#fff3d9"/>
+      </g>
+      <circle cx="604" cy="428" r="18" fill="#ffd9b3" stroke="#2A2338" stroke-width="6"/>
+    </g>
+  </g>
+</g>
+
+<!-- ============================================================ -->
+<!-- SCENE 2 : DOORWAY                                            -->
+<!-- ============================================================ -->
+<g id="scDoor" class="scene">
+  <rect width="1200" height="750" fill="url(#wallStripe2)"/>
+  <rect y="608" width="1200" height="142" fill="#c97a4b"/>
+  <g stroke="#b0623a" stroke-width="3" opacity=".5" fill="none">
+    <path d="M0 654H1200M0 706H1200M150 608V750M460 608V750M820 608V750M1080 608V750"/>
+  </g>
+  <rect y="594" width="1200" height="18" fill="#fff3d9" stroke="#2A2338" stroke-width="5"/>
+
+  <!-- left wall furniture -->
+  <g id="doorCabinet">
+    <rect x="72" y="420" width="250" height="190" rx="14" fill="#b96a3f" stroke="#2A2338" stroke-width="6"/>
+    <rect x="90" y="440" width="102" height="140" rx="8" fill="#a55a33" stroke="#2A2338" stroke-width="5"/>
+    <rect x="202" y="440" width="102" height="140" rx="8" fill="#a55a33" stroke="#2A2338" stroke-width="5"/>
+    <circle cx="172" cy="512" r="7" fill="#ffd23f" stroke="#2A2338" stroke-width="4"/>
+    <circle cx="222" cy="512" r="7" fill="#ffd23f" stroke="#2A2338" stroke-width="4"/>
+    <!-- plant on cabinet -->
+    <path d="M148 420 H196 L188 372 H156 Z" fill="#e8554b" stroke="#2A2338" stroke-width="5" stroke-linejoin="round"/>
+    <g fill="#57b96c" stroke="#2A2338" stroke-width="5" stroke-linejoin="round">
+      <path d="M172 374 Q140 350 136 318 Q166 326 174 360 Z"/>
+      <path d="M172 374 Q178 330 206 312 Q204 346 178 372 Z"/>
+      <path d="M172 372 Q164 332 160 300 Q186 316 178 360 Z"/>
+    </g>
+    <!-- framed picture -->
+    <rect x="96" y="126" width="206" height="190" rx="8" fill="#8a5a3a" stroke="#2A2338" stroke-width="6"/>
+    <rect x="114" y="144" width="170" height="154" rx="4" fill="#fff3d9" stroke="#2A2338" stroke-width="4"/>
+    <g transform="translate(199 226)">
+      <path d="M-42 20 Q-42 14 -30 14 H30 Q42 14 42 20 Q42 28 28 28 H-28 Q-42 28 -42 20 Z" fill="#e8a04c" stroke="#2A2338" stroke-width="4"/>
+      <rect x="-46" y="0" width="92" height="18" rx="8" fill="#7a3b22" stroke="#2A2338" stroke-width="4"/>
+      <path d="M-44 -2 Q-46 -32 -22 -36 Q0 -50 24 -36 Q46 -30 44 -2 Z" fill="#edaa55" stroke="#2A2338" stroke-width="4"/>
+      <ellipse cx="-16" cy="-22" rx="5" ry="3" fill="#fff3d9"/><ellipse cx="8" cy="-28" rx="5" ry="3" fill="#fff3d9"/><ellipse cx="24" cy="-16" rx="5" ry="3" fill="#fff3d9"/>
+    </g>
+    <text x="199" y="124" text-anchor="middle" class="comic" font-size="20" fill="#7a4a2a" dy="-6">干饭人</text>
+  </g>
+
+  <!-- hooks on right wall -->
+  <g id="doorHooks">
+    <rect x="900" y="150" width="220" height="20" rx="10" fill="#8a5a3a" stroke="#2A2338" stroke-width="5"/>
+    <path d="M936 170 V196 Q940 210 956 204" fill="none" stroke="#2A2338" stroke-width="6" stroke-linecap="round"/>
+    <path d="M958 180 Q1010 186 1016 232 L1026 380 Q996 396 968 382 L956 246 Q950 206 930 188 Z" fill="#5a86d8" stroke="#2A2338" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M976 236 L986 366" stroke="#3f66b0" stroke-width="5" stroke-linecap="round"/>
+    <path d="M1064 170 V196 Q1060 210 1078 204" fill="none" stroke="#2A2338" stroke-width="6" stroke-linecap="round"/>
+    <g transform="translate(1076 288) rotate(6)">
+      <rect x="-38" y="-52" width="76" height="106" rx="12" fill="#ffd23f" stroke="#2A2338" stroke-width="6"/>
+      <path d="M-38 -18 H38" stroke="#2A2338" stroke-width="5"/>
+      <rect x="-14" y="-66" width="28" height="20" rx="8" fill="none" stroke="#2A2338" stroke-width="5"/>
+      <circle cx="0" cy="14" r="16" fill="#fff3d9" stroke="#2A2338" stroke-width="4"/>
+    </g>
+    <!-- wall clock -->
+    <circle cx="1060" cy="64" r="8" fill="#2A2338"/>
+  </g>
+
+  <!-- door frame + opening -->
+  <g id="doorFrame">
+    <rect x="392" y="48" width="416" height="576" rx="10" fill="#b96a3f" stroke="#2A2338" stroke-width="6"/>
+    <rect x="424" y="80" width="352" height="544" fill="#ffd9a0" stroke="#2A2338" stroke-width="6"/>
+  </g>
+
+  <!-- corridor + courier behind the door leaf -->
+  <g clip-path="url(#doorwayClip)">
+    <rect x="424" y="80" width="352" height="544" fill="#ffd9a0"/>
+    <rect x="424" y="80" width="352" height="60" fill="#f3c07c"/>
+    <path d="M424 140 H776" stroke="#c58c4e" stroke-width="5"/>
+    <!-- far corridor door -->
+    <rect x="446" y="196" width="86" height="150" rx="6" fill="#c98a52" stroke="#2A2338" stroke-width="5" opacity=".55"/>
+    <circle cx="518" cy="274" r="5" fill="#ffd23f" opacity=".8"/>
+    <rect x="424" y="560" width="352" height="64" fill="#b97850"/>
+    <path d="M424 588 H776" stroke="#96593a" stroke-width="4" opacity=".6"/>
+    <!-- courier: blue knight with a helmet -->
+    <g id="courier">
+      <!-- legs -->
+      <rect x="568" y="470" width="30" height="96" rx="12" fill="#2f3d6a" stroke="#2A2338" stroke-width="5"/>
+      <rect x="604" y="470" width="30" height="96" rx="12" fill="#2f3d6a" stroke="#2A2338" stroke-width="5"/>
+      <path d="M556 566 H604 Q610 580 594 586 H558 Q546 580 556 566 Z" fill="#ffd23f" stroke="#2A2338" stroke-width="5"/>
+      <path d="M600 566 H648 Q654 580 638 586 H602 Q590 580 600 566 Z" fill="#ffd23f" stroke="#2A2338" stroke-width="5"/>
+      <!-- blue jacket -->
+      <path d="M544 478 Q538 344 600 326 Q664 344 658 478 Z" fill="#2E6BDC" stroke="#2A2338" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M554 356 Q600 376 648 356" fill="none" stroke="#ffd23f" stroke-width="8" stroke-linecap="round"/>
+      <path d="M600 376 V476" stroke="#1f4fa8" stroke-width="5" stroke-linecap="round"/>
+      <path d="M560 400 Q572 394 584 400" fill="none" stroke="#7fb2ff" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+      <!-- left arm thumbs-up -->
+      <path d="M552 356 Q520 382 528 424" fill="none" stroke="#2A2338" stroke-width="42" stroke-linecap="round"/>
+      <path d="M552 356 Q520 382 528 424" fill="none" stroke="#2E6BDC" stroke-width="32" stroke-linecap="round"/>
+      <circle cx="530" cy="436" r="17" fill="#ffd9b3" stroke="#2A2338" stroke-width="5"/>
+      <path d="M524 428 Q520 410 532 408 Q540 410 538 424" fill="#ffd9b3" stroke="#2A2338" stroke-width="5" stroke-linejoin="round"/>
+      <!-- head with blue helmet -->
+      <g id="courierHead">
+        <rect x="544" y="250" width="19" height="38" rx="9" fill="#2E6BDC" stroke="#2A2338" stroke-width="5"/>
+        <rect x="637" y="250" width="19" height="38" rx="9" fill="#2E6BDC" stroke="#2A2338" stroke-width="5"/>
+        <ellipse cx="600" cy="272" rx="46" ry="45" fill="#ffd9b3" stroke="#2A2338" stroke-width="6"/>
+        <path d="M552 262 Q546 202 600 196 Q654 202 648 262 Z" fill="#2E6BDC" stroke="#2A2338" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M566 210 Q600 198 634 210" fill="none" stroke="#fffdf5" stroke-width="7" stroke-linecap="round"/>
+        <g transform="translate(600 234)">
+          <circle r="12" fill="#ffd23f" stroke="#2A2338" stroke-width="4"/>
+          <path d="M-6 4 V-2 Q-6 -7 -2.5 -7 Q0 -7 0 -2 Q0 -7 2.5 -7 Q6 -7 6 -2 V4" fill="none" stroke="#E8433F" stroke-width="3.2" stroke-linecap="round"/>
+        </g>
+        <path d="M546 258 Q600 240 654 258 L654 270 Q600 254 546 270 Z" fill="#1f4fa8" stroke="#2A2338" stroke-width="5" stroke-linejoin="round"/>
+        <circle cx="581" cy="282" r="4.5" fill="#2A2338"/><circle cx="619" cy="282" r="4.5" fill="#2A2338"/>
+        <circle cx="569" cy="294" r="8" fill="#ff8b7d" opacity=".6"/><circle cx="631" cy="294" r="8" fill="#ff8b7d" opacity=".6"/>
+        <path d="M584 298 Q600 314 616 298" fill="none" stroke="#2A2338" stroke-width="6" stroke-linecap="round"/>
+      </g>
+      <!-- right arm reaching out with the bag -->
+      <path d="M646 360 Q676 402 668 432" fill="none" stroke="#2A2338" stroke-width="42" stroke-linecap="round"/>
+      <path d="M646 360 Q676 402 668 432" fill="none" stroke="#2E6BDC" stroke-width="32" stroke-linecap="round"/>
+      <circle cx="666" cy="446" r="17" fill="#ffd9b3" stroke="#2A2338" stroke-width="5"/>
+    </g>
+  </g>
+
+  <!-- door leaf -->
+  <g id="doorLeaf">
+    <rect x="424" y="80" width="352" height="544" fill="#c87244" stroke="#2A2338" stroke-width="6"/>
+    <rect x="452" y="108" width="296" height="196" rx="12" fill="#b8623a" stroke="#2A2338" stroke-width="5"/>
+    <rect x="452" y="420" width="296" height="176" rx="12" fill="#b8623a" stroke="#2A2338" stroke-width="5"/>
+    <rect x="472" y="128" width="256" height="156" rx="8" fill="none" stroke="#e09a6a" stroke-width="4" opacity=".7"/>
+    <circle cx="600" cy="186" r="11" fill="#2A2338"/><circle cx="600" cy="186" r="5" fill="#7fe0c4"/>
+    <!-- sticker -->
+    <g transform="translate(600 330)">
+      <rect x="-50" y="-50" width="100" height="100" rx="14" fill="#fff3d9" stroke="#2A2338" stroke-width="5" transform="rotate(-5)"/>
+      <g transform="translate(0 2) scale(.62)">
+        <path d="M-38 24 Q-38 16 -26 16 H26 Q38 16 38 24 Q38 34 24 34 H-24 Q-38 34 -38 24 Z" fill="#e8a04c" stroke="#2A2338" stroke-width="6"/>
+        <rect x="-43" y="0" width="86" height="18" rx="8" fill="#7a3b22" stroke="#2A2338" stroke-width="6"/>
+        <path d="M-41 -4 Q-44 -36 -18 -42 Q0 -56 22 -42 Q44 -36 41 -4 Z" fill="#edaa55" stroke="#2A2338" stroke-width="6"/>
+        <ellipse cx="-14" cy="-26" rx="6" ry="3.5" fill="#fff3d9"/><ellipse cx="10" cy="-32" rx="6" ry="3.5" fill="#fff3d9"/>
+      </g>
+    </g>
+    <circle cx="740" cy="386" r="14" fill="#ffd23f" stroke="#2A2338" stroke-width="5"/>
+    <circle cx="736" cy="382" r="4" fill="#fff7c2"/>
+  </g>
+
+  <!-- doorbell panel -->
+  <g id="doorBell">
+    <rect x="802" y="286" width="56" height="86" rx="12" fill="#fff3d9" stroke="#2A2338" stroke-width="5"/>
+    <circle id="bellBtn" cx="830" cy="314" r="15" fill="#ffd23f" stroke="#2A2338" stroke-width="5"/>
+    <path d="M822 358 H838" stroke="#2A2338" stroke-width="5" stroke-linecap="round"/>
+    <g id="bellRings" fill="none" stroke="#E8433F" stroke-width="5" stroke-linecap="round">
+      <path d="M852 300 Q860 314 852 328"/><path d="M862 292 Q874 314 862 336"/>
+    </g>
+  </g>
+
+  <!-- doormat -->
+  <g id="doormat">
+    <rect x="448" y="640" width="326" height="66" rx="14" fill="#b6543f" stroke="#2A2338" stroke-width="6"/>
+    <rect x="464" y="652" width="294" height="42" rx="8" fill="none" stroke="#ffd9a8" stroke-width="4" stroke-dasharray="14 10"/>
+    <text x="611" y="684" text-anchor="middle" class="comic" font-size="27" fill="#ffe9c4">干饭专用</text>
+  </g>
+
+  <!-- the takeaway bag (above door)
+       positioned in stage coords so it can fly to the viewer -->
+  <g id="bagOffer">
+    <circle class="bag-ring" cx="0" cy="-4" r="92" fill="none" stroke="#ffd23f" stroke-width="6" stroke-dasharray="16 12" stroke-linecap="round"/>
+    <g id="bagArt" transform="rotate(7)">
+      <path d="M-46 -56 H46 L42 48 Q41 56 32 56 H-32 Q-41 56 -42 48 Z" fill="#eab55f" stroke="#2A2338" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M-46 -56 L-36 -72 H36 L46 -56" fill="#f3c778" stroke="#2A2338" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M-22 -70 Q-22 -92 0 -92 Q22 -92 22 -70" fill="none" stroke="#2A2338" stroke-width="6" stroke-linecap="round"/>
+      <rect x="-46" y="-18" width="92" height="12" fill="#d99a45" stroke="#2A2338" stroke-width="4"/>
+      <g transform="translate(0 16)">
+        <circle r="30" fill="#e8433f" stroke="#2A2338" stroke-width="4"/>
+        <path d="M-19 14 V-6 Q-19 -20 -9.5 -20 Q-3 -20 0 -10 Q3 -20 9.5 -20 Q19 -20 19 -6 V14" fill="none" stroke="#ffd23f" stroke-width="7" stroke-linecap="round"/>
+      </g>
+    </g>
+    <rect class="bag-hit" x="-86" y="-96" width="172" height="176" fill="transparent"/>
+  </g>
+</g>
+
+<!-- ============================================================ -->
+<!-- SCENE 3 : DINING TABLE                                       -->
+<!-- ============================================================ -->
+<g id="scTable" class="scene">
+  <rect width="1200" height="750" fill="url(#wallStripe2)"/>
+
+  <!-- window -->
+  <g id="tWindow">
+    <rect x="930" y="52" width="206" height="242" rx="10" fill="#8a5a3a" stroke="#2A2338" stroke-width="6"/>
+    <rect x="946" y="68" width="174" height="198" rx="4" fill="url(#gSky)" stroke="#2A2338" stroke-width="5"/>
+    <circle cx="1084" cy="112" r="22" fill="#fff1b8"/>
+    <circle cx="1072" cy="105" r="19" fill="#2b3d79"/>
+    <g fill="#ffe9a8"><circle cx="976" cy="102" r="3"/><circle cx="1012" cy="140" r="2.5"/><circle cx="988" cy="190" r="2.5"/><circle cx="1096" cy="164" r="3"/></g>
+    <g fill="#1a2650"><rect x="954" y="210" width="30" height="56"/><rect x="990" y="192" width="36" height="74"/><rect x="1032" y="220" width="28" height="46"/><rect x="1064" y="204" width="40" height="62"/></g>
+    <g fill="#ffd76a"><rect x="964" y="224" width="6" height="8"/><rect x="1000" y="208" width="6" height="8"/><rect x="1014" y="230" width="6" height="8"/><rect x="1074" y="220" width="6" height="8"/><rect x="1090" y="238" width="6" height="8"/></g>
+    <path d="M1033 68 V266M946 168 H1120" stroke="#8a5a3a" stroke-width="7"/>
+    <rect x="946" y="68" width="174" height="198" rx="4" fill="none" stroke="#2A2338" stroke-width="5"/>
+    <path d="M910 44 Q952 52 954 88 L958 304 Q928 294 912 308 Z" fill="#e8554b" stroke="#2A2338" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M1150 44 Q1110 52 1108 88 L1104 304 Q1134 294 1150 308 Z" fill="#e8554b" stroke="#2A2338" stroke-width="6" stroke-linejoin="round"/>
+    <rect x="902" y="32" width="252" height="18" rx="9" fill="#b96a3f" stroke="#2A2338" stroke-width="5"/>
+  </g>
+
+  <!-- framed picture (left wall) -->
+  <g id="tFrame" transform="rotate(-2 204 168)">
+    <rect x="114" y="96" width="180" height="144" rx="8" fill="#8a5a3a" stroke="#2A2338" stroke-width="6"/>
+    <rect x="130" y="112" width="148" height="112" rx="4" fill="#fff3d9" stroke="#2A2338" stroke-width="4"/>
+    <text x="204" y="158" text-anchor="middle" class="comic" font-size="30" fill="#E8433F">干饭王</text>
+    <g transform="translate(204 190)">
+      <path d="M0 -14 l4.5 10 10 1.5 -7.5 7 2 10.5 -9 -5.5 -9 5.5 2 -10.5 -7.5 -7 10 -1.5 z" fill="#ffd23f" stroke="#2A2338" stroke-width="3.5" stroke-linejoin="round"/>
+    </g>
+    <path d="M204 80 V96" stroke="#2A2338" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="204" cy="76" r="5" fill="#2A2338"/>
+  </g>
+
+  <!-- pendant lamp -->
+  <g id="tLamp">
+    <path d="M800 0 V92" stroke="#2A2338" stroke-width="6"/>
+    <path d="M732 150 Q738 102 800 92 Q862 102 868 150 Z" fill="#ffd23f" stroke="#2A2338" stroke-width="6" stroke-linejoin="round"/>
+    <ellipse cx="800" cy="150" rx="44" ry="12" fill="#fff7c2" stroke="#2A2338" stroke-width="6"/>
+    <ellipse cx="800" cy="152" rx="28" ry="9" fill="#fffbe6"/>
+  </g>
+  <ellipse cx="720" cy="430" rx="400" ry="240" fill="url(#gLamp)" opacity=".4"/>
+
+  <!-- chair behind the guy -->
+  <g id="tChair">
+    <rect x="448" y="310" width="304" height="200" rx="46" fill="#4fa391" stroke="#2A2338" stroke-width="6"/>
+    <path d="M494 350 Q600 326 706 350" fill="none" stroke="#3c8477" stroke-width="6" stroke-linecap="round" opacity=".7"/>
+  </g>
+
+  <!-- the eater (front view, centred) -->
+  <g id="tGuy">
+    <!-- neck + torso -->
+    <rect x="574" y="310" width="52" height="48" rx="20" fill="#ffd0a3" stroke="#2A2338" stroke-width="6"/>
+    <path d="M498 520 Q496 390 548 348 Q600 318 652 348 Q704 380 706 520 Z" fill="#ff8a3d" stroke="#2A2338" stroke-width="6" stroke-linejoin="round"/>
+    <ellipse cx="600" cy="350" rx="74" ry="24" fill="#e8742c" stroke="#2A2338" stroke-width="6"/>
+    <path d="M604 372 V516" fill="none" stroke="#c95f1f" stroke-width="5" stroke-dasharray="10 10" stroke-linecap="round"/>
+    <path d="M582 362 Q574 392 580 412M622 362 Q630 392 624 412" fill="none" stroke="#fff3d9" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="580" cy="416" r="6" fill="#fff3d9" stroke="#2A2338" stroke-width="3.5"/>
+    <circle cx="624" cy="416" r="6" fill="#fff3d9" stroke="#2A2338" stroke-width="3.5"/>
+
+    <!-- head -->
+    <g id="tHead">
+      <ellipse cx="514" cy="254" rx="17" ry="23" fill="#ffd0a3" stroke="#2A2338" stroke-width="6"/>
+      <ellipse cx="686" cy="254" rx="17" ry="23" fill="#ffd0a3" stroke="#2A2338" stroke-width="6"/>
+      <ellipse cx="600" cy="246" rx="82" ry="77" fill="#ffd9b3" stroke="#2A2338" stroke-width="6"/>
+      <circle cx="548" cy="286" r="17" fill="#ff7f6e" opacity=".42"/>
+      <circle cx="652" cy="286" r="17" fill="#ff7f6e" opacity=".42"/>
+      <!-- face red overlay (opacity driven by heat) -->
+      <ellipse id="faceRed" cx="600" cy="250" rx="76" ry="71" fill="#ff2a1f" opacity="0"/>
+      <!-- eyes -->
+      <g class="t-eyes-open">
+        <ellipse cx="566" cy="240" rx="16" ry="18" fill="#fffdf5" stroke="#2A2338" stroke-width="5"/>
+        <ellipse cx="634" cy="240" rx="16" ry="18" fill="#fffdf5" stroke="#2A2338" stroke-width="5"/>
+        <circle cx="568" cy="247" r="7" fill="#2A2338"/><circle cx="632" cy="247" r="7" fill="#2A2338"/>
+        <circle cx="570" cy="244" r="2.5" fill="#fff"/><circle cx="634" cy="244" r="2.5" fill="#fff"/>
+      </g>
+      <g class="t-eyes-happy" fill="none" stroke="#2A2338" stroke-width="6.5" stroke-linecap="round">
+        <path d="M548 244 Q566 226 584 244"/>
+        <path d="M616 244 Q634 226 652 244"/>
+      </g>
+      <!-- brows -->
+      <g id="tBrows" fill="none" stroke="#2A2338" stroke-width="6.5" stroke-linecap="round">
+        <path d="M546 212 Q566 202 586 210"/>
+        <path d="M614 210 Q634 202 654 212"/>
+      </g>
+      <!-- nose -->
+      <ellipse cx="600" cy="268" rx="11" ry="9" fill="#ffc69a" stroke="#2A2338" stroke-width="5"/>
+      <!-- mouths -->
+      <g id="tMouths">
+        <path class="m m-smile" d="M576 300 Q600 322 626 298" fill="none" stroke="#2A2338" stroke-width="6.5" stroke-linecap="round"/>
+        <path class="m m-chew" d="M580 304 Q600 314 622 302" fill="none" stroke="#2A2338" stroke-width="6.5" stroke-linecap="round"/>
+        <g class="m m-yum">
+          <path d="M572 294 Q600 342 632 292 Q602 312 572 294 Z" fill="#6b2230" stroke="#2A2338" stroke-width="5.5" stroke-linejoin="round"/>
+          <path d="M586 312 Q602 326 618 308" fill="none" stroke="#ff8b95" stroke-width="7" stroke-linecap="round"/>
+        </g>
+        <ellipse class="m m-open" cx="600" cy="302" rx="24" ry="22" fill="#5e1b28" stroke="#2A2338" stroke-width="5.5"/>
+        <ellipse class="m m-o" cx="600" cy="300" rx="13" ry="16" fill="#5e1b28" stroke="#2A2338" stroke-width="5.5"/>
+        <g class="m m-sip">
+          <ellipse cx="600" cy="301" rx="8.5" ry="7" fill="#7a2530" stroke="#2A2338" stroke-width="5"/>
+          <path d="M590 301 Q582 296 583 304" fill="none" stroke="#2A2338" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M610 301 Q618 296 617 304" fill="none" stroke="#2A2338" stroke-width="4.5" stroke-linecap="round"/>
+        </g>
+        <ellipse class="m m-burp" cx="602" cy="300" rx="20" ry="25" fill="#5e1b28" stroke="#2A2338" stroke-width="5.5"/>
+      </g>
+      <!-- hair -->
+      <path d="M518 242 Q504 172 574 158 Q600 148 626 158 Q696 172 682 242 Q668 206 634 198 Q600 214 566 198 Q532 206 518 242 Z" fill="#2A2338"/>
+      <path d="M580 160 Q588 130 612 136 Q602 148 604 162 Z" fill="#2A2338"/>
+    </g>
+  </g>
+
+  <!-- table -->
+  <g id="tTable">
+    <path d="M96 492 Q96 462 130 462 H1168 Q1194 462 1194 490 L1186 704 Q1186 726 1162 726 H136 Q104 726 102 704 Z" fill="url(#gTable)" stroke="#2A2338" stroke-width="6"/>
+    <path d="M138 486 H1158" stroke="#ffd9a8" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+    <g fill="none" stroke="#c8843f" stroke-width="4" stroke-linecap="round" opacity=".4">
+      <path d="M130 600 Q200 588 260 598"/><path d="M900 510 Q980 500 1060 510"/><path d="M920 690 Q1010 680 1100 690"/>
+      <path d="M116 686 Q180 676 240 688"/>
+    </g>
+    <path d="M104 700 H1184 V708 Q1184 742 1150 742 H136 Q104 742 104 708 Z" fill="#b96a3f" stroke="#2A2338" stroke-width="6" stroke-linejoin="round"/>
+  </g>
+
+  <!-- sweat + fire FX -->
+  <g id="tSweat" fill="#8fdcff" stroke="#2A2338" stroke-width="4.5">
+    <path d="M532 170 Q522 190 532 198 Q542 190 532 170 Z"/>
+    <path d="M672 150 Q662 170 672 178 Q682 170 672 150 Z"/>
+  </g>
+  <circle id="tFireGlow" cx="600" cy="215" r="200" fill="url(#gFireGlow)" opacity="0"/>
+  <g id="tFire">
+    <g class="flame f3"><use href="#flameShape" transform="translate(652 190) rotate(16) scale(1.05)"/></g>
+    <g class="flame f2"><use href="#flameShape" transform="translate(548 190) rotate(-16) scale(1.05)"/></g>
+    <g class="flame f1"><use href="#flameShape" transform="translate(600 180) scale(1.55)"/></g>
+  </g>
+
+  <!-- food, arms and the held item -->
+  <g id="foodFx"></g>
+  <g id="foodLayer"></g>
+  <g id="armLayer">
+    <path id="armLOutline" fill="none" stroke="#2A2338" stroke-width="52" stroke-linecap="round"/>
+    <path id="armLSleeve" fill="none" stroke="#ff8a3d" stroke-width="40" stroke-linecap="round"/>
+    <path id="armROutline" fill="none" stroke="#2A2338" stroke-width="52" stroke-linecap="round"/>
+    <path id="armRSleeve" fill="none" stroke="#ff8a3d" stroke-width="40" stroke-linecap="round"/>
+    <g id="handL" class="hand"><use href="#handShape"/></g>
+    <g id="handR" class="hand"><use href="#handShape"/></g>
+  </g>
+  <g id="heldLayer"></g>
+</g>
+</svg>
