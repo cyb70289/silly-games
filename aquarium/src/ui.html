@@ -1,0 +1,204 @@
+<div id="hud">
+  <div id="brand">欢乐水族馆</div>
+  <div id="stepBar">
+    <div id="stepPill"><span id="stepNo">第 1 步 / 6</span><span id="stepName">倒底砂</span></div>
+    <div id="stepTip">把底砂袋拖到鱼缸里，按住倒砂</div>
+  </div>
+  <button id="muteBtn" title="开/关声音 (M)" aria-label="开关声音">
+    <svg viewBox="0 0 32 32">
+      <path d="M4 12H9L17 6V26L9 20H4Z" fill="#FFF3B8" stroke="#2A2338" stroke-width="3" stroke-linejoin="round"/>
+      <path class="waves" fill="none" stroke="#2A2338" stroke-width="3" stroke-linecap="round" d="M21 11Q25 16 21 21M25 8Q32 16 25 24"/>
+      <path class="slash" d="M21 12L29 21M29 12L21 21" fill="none" stroke="#E8433F" stroke-width="3.8" stroke-linecap="round"/>
+    </svg>
+  </button>
+</div>
+
+<aside id="checklist" aria-hidden="true">
+  <div class="cl-title">装修步骤</div>
+  <ol id="clList">
+    <li data-step="1"><span class="cl-num">1</span><span class="cl-label">倒底砂</span><span class="cl-mark">✓</span></li>
+    <li data-step="2"><span class="cl-num">2</span><span class="cl-label">摆木头石头</span><span class="cl-mark">✓</span></li>
+    <li data-step="3"><span class="cl-num">3</span><span class="cl-label">种水草</span><span class="cl-mark">✓</span></li>
+    <li data-step="4"><span class="cl-num">4</span><span class="cl-label">倒水</span><span class="cl-mark">✓</span></li>
+    <li data-step="5"><span class="cl-num">5</span><span class="cl-label">放鱼</span><span class="cl-mark">✓</span></li>
+    <li data-step="6"><span class="cl-num">6</span><span class="cl-label">喂鱼粮</span><span class="cl-mark">✓</span></li>
+  </ol>
+</aside>
+
+<div id="toast"></div>
+
+<svg id="stage" viewBox="0 0 1200 750" aria-hidden="true">
+  <defs>
+    <linearGradient id="gWall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF5DF"/><stop offset="1" stop-color="#FFE4B9"/>
+    </linearGradient>
+    <linearGradient id="gTableTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E0AA6E"/><stop offset="1" stop-color="#CD9255"/>
+    </linearGradient>
+    <linearGradient id="gTableFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#B97B45"/><stop offset="1" stop-color="#8E5A2D"/>
+    </linearGradient>
+    <linearGradient id="gTankBack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E8FBF8"/><stop offset=".55" stop-color="#C9EFF2"/><stop offset="1" stop-color="#A7DDE8"/>
+    </linearGradient>
+    <linearGradient id="gTankFloor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4FA9BE"/><stop offset="1" stop-color="#2E7D96"/>
+    </linearGradient>
+    <linearGradient id="gWater" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9EEAF6"/><stop offset=".45" stop-color="#49BAD9"/><stop offset="1" stop-color="#2C8DB7"/>
+    </linearGradient>
+    <linearGradient id="gWood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C08A57"/><stop offset="1" stop-color="#8F5E37"/>
+    </linearGradient>
+    <linearGradient id="gStone0" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D3DBE3"/><stop offset="1" stop-color="#8E9BA9"/>
+    </linearGradient>
+    <linearGradient id="gStone1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E2D3BE"/><stop offset="1" stop-color="#A08668"/>
+    </linearGradient>
+    <linearGradient id="gStone2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C9DDD8"/><stop offset="1" stop-color="#7E9E96"/>
+    </linearGradient>
+    <linearGradient id="gStone3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#DAD0E6"/><stop offset="1" stop-color="#9182A8"/>
+    </linearGradient>
+    <linearGradient id="gRim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F7FFFE"/><stop offset="1" stop-color="#CDE9E7"/>
+    </linearGradient>
+
+    <pattern id="pWallDots" width="46" height="46" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="3.4" fill="#FFD9A0" opacity=".65"/>
+      <circle cx="35" cy="34" r="2.6" fill="#FFD9A0" opacity=".55"/>
+    </pattern>
+
+    <pattern id="pSand" width="56" height="56" patternUnits="userSpaceOnUse">
+      <rect width="56" height="56" fill="#D5A972"/>
+      <ellipse cx="8" cy="9" rx="5.2" ry="3.8" fill="#B88955"/>
+      <ellipse cx="27" cy="6" rx="3.4" ry="4.4" fill="#EBC994"/>
+      <ellipse cx="44" cy="12" rx="5.4" ry="3.9" fill="#9E7447"/>
+      <ellipse cx="16" cy="24" rx="4.6" ry="3.5" fill="#E4B981"/>
+      <ellipse cx="36" cy="22" rx="3.3" ry="4.3" fill="#B38250"/>
+      <ellipse cx="52" cy="28" rx="4" ry="3.1" fill="#C99A63"/>
+      <ellipse cx="6" cy="38" rx="4.2" ry="3.2" fill="#EBC994"/>
+      <ellipse cx="24" cy="42" rx="5.2" ry="4.3" fill="#A87B4C"/>
+      <ellipse cx="44" cy="44" rx="4.1" ry="3.4" fill="#E4B981"/>
+      <ellipse cx="14" cy="52" rx="3.4" ry="2.7" fill="#B38250"/>
+      <ellipse cx="34" cy="53" rx="4.6" ry="3.1" fill="#D3A36D"/>
+      <ellipse cx="54" cy="52" rx="3.1" ry="2.5" fill="#9E7447"/>
+    </pattern>
+
+    <pattern id="pSandFront" width="50" height="50" patternUnits="userSpaceOnUse">
+      <rect width="50" height="50" fill="#AE7F4E"/>
+      <ellipse cx="9" cy="10" rx="5" ry="3.7" fill="#8C6338"/>
+      <ellipse cx="28" cy="7" rx="3.4" ry="4.2" fill="#C99A63"/>
+      <ellipse cx="42" cy="16" rx="4.6" ry="3.5" fill="#986C3E"/>
+      <ellipse cx="18" cy="28" rx="4.4" ry="3.4" fill="#D2A46E"/>
+      <ellipse cx="38" cy="34" rx="4.8" ry="3.8" fill="#8C6338"/>
+      <ellipse cx="8" cy="44" rx="4.2" ry="3.2" fill="#C99A63"/>
+      <ellipse cx="28" cy="47" rx="4" ry="3" fill="#986C3E"/>
+    </pattern>
+
+    <clipPath id="clipInner"><rect x="300" y="146" width="560" height="446" rx="8"/></clipPath>
+
+    <radialGradient id="gSun" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#FFF6A8"/><stop offset="1" stop-color="#FFD23F"/>
+    </radialGradient>
+  </defs>
+
+  <!-- ================= ROOM ================= -->
+  <g id="room">
+    <rect width="1200" height="750" fill="url(#gWall)"/>
+    <rect width="1200" height="600" fill="url(#pWallDots)"/>
+    <g opacity=".9">
+      <circle cx="1152" cy="62" r="0" fill="none"/>
+    </g>
+  </g>
+
+  <!-- ================= TABLE ================= -->
+  <g id="table">
+    <ellipse cx="580" cy="606" rx="330" ry="16" fill="#7A4E28" opacity=".28"/>
+    <rect x="0" y="596" width="1200" height="38" fill="url(#gTableTop)"/>
+    <rect x="0" y="634" width="1200" height="116" fill="url(#gTableFront)"/>
+    <path d="M0 600 H1200" stroke="#F2C68C" stroke-width="4" opacity=".8"/>
+    <path d="M0 634 H1200" stroke="#2A2338" stroke-width="5"/>
+    <path d="M0 700 H1200" stroke="#7C4C24" stroke-width="2.5" opacity=".5"/>
+    <path d="M120 668 Q 260 656 380 670 M760 686 Q 900 672 1060 684 M430 718 Q 560 706 690 720" fill="none" stroke="#6E4320" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+
+    <!-- cozy props on the table (left of the tank) -->
+    <g transform="translate(96 596)">
+      <path d="M-34 0 Q -40 -48 -24 -92 L -10 -96 Q -22 -50 -16 0 Z" fill="#63B85A" stroke="#2A2338" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M-6 0 Q 2 -56 30 -82 L 42 -74 Q 18 -46 14 0 Z" fill="#7ED26B" stroke="#2A2338" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M-52 0 L -42 -26 H 42 L 52 0 Z" fill="#E7704C" stroke="#2A2338" stroke-width="4" stroke-linejoin="round"/>
+      <rect x="-52" y="-8" width="104" height="14" rx="4" fill="#C9563A" stroke="#2A2338" stroke-width="4"/>
+    </g>
+    <g transform="translate(208 596)">
+      <path d="M-26 -34 H 20 V 0 H -26 Z" fill="#FFFDF5" stroke="#2A2338" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M20 -28 Q 40 -26 36 -12 Q 34 -2 20 -4" fill="none" stroke="#2A2338" stroke-width="4" stroke-linecap="round"/>
+      <path d="M-12 -46 Q -8 -54 -12 -62 M 2 -46 Q 6 -54 2 -62" fill="none" stroke="#B9AFA2" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- ================= TANK ================= -->
+  <g id="tank">
+    <rect x="282" y="128" width="596" height="470" rx="18" fill="url(#gTankBack)" stroke="#2A2338" stroke-width="6"/>
+    <g clip-path="url(#clipInner)">
+      <rect x="300" y="146" width="560" height="446" fill="url(#gTankBack)"/>
+      <!-- empty tank bottom -->
+      <path d="M300 498 H860 V586 H300 Z" fill="url(#gTankFloor)" opacity=".8"/>
+      <path d="M300 498 H860" stroke="#8ED6E2" stroke-width="3" opacity=".7"/>
+
+      <g id="sandGroup" style="display:none">
+        <path id="sandFront" fill="url(#pSandFront)"/>
+        <path id="sandTop" fill="url(#pSand)"/>
+        <path id="sandEdge" fill="none" stroke="#8A6238" stroke-width="3" opacity=".55"/>
+        <path id="sandRidge" fill="none" stroke="#F0D3A0" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+      </g>
+
+      <g id="propsLayer"></g>
+      <g id="plantLayer"></g>
+
+      <g id="waterGroup" style="display:none">
+        <rect id="waterBody" x="300" y="564" width="560" height="28" fill="url(#gWater)" opacity=".46"/>
+        <path id="waterSurface" fill="none" stroke="#F2FEFF" stroke-width="4.5" stroke-linecap="round" opacity=".9"/>
+        <path id="waterSurface2" fill="none" stroke="#BDF3FF" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+      </g>
+
+      <g id="fishLayer"></g>
+      <g id="pelletLayer"></g>
+      <g id="bubbleLayer"></g>
+      <g id="fxLayer"></g>
+
+      <!-- glass shine -->
+      <g pointer-events="none">
+        <path d="M318 160 L382 160 L322 300 L318 300 Z" fill="#FFFFFF" opacity=".22"/>
+        <path d="M398 160 L424 160 L364 300 L338 300 Z" fill="#FFFFFF" opacity=".14"/>
+        <path d="M842 320 L856 320 L856 520 L842 520 Z" fill="#FFFFFF" opacity=".12"/>
+      </g>
+    </g>
+    <!-- rim & outline on top -->
+    <rect x="272" y="120" width="616" height="20" rx="8" fill="url(#gRim)" stroke="#2A2338" stroke-width="6"/>
+    <rect x="282" y="128" width="596" height="470" rx="18" fill="none" stroke="#2A2338" stroke-width="6"/>
+    <path d="M296 150 Q 300 600 330 592" fill="none" stroke="#FFFFFF" stroke-width="4" opacity=".35"/>
+  </g>
+
+  <!-- ================= TRAY ================= -->
+  <g id="trayPanel">
+    <rect x="908" y="126" width="270" height="480" rx="26" fill="#2A2338" opacity=".28"/>
+    <rect x="908" y="120" width="270" height="480" rx="26" fill="#FFFDF5" stroke="#2A2338" stroke-width="5"/>
+    <text id="trayTitle" x="1043" y="164" text-anchor="middle" fill="#2A2338" font-family="ZCOOL KuaiLe" font-size="27">工具</text>
+    <path d="M954 176 Q 1043 184 1132 176" fill="none" stroke="#E6D8BC" stroke-width="3" stroke-linecap="round"/>
+    <g id="traySlots"></g>
+    <text id="trayHint" x="1043" y="582" text-anchor="middle" fill="#8A7E96" font-family="PingFang SC, sans-serif" font-size="16" font-weight="600">拖到鱼缸里</text>
+  </g>
+
+  <g id="dragLayer" pointer-events="none"></g>
+  <g id="confettiLayer" pointer-events="none"></g>
+</svg>
+
+<div id="winOverlay">
+  <div class="win-card">
+    <div class="win-title">通关啦！</div>
+    <div class="win-sub">4 条小鱼都吃饱长大啦！</div>
+    <button id="replayBtn">再玩一次</button>
+  </div>
+</div>

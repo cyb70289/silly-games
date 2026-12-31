@@ -1,0 +1,1806 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>欢乐水族馆</title>
+<style>
+/*
+Copyright 2018 The ZCOOL KuaiLe Project Authors (https://github.com/googlefonts/zcool-kuaile)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+*/
+@font-face{font-family:"ZCOOL KuaiLe";src:url(data:font/woff2;base64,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) format("woff2");font-display:swap;}
+:root{
+  --ink:#2A2338; --paper:#FFF3D9; --cream:#FFFDF5;
+  --comic:"ZCOOL KuaiLe",var(--font);
+  --font:"PingFang SC","Hiragino Sans GB","Heiti SC","Microsoft YaHei","Noto Sans SC","Source Han Sans SC",system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#3a2c1f;font-family:var(--font);}
+#bg-deco{position:fixed;inset:0;background:radial-gradient(circle at 50% 42%,#5a4630 0%,#33261a 60%,#1c1410 100%);}
+#bg-deco::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1.6px,transparent 1.8px);background-size:20px 20px;}
+
+#game{position:absolute;left:50%;top:50%;width:1200px;height:750px;transform:translate(-50%,-50%);transform-origin:center center;background:#FFEDC9;border-radius:22px;overflow:hidden;box-shadow:0 26px 90px rgba(0,0,0,.6),0 0 0 5px var(--ink);cursor:default;touch-action:none;}
+#stage{position:absolute;inset:0;width:100%;height:100%;display:block;}
+svg text{font-family:var(--font);}
+.hidden{opacity:0;visibility:hidden;pointer-events:none;}
+
+/* ============ HUD ============ */
+#brand{position:absolute;left:20px;top:16px;padding:6px 16px 8px;background:#FFD23F;border:4px solid var(--ink);border-radius:16px 13px 18px 12px;box-shadow:0 4px 0 var(--ink);font:30px/1 var(--comic);letter-spacing:2px;color:var(--ink);transform:rotate(-3deg);z-index:12;pointer-events:none;}
+#stepBar{position:absolute;left:50%;top:12px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;z-index:12;pointer-events:none;}
+#stepPill{display:flex;align-items:baseline;gap:12px;padding:7px 24px 9px;background:var(--cream);border:4px solid var(--ink);border-radius:999px;box-shadow:0 4px 0 var(--ink);font:27px/1 var(--comic);color:var(--ink);white-space:nowrap;}
+#stepNo{font-size:19px;color:#E8743B;letter-spacing:1px;}
+#stepTip{padding:5px 18px 7px;background:#FFF3B8;border:3px solid var(--ink);border-radius:15px;box-shadow:0 3px 0 var(--ink);font:600 19px/1.25 var(--font);color:var(--ink);white-space:nowrap;}
+#stepBar.pop #stepPill{animation:pillPop .45s cubic-bezier(.3,1.7,.5,1) both;}
+@keyframes pillPop{0%{transform:scale(.75) rotate(-3deg);}100%{transform:scale(1) rotate(0);}}
+
+#muteBtn{position:absolute;right:18px;top:16px;width:48px;height:48px;padding:0;border-radius:50%;background:#FFD23F;border:4px solid var(--ink);box-shadow:0 3px 0 var(--ink);display:flex;align-items:center;justify-content:center;z-index:30;cursor:pointer;}
+#muteBtn svg{width:26px;height:26px;display:block;}
+#muteBtn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink);}
+#muteBtn .slash{display:none;}
+#muteBtn.muted .slash{display:block;}
+#muteBtn.muted .waves{display:none;}
+#muteBtn.muted{background:#cfd6e4;}
+
+/* ============ checklist ============ */
+#checklist{position:absolute;left:18px;top:140px;width:232px;padding:10px 12px 14px;background:rgba(255,253,245,.96);border:4px solid var(--ink);border-radius:20px 17px 22px 16px;box-shadow:0 5px 0 var(--ink);transform:rotate(-1.2deg);z-index:10;pointer-events:none;}
+.cl-title{text-align:center;font:24px/1 var(--comic);color:var(--ink);letter-spacing:2px;margin-bottom:8px;}
+#clList{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;}
+#clList li{display:flex;align-items:center;gap:9px;padding:5px 9px 6px;border-radius:12px;font:600 18px/1.2 var(--font);color:#8a7e96;transition:background .25s,color .25s,transform .25s;}
+#clList .cl-num{flex:none;width:24px;height:24px;border-radius:50%;border:2.5px solid #b8adc4;display:flex;align-items:center;justify-content:center;font:15px/1 var(--comic);color:#8a7e96;background:#fff;}
+#clList .cl-label{flex:1;white-space:nowrap;}
+#clList .cl-mark{flex:none;font:700 20px/1 var(--font);color:#2E8B3E;opacity:0;}
+#clList li.active{background:#FFE576;color:var(--ink);box-shadow:0 2px 0 var(--ink);transform:scale(1.03);}
+#clList li.active .cl-num{border-color:var(--ink);color:var(--ink);background:#fff;}
+#clList li.done{color:#3E9B4C;}
+#clList li.done .cl-num{border-color:var(--ink);background:#7CD44A;color:var(--ink);}
+#clList li.done .cl-mark{opacity:1;}
+
+/* ============ toast ============ */
+#toast{position:absolute;left:50%;top:104px;transform:translate(-50%,-8px);padding:8px 24px 10px;background:var(--ink);color:#FFFDF5;border:3px solid #FFFDF5;border-radius:16px;box-shadow:0 6px 18px rgba(0,0,0,.28);font:22px/1.2 var(--comic);letter-spacing:1px;white-space:nowrap;opacity:0;transition:opacity .22s,transform .22s;pointer-events:none;z-index:18;}
+#toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* ============ tray & draggables ============ */
+.slot-bg{fill:#FFF7E4;stroke:#E4D3B2;stroke-width:3;stroke-dasharray:9 8;}
+.slot-bg.placed{fill:#EAF6E6;stroke:#A7CE9A;stroke-dasharray:none;}
+[data-drag-id]{cursor:grab;}
+.dragging-src{opacity:.22;}
+.placed-hit{cursor:grab;}
+.tray-slot-label{font-family:var(--font);font-size:15px;font-weight:600;fill:#8A7E96;text-anchor:middle;pointer-events:none;}
+.check-mark{font-family:var(--font);font-weight:800;font-size:30px;fill:#5FB84A;text-anchor:middle;pointer-events:none;}
+
+/* ============ fish ============ */
+.fish{pointer-events:none;}
+.fish .tail{transform-box:fill-box;transform-origin:100% 50%;}
+
+/* ============ confetti ============ */
+.confetti{transform-box:fill-box;transform-origin:center;animation:confettiFall linear both infinite;}
+@keyframes confettiFall{
+  0%{transform:translate(0,-40px) rotate(0deg);opacity:0;}
+  8%{opacity:1;}
+  100%{transform:translate(var(--dx,0px),790px) rotate(var(--rot,540deg));opacity:1;}
+}
+
+/* ============ win overlay ============ */
+#winOverlay{position:absolute;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center;padding-bottom:20px;background:rgba(42,35,56,.12);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;pointer-events:none;}
+#winOverlay.show{opacity:1;visibility:visible;pointer-events:auto;}
+.win-card{padding:12px 52px 20px;text-align:center;background:linear-gradient(#FFFEF4,#FFE9B8);border:6px solid var(--ink);border-radius:34px 28px 38px 26px;box-shadow:0 9px 0 var(--ink),0 24px 60px rgba(0,0,0,.35);transform:rotate(-1.6deg);}
+#winOverlay.show .win-card{animation:winIn .5s cubic-bezier(.3,1.6,.5,1) both;}
+@keyframes winIn{0%{transform:scale(.4) rotate(-9deg);opacity:0;}100%{transform:scale(1) rotate(-2deg);opacity:1;}}
+.win-title{font:58px/1.1 var(--comic);letter-spacing:5px;color:#FFB52E;text-shadow:3px 3px 0 var(--ink),-3px -3px 0 var(--ink),3px -3px 0 var(--ink),-3px 3px 0 var(--ink),0 5px 0 var(--ink),0 -5px 0 var(--ink),5px 0 0 var(--ink),-5px 0 0 var(--ink);}
+.win-sub{margin:6px 0 12px;font:23px/1.2 var(--comic);color:var(--ink);letter-spacing:1px;}
+#replayBtn{padding:8px 36px 11px;font:30px/1.1 var(--comic);letter-spacing:2px;color:var(--ink);background:linear-gradient(#ffe576,#ffc233);border:5px solid var(--ink);border-radius:26px 22px 28px 20px;box-shadow:0 7px 0 var(--ink);cursor:pointer;}
+#replayBtn:hover{filter:brightness(1.04);}
+#replayBtn:active{transform:translateY(4px);box-shadow:0 3px 0 var(--ink);}
+</style>
+</head>
+<body>
+<div id="bg-deco"></div>
+<div id="game" aria-label="欢乐水族馆小游戏">
+<div id="hud">
+  <div id="brand">欢乐水族馆</div>
+  <div id="stepBar">
+    <div id="stepPill"><span id="stepNo">第 1 步 / 6</span><span id="stepName">倒底砂</span></div>
+    <div id="stepTip">把底砂袋拖到鱼缸里，按住倒砂</div>
+  </div>
+  <button id="muteBtn" title="开/关声音 (M)" aria-label="开关声音">
+    <svg viewBox="0 0 32 32">
+      <path d="M4 12H9L17 6V26L9 20H4Z" fill="#FFF3B8" stroke="#2A2338" stroke-width="3" stroke-linejoin="round"/>
+      <path class="waves" fill="none" stroke="#2A2338" stroke-width="3" stroke-linecap="round" d="M21 11Q25 16 21 21M25 8Q32 16 25 24"/>
+      <path class="slash" d="M21 12L29 21M29 12L21 21" fill="none" stroke="#E8433F" stroke-width="3.8" stroke-linecap="round"/>
+    </svg>
+  </button>
+</div>
+
+<aside id="checklist" aria-hidden="true">
+  <div class="cl-title">装修步骤</div>
+  <ol id="clList">
+    <li data-step="1"><span class="cl-num">1</span><span class="cl-label">倒底砂</span><span class="cl-mark">✓</span></li>
+    <li data-step="2"><span class="cl-num">2</span><span class="cl-label">摆木头石头</span><span class="cl-mark">✓</span></li>
+    <li data-step="3"><span class="cl-num">3</span><span class="cl-label">种水草</span><span class="cl-mark">✓</span></li>
+    <li data-step="4"><span class="cl-num">4</span><span class="cl-label">倒水</span><span class="cl-mark">✓</span></li>
+    <li data-step="5"><span class="cl-num">5</span><span class="cl-label">放鱼</span><span class="cl-mark">✓</span></li>
+    <li data-step="6"><span class="cl-num">6</span><span class="cl-label">喂鱼粮</span><span class="cl-mark">✓</span></li>
+  </ol>
+</aside>
+
+<div id="toast"></div>
+
+<svg id="stage" viewBox="0 0 1200 750" aria-hidden="true">
+  <defs>
+    <linearGradient id="gWall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF5DF"/><stop offset="1" stop-color="#FFE4B9"/>
+    </linearGradient>
+    <linearGradient id="gTableTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E0AA6E"/><stop offset="1" stop-color="#CD9255"/>
+    </linearGradient>
+    <linearGradient id="gTableFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#B97B45"/><stop offset="1" stop-color="#8E5A2D"/>
+    </linearGradient>
+    <linearGradient id="gTankBack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E8FBF8"/><stop offset=".55" stop-color="#C9EFF2"/><stop offset="1" stop-color="#A7DDE8"/>
+    </linearGradient>
+    <linearGradient id="gTankFloor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4FA9BE"/><stop offset="1" stop-color="#2E7D96"/>
+    </linearGradient>
+    <linearGradient id="gWater" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9EEAF6"/><stop offset=".45" stop-color="#49BAD9"/><stop offset="1" stop-color="#2C8DB7"/>
+    </linearGradient>
+    <linearGradient id="gWood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C08A57"/><stop offset="1" stop-color="#8F5E37"/>
+    </linearGradient>
+    <linearGradient id="gStone0" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D3DBE3"/><stop offset="1" stop-color="#8E9BA9"/>
+    </linearGradient>
+    <linearGradient id="gStone1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E2D3BE"/><stop offset="1" stop-color="#A08668"/>
+    </linearGradient>
+    <linearGradient id="gStone2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C9DDD8"/><stop offset="1" stop-color="#7E9E96"/>
+    </linearGradient>
+    <linearGradient id="gStone3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#DAD0E6"/><stop offset="1" stop-color="#9182A8"/>
+    </linearGradient>
+    <linearGradient id="gRim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F7FFFE"/><stop offset="1" stop-color="#CDE9E7"/>
+    </linearGradient>
+
+    <pattern id="pWallDots" width="46" height="46" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="3.4" fill="#FFD9A0" opacity=".65"/>
+      <circle cx="35" cy="34" r="2.6" fill="#FFD9A0" opacity=".55"/>
+    </pattern>
+
+    <pattern id="pSand" width="56" height="56" patternUnits="userSpaceOnUse">
+      <rect width="56" height="56" fill="#D5A972"/>
+      <ellipse cx="8" cy="9" rx="5.2" ry="3.8" fill="#B88955"/>
+      <ellipse cx="27" cy="6" rx="3.4" ry="4.4" fill="#EBC994"/>
+      <ellipse cx="44" cy="12" rx="5.4" ry="3.9" fill="#9E7447"/>
+      <ellipse cx="16" cy="24" rx="4.6" ry="3.5" fill="#E4B981"/>
+      <ellipse cx="36" cy="22" rx="3.3" ry="4.3" fill="#B38250"/>
+      <ellipse cx="52" cy="28" rx="4" ry="3.1" fill="#C99A63"/>
+      <ellipse cx="6" cy="38" rx="4.2" ry="3.2" fill="#EBC994"/>
+      <ellipse cx="24" cy="42" rx="5.2" ry="4.3" fill="#A87B4C"/>
+      <ellipse cx="44" cy="44" rx="4.1" ry="3.4" fill="#E4B981"/>
+      <ellipse cx="14" cy="52" rx="3.4" ry="2.7" fill="#B38250"/>
+      <ellipse cx="34" cy="53" rx="4.6" ry="3.1" fill="#D3A36D"/>
+      <ellipse cx="54" cy="52" rx="3.1" ry="2.5" fill="#9E7447"/>
+    </pattern>
+
+    <pattern id="pSandFront" width="50" height="50" patternUnits="userSpaceOnUse">
+      <rect width="50" height="50" fill="#AE7F4E"/>
+      <ellipse cx="9" cy="10" rx="5" ry="3.7" fill="#8C6338"/>
+      <ellipse cx="28" cy="7" rx="3.4" ry="4.2" fill="#C99A63"/>
+      <ellipse cx="42" cy="16" rx="4.6" ry="3.5" fill="#986C3E"/>
+      <ellipse cx="18" cy="28" rx="4.4" ry="3.4" fill="#D2A46E"/>
+      <ellipse cx="38" cy="34" rx="4.8" ry="3.8" fill="#8C6338"/>
+      <ellipse cx="8" cy="44" rx="4.2" ry="3.2" fill="#C99A63"/>
+      <ellipse cx="28" cy="47" rx="4" ry="3" fill="#986C3E"/>
+    </pattern>
+
+    <clipPath id="clipInner"><rect x="300" y="146" width="560" height="446" rx="8"/></clipPath>
+
+    <radialGradient id="gSun" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#FFF6A8"/><stop offset="1" stop-color="#FFD23F"/>
+    </radialGradient>
+  </defs>
+
+  <!-- ================= ROOM ================= -->
+  <g id="room">
+    <rect width="1200" height="750" fill="url(#gWall)"/>
+    <rect width="1200" height="600" fill="url(#pWallDots)"/>
+    <g opacity=".9">
+      <circle cx="1152" cy="62" r="0" fill="none"/>
+    </g>
+  </g>
+
+  <!-- ================= TABLE ================= -->
+  <g id="table">
+    <ellipse cx="580" cy="606" rx="330" ry="16" fill="#7A4E28" opacity=".28"/>
+    <rect x="0" y="596" width="1200" height="38" fill="url(#gTableTop)"/>
+    <rect x="0" y="634" width="1200" height="116" fill="url(#gTableFront)"/>
+    <path d="M0 600 H1200" stroke="#F2C68C" stroke-width="4" opacity=".8"/>
+    <path d="M0 634 H1200" stroke="#2A2338" stroke-width="5"/>
+    <path d="M0 700 H1200" stroke="#7C4C24" stroke-width="2.5" opacity=".5"/>
+    <path d="M120 668 Q 260 656 380 670 M760 686 Q 900 672 1060 684 M430 718 Q 560 706 690 720" fill="none" stroke="#6E4320" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+
+    <!-- cozy props on the table (left of the tank) -->
+    <g transform="translate(96 596)">
+      <path d="M-34 0 Q -40 -48 -24 -92 L -10 -96 Q -22 -50 -16 0 Z" fill="#63B85A" stroke="#2A2338" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M-6 0 Q 2 -56 30 -82 L 42 -74 Q 18 -46 14 0 Z" fill="#7ED26B" stroke="#2A2338" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M-52 0 L -42 -26 H 42 L 52 0 Z" fill="#E7704C" stroke="#2A2338" stroke-width="4" stroke-linejoin="round"/>
+      <rect x="-52" y="-8" width="104" height="14" rx="4" fill="#C9563A" stroke="#2A2338" stroke-width="4"/>
+    </g>
+    <g transform="translate(208 596)">
+      <path d="M-26 -34 H 20 V 0 H -26 Z" fill="#FFFDF5" stroke="#2A2338" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M20 -28 Q 40 -26 36 -12 Q 34 -2 20 -4" fill="none" stroke="#2A2338" stroke-width="4" stroke-linecap="round"/>
+      <path d="M-12 -46 Q -8 -54 -12 -62 M 2 -46 Q 6 -54 2 -62" fill="none" stroke="#B9AFA2" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- ================= TANK ================= -->
+  <g id="tank">
+    <rect x="282" y="128" width="596" height="470" rx="18" fill="url(#gTankBack)" stroke="#2A2338" stroke-width="6"/>
+    <g clip-path="url(#clipInner)">
+      <rect x="300" y="146" width="560" height="446" fill="url(#gTankBack)"/>
+      <!-- empty tank bottom -->
+      <path d="M300 498 H860 V586 H300 Z" fill="url(#gTankFloor)" opacity=".8"/>
+      <path d="M300 498 H860" stroke="#8ED6E2" stroke-width="3" opacity=".7"/>
+
+      <g id="sandGroup" style="display:none">
+        <path id="sandFront" fill="url(#pSandFront)"/>
+        <path id="sandTop" fill="url(#pSand)"/>
+        <path id="sandEdge" fill="none" stroke="#8A6238" stroke-width="3" opacity=".55"/>
+        <path id="sandRidge" fill="none" stroke="#F0D3A0" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+      </g>
+
+      <g id="propsLayer"></g>
+      <g id="plantLayer"></g>
+
+      <g id="waterGroup" style="display:none">
+        <rect id="waterBody" x="300" y="564" width="560" height="28" fill="url(#gWater)" opacity=".46"/>
+        <path id="waterSurface" fill="none" stroke="#F2FEFF" stroke-width="4.5" stroke-linecap="round" opacity=".9"/>
+        <path id="waterSurface2" fill="none" stroke="#BDF3FF" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+      </g>
+
+      <g id="fishLayer"></g>
+      <g id="pelletLayer"></g>
+      <g id="bubbleLayer"></g>
+      <g id="fxLayer"></g>
+
+      <!-- glass shine -->
+      <g pointer-events="none">
+        <path d="M318 160 L382 160 L322 300 L318 300 Z" fill="#FFFFFF" opacity=".22"/>
+        <path d="M398 160 L424 160 L364 300 L338 300 Z" fill="#FFFFFF" opacity=".14"/>
+        <path d="M842 320 L856 320 L856 520 L842 520 Z" fill="#FFFFFF" opacity=".12"/>
+      </g>
+    </g>
+    <!-- rim & outline on top -->
+    <rect x="272" y="120" width="616" height="20" rx="8" fill="url(#gRim)" stroke="#2A2338" stroke-width="6"/>
+    <rect x="282" y="128" width="596" height="470" rx="18" fill="none" stroke="#2A2338" stroke-width="6"/>
+    <path d="M296 150 Q 300 600 330 592" fill="none" stroke="#FFFFFF" stroke-width="4" opacity=".35"/>
+  </g>
+
+  <!-- ================= TRAY ================= -->
+  <g id="trayPanel">
+    <rect x="908" y="126" width="270" height="480" rx="26" fill="#2A2338" opacity=".28"/>
+    <rect x="908" y="120" width="270" height="480" rx="26" fill="#FFFDF5" stroke="#2A2338" stroke-width="5"/>
+    <text id="trayTitle" x="1043" y="164" text-anchor="middle" fill="#2A2338" font-family="ZCOOL KuaiLe" font-size="27">工具</text>
+    <path d="M954 176 Q 1043 184 1132 176" fill="none" stroke="#E6D8BC" stroke-width="3" stroke-linecap="round"/>
+    <g id="traySlots"></g>
+    <text id="trayHint" x="1043" y="582" text-anchor="middle" fill="#8A7E96" font-family="PingFang SC, sans-serif" font-size="16" font-weight="600">拖到鱼缸里</text>
+  </g>
+
+  <g id="dragLayer" pointer-events="none"></g>
+  <g id="confettiLayer" pointer-events="none"></g>
+</svg>
+
+<div id="winOverlay">
+  <div class="win-card">
+    <div class="win-title">通关啦！</div>
+    <div class="win-sub">4 条小鱼都吃饱长大啦！</div>
+    <button id="replayBtn">再玩一次</button>
+  </div>
+</div>
+</div>
+<script>
+/* ============================================================
+   Snd — all aquarium sounds are synthesized with WebAudio.
+   ============================================================ */
+const Snd = (() => {
+  let ctx = null, master = null, noiseBuf = null;
+  let muted = false;
+  try { muted = localStorage.getItem('aquarium-muted') === '1'; } catch (e) {}
+
+  const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+
+  function makeNoise() {
+    const len = Math.floor(ctx.sampleRate * 1.0);
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    return buf;
+  }
+
+  function ensure() {
+    if (ctx) return ctx;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    try { ctx = new AC(); } catch (e) { return null; }
+    master = ctx.createGain();
+    master.gain.value = muted ? 0 : 0.85;
+    master.connect(ctx.destination);
+    noiseBuf = makeNoise();
+    return ctx;
+  }
+
+  function init() {
+    if (!ensure()) return;
+    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+  }
+
+  function tone(o) {
+    if (!ctx) return;
+    const { f, f2 = null, type = 'sine', dur = 0.15, vol = 0.2, when = 0, attack = 0.006 } = o;
+    const t0 = ctx.currentTime + when;
+    const osc = ctx.createOscillator();
+    osc.type = type;
+    osc.frequency.setValueAtTime(f, t0);
+    if (f2) osc.frequency.exponentialRampToValueAtTime(Math.max(20, f2), t0 + dur);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(vol, t0 + attack);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    osc.connect(g); g.connect(master);
+    osc.start(t0); osc.stop(t0 + dur + 0.06);
+  }
+
+  function noiseHit(o) {
+    if (!ctx) return;
+    const { dur = 0.2, vol = 0.2, f = 1200, f2 = null, q = 1, type = 'bandpass', when = 0, attack = 0.005 } = o;
+    const t0 = ctx.currentTime + when;
+    const src = ctx.createBufferSource();
+    src.buffer = noiseBuf; src.loop = true;
+    const flt = ctx.createBiquadFilter();
+    flt.type = type;
+    flt.frequency.setValueAtTime(f, t0);
+    if (f2) flt.frequency.exponentialRampToValueAtTime(Math.max(40, f2), t0 + dur);
+    flt.Q.value = q;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(vol, t0 + attack);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    src.connect(flt); flt.connect(g); g.connect(master);
+    src.start(t0, Math.random() * 0.5); src.stop(t0 + dur + 0.06);
+  }
+
+  function setMuted(m) {
+    muted = m;
+    try { localStorage.setItem('aquarium-muted', m ? '1' : '0'); } catch (e) {}
+    if (master && ctx) master.gain.setTargetAtTime(m ? 0 : 0.85, ctx.currentTime, 0.02);
+  }
+
+  const api = {
+    init,
+    get muted() { return muted; },
+    toggle() { setMuted(!muted); return muted; },
+
+    sandPour() {
+      noiseHit({ f: 1500, f2: 900, q: 0.7, dur: 0.14, vol: 0.12, attack: 0.02 });
+      noiseHit({ f: 3000, q: 2, dur: 0.06, vol: 0.04, when: 0.02 });
+    },
+    brush() {
+      noiseHit({ f: 1900, f2: 3200, q: 1.4, dur: 0.16, vol: 0.075, attack: 0.04 });
+    },
+    bagEmpty() {
+      tone({ f: 420, f2: 640, type: 'triangle', dur: 0.12, vol: 0.14 });
+    },
+    woodDrop() {
+      tone({ f: 170, f2: 95, type: 'sine', dur: 0.16, vol: 0.3 });
+      tone({ f: 340, f2: 180, type: 'triangle', dur: 0.08, vol: 0.1 });
+    },
+    stoneDrop() {
+      tone({ f: 130, f2: 65, type: 'sine', dur: 0.13, vol: 0.32 });
+      noiseHit({ f: 500, q: 0.8, dur: 0.05, vol: 0.08 });
+    },
+    plant() {
+      tone({ f: 620, f2: 900, type: 'sine', dur: 0.1, vol: 0.14 });
+      tone({ f: 880, f2: 1180, type: 'sine', dur: 0.1, vol: 0.09, when: 0.06 });
+    },
+    deny() {
+      tone({ f: 300, f2: 190, type: 'triangle', dur: 0.16, vol: 0.16 });
+      tone({ f: 240, f2: 160, type: 'triangle', dur: 0.16, vol: 0.14, when: 0.12 });
+    },
+    waterPour() {
+      noiseHit({ f: 620, f2: 430, q: 0.5, dur: 0.28, vol: 0.16, attack: 0.06 });
+      tone({ f: rnd(480, 720), f2: rnd(800, 1000), type: 'sine', dur: 0.07, vol: 0.05, when: 0.12 });
+    },
+    splash() {
+      noiseHit({ f: 2600, f2: 700, q: 0.6, dur: 0.28, vol: 0.2 });
+      tone({ f: 700, f2: 300, type: 'sine', dur: 0.12, vol: 0.1 });
+    },
+    bagPour() {
+      noiseHit({ f: 900, f2: 500, q: 0.5, dur: 0.5, vol: 0.18, attack: 0.05 });
+      tone({ f: 520, f2: 760, type: 'sine', dur: 0.18, vol: 0.1, when: 0.08 });
+    },
+    fishPlop() {
+      tone({ f: 320, f2: 640, type: 'sine', dur: 0.08, vol: 0.16 });
+      noiseHit({ f: 1800, q: 1.2, dur: 0.1, vol: 0.1 });
+    },
+    pellet() {
+      tone({ f: 760, f2: 520, type: 'sine', dur: 0.08, vol: 0.12 });
+    },
+    chomp() {
+      noiseHit({ f: 900, q: 1.5, dur: 0.06, vol: 0.14 });
+      tone({ f: 480, f2: 720, type: 'sine', dur: 0.09, vol: 0.14, when: 0.03 });
+    },
+    grow() {
+      [0, 0.09, 0.18, 0.28].forEach((w, i) => {
+        tone({ f: mtof(72 + i * 3), type: 'triangle', dur: 0.16, vol: 0.13, when: w });
+      });
+    },
+    stepDone() {
+      [72, 76, 79].forEach((m, i) => {
+        tone({ f: mtof(m), type: 'triangle', dur: 0.16, vol: 0.14, when: i * 0.075 });
+      });
+    },
+    win() {
+      [72, 76, 79, 84, 79, 84, 88].forEach((m, i) => {
+        tone({ f: mtof(m), type: 'triangle', dur: 0.22, vol: 0.15, when: i * 0.11 });
+        tone({ f: mtof(m + 12), type: 'sine', dur: 0.18, vol: 0.06, when: i * 0.11 });
+      });
+      noiseHit({ f: 2600, f2: 4200, dur: 0.7, vol: 0.05, q: 1, when: 0.8, type: 'highpass' });
+    }
+  };
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  return api;
+})();
+/* ============================================================
+   欢乐水族馆 — decorate an empty fish tank in six hands-on steps:
+   pour gravel + brush a slope, place wood & pebbles, plant
+   aquatic plants on the wood, pour water, add fish, feed them.
+   ============================================================ */
+(() => {
+  'use strict';
+
+  const W = 1200, H = 750, INK = '#2A2338';
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const $ = id => document.getElementById(id);
+  const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const mkSvg = (tag, attrs) => {
+    const e = document.createElementNS(SVGNS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  };
+
+  /* ---------- geometry & tuning ---------- */
+  const SAND_N = 29, SX0 = 304, SX1 = 856, SDX = (SX1 - SX0) / (SAND_N - 1);
+  const FLOOR_B = 498, FLOOR_F = 586;
+  const WATER_FULL = 212, WATER_START = 566, WATER_POUR_TIME = 4.0;
+  const SAND_POUR_TIME = 3.4;
+  const TB = [], TF = [];
+  for (let i = 0; i < SAND_N; i++) {
+    TB.push(66 + 3.2 * Math.sin(i * 0.45 + 0.4));
+    TF.push(26 + 2.2 * Math.sin(i * 0.62 + 1.1));
+  }
+  const TOTAL_TARGET = TB.reduce((s, v) => s + v, 0) + TF.reduce((s, v) => s + v, 0);
+  const FISH_COLORS = [
+    { c: '#FF9A3D', d: '#E0741C' }, { c: '#FFD23F', d: '#E3A51B' },
+    { c: '#FF7FA5', d: '#DF5A84' }, { c: '#B58CFF', d: '#8860DF' }
+  ];
+  const STEP_INFO = [null,
+    { name: '倒底砂', tip: '把底砂袋拖到鱼缸里，按住倒砂', tray: '工具', hint: '拖到鱼缸里，按住倒砂' },
+    { name: '摆木头石头', tip: '把 2 根粗树枝和 4 块鹅卵石拖进鱼缸，摆好后还能再挪', tray: '素材', hint: '拖进鱼缸摆好' },
+    { name: '种水草', tip: '把 3 株水草拖到树枝上', tray: '水草', hint: '放到木头上' },
+    { name: '倒水', tip: '把水桶拖到鱼缸上方，按住倒水', tray: '工具', hint: '拖到鱼缸上方，按住倒水' },
+    { name: '放鱼', tip: '把装鱼的大袋子拖到鱼缸上方，松手倒进去', tray: '放鱼', hint: '拖到鱼缸上方松手' },
+    { name: '喂鱼粮', tip: '点鱼缸放鱼粮，或者从罐子里拖一颗进去，一共 4 粒', tray: '鱼粮', hint: '点鱼缸放一粒鱼粮' }
+  ];
+
+  /* ---------- DOM ---------- */
+  const game = $('game'), stage = $('stage');
+  const dragLayer = $('dragLayer'), confettiLayer = $('confettiLayer'), fxLayer = $('fxLayer');
+  const propsLayer = $('propsLayer'), plantLayer = $('plantLayer');
+  const fishLayer = $('fishLayer'), pelletLayer = $('pelletLayer'), bubbleLayer = $('bubbleLayer');
+  const sandGroup = $('sandGroup'), sandTop = $('sandTop'), sandFront = $('sandFront');
+  const sandEdge = $('sandEdge'), sandRidge = $('sandRidge');
+  const waterGroup = $('waterGroup'), waterBody = $('waterBody');
+  const waterSurface = $('waterSurface'), waterSurface2 = $('waterSurface2');
+  const traySlots = $('traySlots'), trayTitle = $('trayTitle'), trayHint = $('trayHint');
+  const stepNo = $('stepNo'), stepName = $('stepName'), stepTip = $('stepTip'), stepBar = $('stepBar');
+  const clList = $('clList'), toastEl = $('toast');
+  const muteBtn = $('muteBtn'), winOverlay = $('winOverlay'), replayBtn = $('replayBtn');
+
+  /* ---------- view scaling ---------- */
+  function fit() {
+    const s = Math.min(innerWidth / W, innerHeight / H);
+    game.style.transform = `translate(-50%,-50%) scale(${s})`;
+  }
+
+  /* ---------- state ---------- */
+  let step = 1, phase = 'pour', advancing = false, won = false;
+  let time = 0, last = 0, toastUntil = 0;
+  let sand, woods = [], stones = [], plants = [];
+  let water = { level: 0 };
+  let fish = [], pellets = [], pelletsSpawned = 0, eaten = 0;
+  let bagAnim = null;
+  let drag = null, pointer = { x: 0, y: 0, down: false };
+  let bubbles = [], fx = [], pending = [];
+  let grainStreamEl = null, waterStreamEl = null;
+  let slotRects = {};
+  let sfx = { grain: 0, sand: 0, brush: 0, water: 0, drop: 0 };
+
+  /* ============================================================
+     Art helpers (all icons are centered around 0,0)
+     ============================================================ */
+  function iconSandBag() {
+    return `
+      <path d="M -54 70 Q -70 20 -46 -34 Q -38 -52 -14 -56 L 8 -76 L 24 -58 Q 56 -50 62 -14 Q 76 30 52 70 Q 30 84 -4 84 Q -36 84 -54 70 Z" fill="#EBCB8E" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M -46 -34 Q -38 -52 -14 -56 L 8 -76 L 24 -58 Q 46 -52 58 -30" fill="none" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M -8 -68 Q 8 -60 24 -68" fill="none" stroke="#C9563A" stroke-width="8" stroke-linecap="round"/>
+      <ellipse cx="-24" cy="6" rx="11" ry="8" fill="#C99A63"/>
+      <ellipse cx="6" cy="20" rx="12" ry="8.5" fill="#B38250"/>
+      <ellipse cx="30" cy="2" rx="10" ry="7" fill="#D9AE72"/>
+      <ellipse cx="-18" cy="42" rx="11" ry="8" fill="#A87A4B"/>
+      <ellipse cx="14" cy="54" rx="10" ry="7.5" fill="#D9AE72"/>
+      <ellipse cx="36" cy="36" rx="9" ry="7" fill="#C99A63"/>
+      <text x="2" y="2" text-anchor="middle" font-family="ZCOOL KuaiLe" font-size="30" fill="#7A5630">底砂</text>
+    `;
+  }
+  function iconBrush() {
+    let bristles = '';
+    for (let x = -36; x <= 36; x += 12) {
+      bristles += `<path d="M ${x} 0 L ${x} ${22 + (x % 24 === 0 ? 4 : 0)}" stroke="#F1D18C" stroke-width="7" stroke-linecap="round"/>`;
+    }
+    return `
+      <rect x="-9" y="-92" width="18" height="64" rx="9" fill="#E2A45E" stroke="${INK}" stroke-width="5"/>
+      <rect x="-42" y="-34" width="84" height="36" rx="10" fill="#C98B4E" stroke="${INK}" stroke-width="5"/>
+      ${bristles}
+      <path d="M -42 -4 H 42" stroke="${INK}" stroke-width="4"/>
+    `;
+  }
+  function iconWood(type = 0) {
+    if (type === 1) {
+      return `
+        <path d="M -80 8 Q -76 -10 -54 -16 Q -46 -34 -50 -54 Q -52 -76 -34 -86 Q -16 -94 -8 -78 Q -4 -62 -18 -46 Q 2 -48 16 -62 Q 32 -82 48 -72 Q 60 -58 40 -40 Q 28 -24 42 -16 Q 66 -12 82 4 Q 60 16 26 10 Q -8 18 -38 10 Q -62 16 -80 8 Z" fill="url(#gWood)" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M -62 -2 Q -46 -12 -34 -34 M -42 -50 Q -34 -68 -26 -76 M 22 -60 Q 34 -72 44 -64 M 4 -22 Q 22 -16 42 -14 M -42 4 Q -10 6 16 0" fill="none" stroke="#7C4E2A" stroke-width="3.2" stroke-linecap="round" opacity=".75"/>
+        <path d="M -45 -36 Q -45 -56 -35 -68 M 24 -71 Q 36 -75 44 -69" fill="none" stroke="#E3B98A" stroke-width="3.5" stroke-linecap="round" opacity=".8"/>
+        <circle cx="14" cy="-16" r="4.5" fill="#7C4E2A" opacity=".8"/>
+      `;
+    }
+    return `
+      <path d="M -96 6 Q -94 -12 -72 -16 Q -58 -32 -36 -28 Q -22 -48 2 -42 Q 20 -56 38 -40 Q 60 -42 68 -22 Q 90 -20 96 0 Q 82 14 54 10 Q 24 16 -2 12 Q -34 18 -62 10 Q -84 14 -96 6 Z" fill="url(#gWood)" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M 16 -42 Q 28 -64 48 -76 Q 62 -64 46 -40 Z" fill="url(#gWood)" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M -78 -4 Q -46 -16 -12 -6 Q 12 2 36 -8 M -52 -20 Q -24 -32 4 -24 M 42 -22 Q 62 -28 80 -12 M -70 4 Q -32 2 0 8 M 18 -2 Q 40 4 62 -2" fill="none" stroke="#7C4E2A" stroke-width="3.2" stroke-linecap="round" opacity=".75"/>
+      <path d="M -80 -10 Q -62 -26 -42 -24 M 28 -52 Q 38 -64 46 -68" fill="none" stroke="#E3B98A" stroke-width="3.5" stroke-linecap="round" opacity=".8"/>
+      <circle cx="56" cy="-14" r="4.5" fill="#7C4E2A" opacity=".8"/>
+    `;
+  }
+  function iconStone(idx = 0) {
+    const shapes = [
+      'M -38 12 Q -44 -12 -22 -24 Q 2 -38 28 -24 Q 46 -12 40 10 Q 22 22 -4 20 Q -26 22 -38 12 Z',
+      'M -42 8 Q -40 -16 -14 -22 Q 10 -34 32 -18 Q 48 -6 40 12 Q 20 24 -8 20 Q -32 22 -42 8 Z',
+      'M -34 14 Q -46 -6 -26 -22 Q -4 -36 22 -26 Q 44 -18 44 4 Q 32 22 4 22 Q -20 24 -34 14 Z'
+    ];
+    const styles = [
+      { hi: '#F2F7FB', dot: '#7B8896' },
+      { hi: '#FBF2E6', dot: '#8A7A66' },
+      { hi: '#EEF9F4', dot: '#6E8A82' },
+      { hi: '#F6F0FB', dot: '#807693' }
+    ];
+    const st = styles[idx % 4];
+    return `
+      <path d="${shapes[idx % 3]}" fill="url(#gStone${idx % 4})" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M -24 -14 Q -6 -28 16 -20" fill="none" stroke="${st.hi}" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+      <circle cx="14" cy="2" r="3" fill="${st.dot}"/>
+      <circle cx="-10" cy="8" r="2.4" fill="${st.dot}"/>
+      <circle cx="26" cy="-8" r="2" fill="${st.dot}"/>
+    `;
+  }
+  function iconPlant(type) {
+    if (type === 0) {
+      return `
+        <path d="M -12 0 Q -30 -42 -42 -92 Q -22 -58 -4 -12 Z" fill="#63C05A" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M -2 0 Q -6 -56 -14 -108 Q 8 -64 8 -8 Z" fill="#7ED26B" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M 8 0 Q 24 -48 42 -84 Q 32 -36 18 0 Z" fill="#5BB153" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M -2 -8 Q -4 -56 -10 -92" fill="none" stroke="#3F9646" stroke-width="2.5" stroke-linecap="round"/>
+      `;
+    }
+    if (type === 1) {
+      let leaves = '';
+      for (let k = 0; k < 7; k++) {
+        const y = -16 - k * 12, side = k % 2 === 0 ? -1 : 1;
+        leaves += `<ellipse cx="${side * 12}" cy="${y}" rx="13" ry="6.5" fill="${k % 2 ? '#7ED26B' : '#F2705E'}" stroke="${INK}" stroke-width="3.5" transform="rotate(${side * -24} ${side * 12} ${y})"/>`;
+      }
+      return `
+        <path d="M 0 0 Q -8 -42 4 -100" fill="none" stroke="#4F9E4A" stroke-width="5" stroke-linecap="round"/>
+        ${leaves}
+      `;
+    }
+    return `
+      <path d="M -4 0 Q -38 -22 -54 -74 Q -20 -66 0 -12 Z" fill="#4FB36A" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M 2 0 Q 38 -20 54 -68 Q 18 -62 -2 -10 Z" fill="#5FC77A" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M 0 0 Q -10 -46 2 -94 Q 18 -48 10 0 Z" fill="#6ED487" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M -2 -8 Q -18 -36 -38 -60 M 4 -8 Q 20 -34 38 -54 M 2 -10 Q 2 -46 2 -78" fill="none" stroke="#3F9646" stroke-width="2.5" stroke-linecap="round"/>
+    `;
+  }
+  function iconBucket() {
+    return `
+      <path d="M -46 -46 L 46 -46 L 34 42 Q 32 50 22 50 L -22 50 Q -32 50 -34 42 Z" fill="#5DBBE8" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+      <ellipse cx="0" cy="-46" rx="46" ry="13" fill="#CFF3FF" stroke="${INK}" stroke-width="5"/>
+      <ellipse cx="0" cy="-45" rx="33" ry="8" fill="#7FD8F5"/>
+      <path d="M -42 -34 Q 0 -94 42 -34" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>
+      <path d="M -28 -8 L 28 -8" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity=".45"/>
+    `;
+  }
+  function iconFishBag() {
+    const mini = (x, y, c, s, flip) => `<g transform="translate(${x} ${y}) scale(${flip ? -s : s} ${s})"><path d="M -22 0 Q -8 -15 12 -8 Q 22 -4 22 0 Q 22 4 12 8 Q -8 15 -22 0 Z M -22 0 L -36 -11 L -36 11 Z" fill="${c}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/></g>`;
+    return `
+      <path d="M -46 -62 Q -76 -10 -60 46 Q -40 80 0 80 Q 40 80 60 46 Q 76 -10 46 -62 Q 24 -74 0 -70 Q -24 -74 -46 -62 Z" fill="#DFF7FB" stroke="${INK}" stroke-width="5" stroke-linejoin="round" opacity=".95"/>
+      <path d="M -50 -12 Q 0 -24 50 -12 Q 64 26 52 50 Q 30 74 0 74 Q -30 74 -52 50 Q -64 28 -50 -12 Z" fill="#7FD8F5" opacity=".7"/>
+      ${mini(-16, -4, '#FF9A3D', 0.62, false)}
+      ${mini(18, 10, '#FFD23F', 0.58, true)}
+      ${mini(-8, 30, '#FF7FA5', 0.6, false)}
+      ${mini(20, 40, '#B58CFF', 0.52, true)}
+      <path d="M -44 -28 Q -56 0 -50 26" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity=".65"/>
+      <path d="M -18 -68 Q 0 -56 20 -70" fill="none" stroke="#E7704C" stroke-width="9" stroke-linecap="round"/>
+      <path d="M -12 -78 Q 0 -90 12 -78" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>
+    `;
+  }
+  function iconJar(rem) {
+    const spots = [[-18, 4], [4, 2], [-10, 26], [16, 24]];
+    let balls = '';
+    for (let i = 0; i < rem; i++) balls += `<circle cx="${spots[i][0]}" cy="${spots[i][1]}" r="8.5" fill="#D98A3A" stroke="${INK}" stroke-width="3.5"/><circle cx="${spots[i][0] - 2.5}" cy="${spots[i][1] - 2.5}" r="2" fill="#F6C58C"/>`;
+    return `
+      <rect x="-42" y="-46" width="84" height="102" rx="18" fill="#E9FAFD" stroke="${INK}" stroke-width="5"/>
+      <rect x="-34" y="-64" width="68" height="22" rx="8" fill="#E7704C" stroke="${INK}" stroke-width="5"/>
+      ${balls}
+      <path d="M -32 -28 Q -40 -2 -34 30" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity=".65"/>
+    `;
+  }
+  function iconPellet() {
+    return `<circle r="9" fill="#D98A3A" stroke="${INK}" stroke-width="3.5"/><circle cx="-2.5" cy="-2.5" r="2.2" fill="#F6C58C"/>`;
+  }
+
+  /* ============================================================
+     Sand profiles & geometry
+     ============================================================ */
+  function makeLumps() {
+    const smooth = (lo, hi) => {
+      let a = Array.from({ length: SAND_N }, () => rnd(lo, hi));
+      for (let pass = 0; pass < 2; pass++) {
+        const b = a.slice();
+        for (let i = 0; i < SAND_N; i++) {
+          const l = a[Math.max(0, i - 1)], r = a[Math.min(SAND_N - 1, i + 1)];
+          b[i] = (l + a[i] * 2 + r) / 4;
+        }
+        a = b;
+      }
+      const mean = a.reduce((s, v) => s + v, 0) / SAND_N;
+      return a.map(v => v / mean);
+    };
+    return { b: smooth(0.72, 1.28), f: smooth(0.78, 1.22) };
+  }
+  function sandHAt(arr, x) {
+    const c = clamp((x - SX0) / SDX, 0, SAND_N - 1);
+    const i0 = Math.floor(c), f = c - i0;
+    return lerp(arr[i0], arr[Math.min(SAND_N - 1, i0 + 1)], f);
+  }
+  function sandBackTop(x) { return FLOOR_B - sandHAt(sand.hB, x); }
+  function sandFrontTop(x) { return FLOOR_F - sandHAt(sand.hF, x); }
+  function sandTopY(x, t) { return lerp(sandBackTop(x), sandFrontTop(x), t); }
+  function depthFromY(x, y) {
+    const b = sandBackTop(x), f = sandFrontTop(x);
+    return clamp((y - b) / Math.max(1, f - b), 0.1, 0.94);
+  }
+  function updateSand() {
+    const any = sand.hB.some(v => v > 0.3) || sand.hF.some(v => v > 0.3);
+    sandGroup.style.display = any ? '' : 'none';
+    if (!any) return;
+    const bx = [], fx = [];
+    for (let i = 0; i < SAND_N; i++) { bx.push([SX0 + i * SDX, FLOOR_B - sand.hB[i]]); fx.push([SX0 + i * SDX, FLOOR_F - sand.hF[i]]); }
+    let top = 'M', front = 'M', edge = 'M', ridge = 'M';
+    for (let i = 0; i < SAND_N; i++) {
+      const [x, y] = bx[i];
+      top += `${i ? ' L' : ' '}${x.toFixed(1)} ${y.toFixed(1)}`;
+      ridge += `${i ? ' L' : ' '}${x.toFixed(1)} ${y.toFixed(1)}`;
+    }
+    for (let i = SAND_N - 1; i >= 0; i--) {
+      const [x, y] = fx[i];
+      top += ` L${x.toFixed(1)} ${y.toFixed(1)}`;
+    }
+    top += ' Z';
+    for (let i = 0; i < SAND_N; i++) {
+      const [x, y] = fx[i];
+      front += `${i ? ' L' : ' '}${x.toFixed(1)} ${y.toFixed(1)}`;
+      edge += `${i ? ' L' : ' '}${x.toFixed(1)} ${y.toFixed(1)}`;
+    }
+    front += ` L${SX1} ${FLOOR_F} L${SX0} ${FLOOR_F} Z`;
+    sandTop.setAttribute('d', top);
+    sandFront.setAttribute('d', front);
+    sandEdge.setAttribute('d', edge);
+    sandRidge.setAttribute('d', ridge);
+  }
+
+  /* ============================================================
+     Water, bubbles, streams
+     ============================================================ */
+  function currentWaterY() { return lerp(WATER_START, WATER_FULL, clamp(water.level, 0, 1)); }
+  function updateWaterVisual() {
+    const wy = currentWaterY();
+    waterGroup.style.display = water.level > 0.002 ? '' : 'none';
+    if (water.level <= 0.002) return;
+    waterBody.setAttribute('y', wy.toFixed(1));
+    waterBody.setAttribute('height', Math.max(0, 586 - wy).toFixed(1));
+    let d1 = '', d2 = '';
+    for (let x = 300; x <= 860; x += 40) {
+      const y1 = wy + Math.sin(x * 0.05 + time * 2.4) * 2.2 + Math.sin(x * 0.021 - time * 1.3) * 1.4;
+      const y2 = wy + 9 + Math.sin(x * 0.043 - time * 1.8) * 2 + Math.sin(x * 0.03 + time * 1.1) * 1.2;
+      d1 += `${x === 300 ? 'M' : ' L'}${x} ${y1.toFixed(1)}`;
+      d2 += `${x === 300 ? 'M' : ' L'}${x} ${y2.toFixed(1)}`;
+    }
+    waterSurface.setAttribute('d', d1);
+    waterSurface2.setAttribute('d', d2);
+  }
+  function initBubbles() {
+    bubbleLayer.innerHTML = '';
+    bubbles = [];
+    for (let i = 0; i < 16; i++) {
+      const el = mkSvg('circle', { r: rnd(2.4, 5.2).toFixed(1), fill: '#FFFFFF', 'fill-opacity': '.18', stroke: '#E8FCFF', 'stroke-width': 2.2, style: 'display:none' });
+      bubbleLayer.appendChild(el);
+      bubbles.push({ x: rnd(320, 840), y: rnd(240, 580), r: +el.getAttribute('r'), speed: rnd(22, 44), phase: rnd(0, 6.28), el });
+    }
+  }
+  function updateBubbles(dt) {
+    const wy = currentWaterY();
+    for (const b of bubbles) {
+      if (water.level <= 0.02) { b.el.style.display = 'none'; continue; }
+      b.y -= b.speed * dt; b.phase += dt;
+      if (b.y < wy + 8) { b.y = 566 + rnd(0, 12); b.x = rnd(320, 840); }
+      const show = b.y > wy + 5 && b.y < 584;
+      b.el.style.display = show ? '' : 'none';
+      if (show) {
+        b.el.setAttribute('cx', (b.x + Math.sin(b.phase * 1.6) * 7).toFixed(1));
+        b.el.setAttribute('cy', b.y.toFixed(1));
+      }
+    }
+  }
+  function ensureStreams() {
+    if (grainStreamEl && grainStreamEl.isConnected) return;
+    grainStreamEl = mkSvg('path', { fill: 'none', stroke: '#E4BE8A', 'stroke-width': 9, 'stroke-linecap': 'round', opacity: '.9', style: 'display:none' });
+    waterStreamEl = mkSvg('path', { fill: 'none', stroke: '#A9ECFA', 'stroke-width': 11, 'stroke-linecap': 'round', opacity: '.88', style: 'display:none' });
+    fxLayer.appendChild(grainStreamEl);
+    fxLayer.appendChild(waterStreamEl);
+  }
+  function hideStreams() {
+    if (grainStreamEl) grainStreamEl.style.display = 'none';
+    if (waterStreamEl) waterStreamEl.style.display = 'none';
+  }
+
+  /* ============================================================
+     FX particles
+     ============================================================ */
+  function fxAdd(html, x, y, o = {}) {
+    if (fx.length > 150) return;
+    const g = mkSvg('g', {});
+    g.innerHTML = html;
+    fxLayer.appendChild(g);
+    fx.push({
+      el: g, x, y, vx: o.vx || 0, vy: o.vy || 0, g: o.g || 0,
+      life: o.life || 0.5, max: o.life || 0.5, ring: o.ring || null
+    });
+  }
+  function updateFx(dt) {
+    for (let i = fx.length - 1; i >= 0; i--) {
+      const p = fx[i];
+      p.life -= dt;
+      if (p.life <= 0) { p.el.remove(); fx.splice(i, 1); continue; }
+      p.vy += p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+      if (p.ring) {
+        const c = p.el.firstChild;
+        const k = 1 - p.life / p.max;
+        c.setAttribute('r', (p.ring.r0 + p.ring.grow * k).toFixed(1));
+        c.setAttribute('opacity', ((1 - k) * 0.85).toFixed(2));
+      }
+      p.el.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);
+      const c = p.el.firstChild;
+      if (c && !p.ring) c.setAttribute('opacity', clamp(p.life / p.max * 1.6, 0, 1).toFixed(2));
+    }
+  }
+  function grainDust(x, y, n = 1) {
+    for (let i = 0; i < n; i++) {
+      const col = ['#E4B981', '#B38250', '#D5A972', '#9E7447'][Math.floor(rnd(0, 4))];
+      const rx = rnd(2, 3.8);
+      fxAdd(`<ellipse rx="${rx.toFixed(1)}" ry="${(rx * 0.78).toFixed(1)}" fill="${col}"/>`, x + rnd(-8, 8), y + rnd(-4, 4),
+        { vx: rnd(-26, 26), vy: rnd(-50, 20), g: 420, life: rnd(0.3, 0.55) });
+    }
+  }
+  function droplet(x, y, n = 1) {
+    for (let i = 0; i < n; i++) {
+      fxAdd('<circle r="3.4" fill="#BDF3FF" stroke="#FFFFFF" stroke-width="1.2"/>', x + rnd(-8, 8), y,
+        { vx: rnd(-40, 40), vy: rnd(-90, -30), g: 430, life: rnd(0.3, 0.55) });
+    }
+  }
+  function ringFx(x, y, r0 = 6, grow = 34, life = 0.6) {
+    fxAdd(`<circle r="${r0}" fill="none" stroke="#FFFFFF" stroke-width="3.2" opacity=".85"/>`, x, y, { life, ring: { r0, grow } });
+  }
+  function heartFx(x, y) {
+    fxAdd(`<path d="M0 4 C -8 -6 -15 2 -6 10 L0 16 L6 10 C 15 2 8 -6 0 4 Z" fill="#FF6B8A" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>`, x, y,
+      { vx: rnd(-18, 18), vy: -46, g: -18, life: 1.0 });
+  }
+  function sparkleFx(x, y) {
+    fxAdd(`<path d="M0 -12 L3.2 -3.2 L12 0 L3.2 3.2 L0 12 L-3.2 3.2 L-12 0 L-3.2 -3.2 Z" fill="#FFE576" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`, x, y,
+      { vx: rnd(-46, 46), vy: rnd(-56, -16), g: 60, life: 0.7 });
+  }
+
+  /* ============================================================
+     Tray
+     ============================================================ */
+  function makeSlot(id, x, y, w, h, art, tf, label, placed = false, noDrag = false) {
+    const cx = x + w / 2, cy = y + h / 2 - 6;
+    const g = mkSvg('g', {});
+    g.appendChild(mkSvg('rect', { x, y, width: w, height: h, rx: 18, class: 'slot-bg' + (placed ? ' placed' : '') }));
+    if (placed) {
+      const c = mkSvg('text', { x: cx, y: cy + 10, class: 'check-mark' });
+      c.textContent = '✓';
+      g.appendChild(c);
+    } else {
+      const wrap = mkSvg('g', { transform: `translate(${cx} ${cy}) ${tf || ''}` });
+      wrap.innerHTML = art;
+      if (!noDrag) wrap.setAttribute('data-drag-id', id);
+      else wrap.setAttribute('opacity', '.4');
+      g.appendChild(wrap);
+    }
+    const t = mkSvg('text', { x: cx, y: y + h - 12, class: 'tray-slot-label' });
+    t.textContent = label;
+    g.appendChild(t);
+    traySlots.appendChild(g);
+    slotRects[id] = { cx, cy, x, y, w, h };
+  }
+  function buildTray() {
+    traySlots.innerHTML = '';
+    slotRects = {};
+    const info = step <= 6 ? STEP_INFO[step] : { tray: '完成', hint: '点「再玩一次」再养一缸' };
+    trayTitle.textContent = info.tray;
+    trayHint.textContent = info.hint;
+    if (step > 6 || won) return;
+
+    if (step === 1) {
+      if (phase === 'pour') makeSlot('sandbag', 936, 196, 214, 212, iconSandBag(), 'translate(0 2) scale(.9)', '底砂袋');
+      else if (phase === 'brush') makeSlot('brush', 936, 196, 214, 212, iconBrush(), 'translate(0 14) scale(.92)', '刷子');
+      trayHint.textContent = phase === 'pour' ? '拖到鱼缸里，按住倒砂' : phase === 'brush' ? '来回拖动，把砂刷平' : '底砂铺好啦！';
+    } else if (step === 2) {
+      const items = [...woods, ...stones];
+      items.forEach((it, k) => {
+        const col = k % 2, row = Math.floor(k / 2);
+        const x = 922 + col * 130, y = 186 + row * 122, w = 118, h = 112;
+        if (it.kind === 'wood') makeSlot(it.id, x, y, w, h, iconWood(it.variant), `translate(0 6) scale(${it.variant ? 0.5 : 0.54})`, '粗树枝', it.placed);
+        else makeSlot(it.id, x, y, w, h, iconStone(it.idx), `translate(0 4) scale(${(0.78 * it.sc).toFixed(2)}) rotate(${it.rot})${it.flip ? ' scale(-1 1)' : ''}`, '鹅卵石', it.placed);
+      });
+    } else if (step === 3) {
+      plants.forEach((p, i) => {
+        makeSlot(p.id, 938, 186 + i * 122, 210, 112, iconPlant(p.type), 'translate(0 36) scale(.72)', ['水草', '红草', '大叶草'][p.type], p.placed);
+      });
+    } else if (step === 4) {
+      makeSlot('bucket', 936, 200, 214, 200, iconBucket(), 'translate(0 6) scale(.92)', '水桶');
+    } else if (step === 5) {
+      if (!bagAnim) makeSlot('fishbag', 936, 182, 214, 240, iconFishBag(), 'translate(0 0) scale(.92)', '装鱼的袋子');
+      else trayHint.textContent = '小鱼入水啦！';
+    } else if (step === 6) {
+      const rem = Math.max(0, 4 - pelletsSpawned);
+      makeSlot('pellet', 936, 196, 214, 208, iconJar(rem), 'translate(0 4) scale(.95)', rem > 0 ? `鱼粮 剩${rem}粒` : '鱼粮放完啦', false, rem === 0);
+    }
+  }
+
+  /* ============================================================
+     Wood, stones & plants rendering
+     ============================================================ */
+  function propBaseY(it) { return sandTopY(it.x, it.t) + 2; }
+  function findWood(id) { return woods.find(w => w.id === id); }
+  function findProp(id) { return [...woods, ...stones].find(p => p.id === id); }
+  function anchorWorld(wood, k) {
+    const [ax, ay] = wood.anchors[k];
+    const r = wood.rot * Math.PI / 180;
+    const rx = ax * Math.cos(r) - ay * Math.sin(r);
+    const ry = ax * Math.sin(r) + ay * Math.cos(r);
+    return { x: wood.x + rx, y: propBaseY(wood) + ry };
+  }
+  function renderProps() {
+    propsLayer.innerHTML = '';
+    const list = [...woods, ...stones].filter(p => p.placed).sort((a, b) => propBaseY(a) - propBaseY(b));
+    for (const it of list) {
+      const g = mkSvg('g', { transform: `translate(${it.x.toFixed(1)} ${propBaseY(it).toFixed(1)}) rotate(${it.rot}) scale(${it.sc || 1})` });
+      g.setAttribute('data-placed-id', it.id);
+      const hit = it.kind === 'wood' ? { x: -96, y: -72, w: 192, h: 92 } : { x: -48, y: -42, w: 96, h: 66 };
+      let html = it.kind === 'wood' ? iconWood(it.variant) : iconStone(it.idx);
+      if (it.kind === 'stone' && it.flip) html = `<g transform="scale(-1 1)">${html}</g>`;
+      html += `<rect x="${hit.x}" y="${hit.y}" width="${hit.w}" height="${hit.h}" fill="#000000" opacity="0" pointer-events="all" class="placed-hit"/>`;
+      g.innerHTML = html;
+      propsLayer.appendChild(g);
+    }
+  }
+  function renderPlants() {
+    plantLayer.innerHTML = '';
+    const list = plants.filter(p => p.placed && p.attach)
+      .map(p => ({ p, wood: findWood(p.attach.w) })).filter(o => o.wood)
+      .sort((a, b) => propBaseY(a.wood) - propBaseY(b.wood));
+    for (const { p, wood } of list) {
+      const a = anchorWorld(wood, p.attach.k);
+      const g = mkSvg('g', { transform: `translate(${a.x.toFixed(1)} ${a.y.toFixed(1)}) rotate(${p.tilt}) scale(.92)` });
+      g.setAttribute('data-placed-id', p.id);
+      g.innerHTML = iconPlant(p.type) + `<rect x="-26" y="-104" width="52" height="112" fill="#000000" opacity="0" pointer-events="all" class="placed-hit"/>`;
+      plantLayer.appendChild(g);
+    }
+  }
+  function anchorTaken(wid, k, exceptId) {
+    return plants.some(p => p.placed && p.id !== exceptId && p.attach && p.attach.w === wid && p.attach.k === k);
+  }
+  function nearestAnchor(p, exceptId) {
+    let best = null, bd = 1e9;
+    for (const w of woods) {
+      if (!w.placed) continue;
+      for (let k = 0; k < w.anchors.length; k++) {
+        if (anchorTaken(w.id, k, exceptId)) continue;
+        const a = anchorWorld(w, k);
+        const d = Math.hypot(a.x - p.x, a.y - p.y);
+        if (d < bd) { bd = d; best = { w: w.id, k, x: a.x, y: a.y }; }
+      }
+    }
+    return bd <= 100 ? best : null;
+  }
+
+  /* ============================================================
+     Fish
+     ============================================================ */
+  function fishArt(idx, happy) {
+    const { c, d } = FISH_COLORS[idx];
+    const eye = happy
+      ? `<path d="M 8 -8 Q 14 -14 20 -8" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`
+      : `<g><circle cx="14" cy="-5" r="6.5" fill="#FFFFFF" stroke="${INK}" stroke-width="3"/><circle cx="15.6" cy="-5" r="3.1" fill="${INK}"/><circle cx="16.8" cy="-6.6" r="1.2" fill="#FFFFFF"/></g>`;
+    const mouth = happy
+      ? `<path d="M 24 5 Q 29 12 34 4" fill="none" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>`
+      : `<path d="M 26 5 Q 31 6 29 10" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`;
+    return `
+      <g class="tail"><path d="M -24 0 L -52 -20 Q -44 0 -52 20 Z" fill="${d}" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/></g>
+      <path d="M -12 -17 Q 0 -37 18 -18 Z" fill="${d}" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+      <ellipse cx="0" cy="0" rx="31" ry="20" fill="${c}" stroke="${INK}" stroke-width="4"/>
+      <ellipse cx="9" cy="10" rx="17" ry="8" fill="#FFF6E0" opacity=".55"/>
+      <path d="M -2 16 Q 8 29 19 15 Z" fill="${d}" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/>
+      <ellipse cx="-14" cy="-6" rx="7" ry="4" fill="#FFFFFF" opacity=".35"/>
+      <circle cx="6" cy="4" r="4" fill="#FF8FA3" opacity=".5"/>
+      ${eye}${mouth}
+    `;
+  }
+  function makeFish(idx, x, y, vx, vy) {
+    const el = mkSvg('g', { class: 'fish' });
+    el.innerHTML = `<g class="fish-art">${fishArt(idx, false)}</g>`;
+    fishLayer.appendChild(el);
+    const f = {
+      idx, x, y, vx, vy, dir: vx < 0 ? -1 : 1, size: 1, fed: false, growT: 0,
+      state: 'drop', tx: x, ty: y, retargetT: 0, tailPhase: rnd(0, 6.28),
+      el, tailEl: el.querySelector('.tail'), bubbleT: rnd(1, 3)
+    };
+    fish.push(f);
+    return f;
+  }
+  function fishEnterWater(f) {
+    f.state = 'swim';
+    f.vy = 0;
+    f.vx = rnd(-70, 70);
+    f.retargetT = 0;
+    ringFx(f.x, WATER_FULL + 4, 8, 36, 0.55);
+    droplet(f.x, WATER_FULL, 5);
+    if (sfx.drop <= 0) { Snd.fishPlop(); sfx.drop = 0.12; }
+  }
+  function easeOutBack(t) {
+    const c1 = 1.70158, c3 = c1 + 1;
+    return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+  }
+  function updateFish(dt) {
+    if (!fish.length) return;
+    sfx.drop = Math.max(0, sfx.drop - dt);
+    const wy = currentWaterY();
+    for (const f of fish) {
+      f.tailPhase += dt * (f.fed ? 13 : 10);
+      if (f.state === 'drop') {
+        f.vy += 1200 * dt;
+        f.x += f.vx * dt;
+        f.y += f.vy * dt;
+        if (f.y >= wy + 26 && f.vy > 0) fishEnterWater(f);
+      } else {
+        if (f.fed && f.growT < 1) {
+          f.growT = Math.min(1, f.growT + dt / 0.55);
+          f.size = 1 + 0.85 * easeOutBack(f.growT);
+        }
+        let targetPel = null;
+        if (!f.fed && pellets.length) {
+          let bd = 1e9;
+          for (const p of pellets) {
+            const d = Math.hypot(p.x - f.x, p.y - f.y);
+            if (d < bd) { bd = d; targetPel = p; }
+          }
+        }
+        let tx, ty, speed;
+        if (targetPel) {
+          tx = targetPel.x; ty = targetPel.y;
+          speed = 115;
+          const d = Math.hypot(tx - f.x, ty - f.y);
+          if (d < 20) { eatPellet(f, targetPel); continue; }
+        } else {
+          f.retargetT -= dt;
+          if (f.retargetT <= 0 || Math.hypot(f.tx - f.x, f.ty - f.y) < 26) {
+            f.tx = rnd(345, 815);
+            f.ty = rnd(wy + 58, 424);
+            f.retargetT = rnd(1.4, 3.0);
+          }
+          tx = f.tx; ty = f.ty;
+          speed = 60 + (f.idx % 2) * 12 + (f.fed ? 16 : 0);
+        }
+        const dx = tx - f.x, dy = ty - f.y, d = Math.hypot(dx, dy) || 1;
+        let sepX = 0, sepY = 0;
+        if (!targetPel) {
+          for (const o of fish) {
+            if (o === f) continue;
+            const ox = f.x - o.x, oy = f.y - o.y, od = Math.hypot(ox, oy);
+            if (od > 0.1 && od < 100) { sepX += ox / od * (1 - od / 100); sepY += oy / od * (1 - od / 100); }
+          }
+        }
+        const dvx = dx / d * speed + sepX * 110, dvy = dy / d * speed + sepY * 110;
+        const k = 1 - Math.exp(-(targetPel ? 3.2 : 2.2) * dt);
+        f.vx += (dvx - f.vx) * k;
+        f.vy += (dvy - f.vy) * k;
+        f.x += f.vx * dt;
+        f.y += f.vy * dt;
+        const maxY = targetPel ? sandTopY(f.x, 0.55) - 8 : 426;
+        const minY = wy + 42;
+        if (f.x < 330) { f.x = 330; f.vx = Math.abs(f.vx) * 0.5; f.tx = rnd(420, 700); }
+        if (f.x > 830) { f.x = 830; f.vx = -Math.abs(f.vx) * 0.5; f.tx = rnd(420, 700); }
+        if (f.y < minY) { f.y = minY; f.vy = Math.abs(f.vy) * 0.4; if (!targetPel) f.ty = rnd(minY + 40, 400); }
+        if (f.y > maxY) { f.y = maxY; f.vy = -Math.abs(f.vy) * 0.4; if (!targetPel) f.ty = rnd(minY + 20, 380); }
+        if (Math.abs(f.vx) > 12) f.dir = f.vx < 0 ? -1 : 1;
+        f.bubbleT -= dt;
+        if (f.bubbleT <= 0 && water.level > 0.5) {
+          f.bubbleT = rnd(1.8, 4.2);
+          const bx = f.x + f.dir * 26 * f.size;
+          fxAdd('<circle r="3.4" fill="#FFFFFF" fill-opacity=".25" stroke="#E8FCFF" stroke-width="2"/>', bx, f.y - 4,
+            { vx: rnd(-4, 4), vy: -34, life: 1.5 });
+        }
+      }
+      f.el.setAttribute('transform', `translate(${f.x.toFixed(1)} ${f.y.toFixed(1)}) scale(${(f.dir * f.size).toFixed(3)} ${f.size.toFixed(3)})`);
+      f.tailEl.setAttribute('transform', `rotate(${(Math.sin(f.tailPhase) * 15).toFixed(1)} -24 0)`);
+    }
+  }
+
+  /* ============================================================
+     Pellets
+     ============================================================ */
+  function inTankWater(p) {
+    const wy = currentWaterY();
+    return p.x >= 315 && p.x <= 845 && p.y >= wy + 6 && p.y <= 580;
+  }
+  function spawnPelletAt(x) {
+    if (step !== 6 || won || pelletsSpawned >= 4) return;
+    const px = clamp(x, 340, 820);
+    const py = currentWaterY() + 10;
+    pelletsSpawned++;
+    const el = mkSvg('g', {});
+    el.innerHTML = iconPellet();
+    pelletLayer.appendChild(el);
+    pellets.push({ x: px, y: py, vy: 0, age: 0, el });
+    ringFx(px, py, 5, 24, 0.45);
+    Snd.pellet();
+    buildTray();
+  }
+  function updatePellets(dt) {
+    for (const p of pellets) {
+      p.age += dt;
+      if (p.age > 0.35) {
+        p.vy = Math.min(30, p.vy + 45 * dt);
+        p.y += p.vy * dt;
+        const restY = sandTopY(p.x, 0.55) - 9;
+        if (p.y >= restY) { p.y = restY; p.vy = 0; }
+      }
+      const bob = p.vy === 0 && p.age > 0.35 ? Math.sin(p.age * 3) * 0.9 : 0;
+      p.el.setAttribute('transform', `translate(${p.x.toFixed(1)} ${(p.y + bob).toFixed(1)})`);
+    }
+  }
+  function eatPellet(f, pel) {
+    const i = pellets.indexOf(pel);
+    if (i >= 0) pellets.splice(i, 1);
+    pel.el.remove();
+    f.fed = true;
+    f.growT = 0;
+    f.size = 1;
+    f.el.querySelector('.fish-art').innerHTML = fishArt(f.idx, true);
+    f.tailEl = f.el.querySelector('.tail');
+    eaten++;
+    Snd.chomp();
+    Snd.grow();
+    heartFx(f.x, f.y - 26);
+    sparkleFx(f.x + 20, f.y - 14);
+    sparkleFx(f.x - 22, f.y - 8);
+    ringFx(f.x, f.y, 12, 54, 0.55);
+    if (eaten === 4) later(1.0, win);
+  }
+
+  /* ============================================================
+     Pointer & dragging
+     ============================================================ */
+  function setPointer(e) {
+    const r = game.getBoundingClientRect();
+    pointer.x = (e.clientX - r.left) / r.width * W;
+    pointer.y = (e.clientY - r.top) / r.height * H;
+  }
+  function inPourZone(p) { return p.x >= 300 && p.x <= 860 && p.y >= 70 && p.y <= 430; }
+  function inTankDrop(p) { return p.x >= 320 && p.x <= 840 && p.y >= 330 && p.y <= 592; }
+  function kindOf(id) {
+    if (['sandbag', 'brush', 'bucket', 'fishbag', 'pellet'].includes(id)) return id;
+    if (id.startsWith('wood') || id.startsWith('stone')) return 'prop';
+    if (id.startsWith('plant')) return 'plant';
+    return '';
+  }
+  function startDrag(id, srcEl) {
+    if (advancing || won) return;
+    const kind = kindOf(id);
+    if (!kind) return;
+    if (kind === 'sandbag' && !(step === 1 && phase === 'pour')) return;
+    if (kind === 'brush' && !(step === 1 && phase === 'brush')) return;
+    if (kind === 'bucket' && step !== 4) return;
+    if (kind === 'fishbag' && !(step === 5 && !bagAnim)) return;
+    if (kind === 'pellet' && !(step === 6 && pelletsSpawned < 4)) return;
+    if (kind === 'prop' && step !== 2) return;
+    if (kind === 'plant' && step !== 3) return;
+    let ghostArt = '', item = null, orig = null;
+    if (kind === 'sandbag') ghostArt = iconSandBag();
+    else if (kind === 'brush') ghostArt = iconBrush();
+    else if (kind === 'bucket') ghostArt = iconBucket();
+    else if (kind === 'fishbag') ghostArt = iconFishBag();
+    else if (kind === 'pellet') ghostArt = iconPellet();
+    else if (kind === 'prop') {
+      item = findProp(id);
+      if (!item) return;
+      orig = { x: item.x, t: item.t };
+      if (item.placed && srcEl) srcEl.style.display = 'none';
+      ghostArt = item.kind === 'wood' ? iconWood(item.variant) : (item.flip ? `<g transform="scale(-1 1)">${iconStone(item.idx)}</g>` : iconStone(item.idx));
+    } else if (kind === 'plant') {
+      item = plants.find(p => p.id === id);
+      if (!item) return;
+      if (item.placed) { orig = { ...item.attach }; item.placed = false; renderPlants(); }
+      ghostArt = iconPlant(item.type);
+    }
+    const ghost = mkSvg('g', {});
+    ghost.innerHTML = ghostArt;
+    dragLayer.appendChild(ghost);
+    if (srcEl) srcEl.classList.add('dragging-src');
+    drag = { kind, id, item, orig, ghost, srcEl };
+    game.style.cursor = 'grabbing';
+    updateGhost();
+  }
+  function endDrag() {
+    if (!drag) return;
+    if (drag.ghost) drag.ghost.remove();
+    if (drag.srcEl && drag.srcEl.classList) drag.srcEl.classList.remove('dragging-src');
+    drag = null;
+    game.style.cursor = '';
+    hideStreams();
+  }
+  function updateGhost() {
+    if (!drag || !drag.ghost) return;
+    const p = pointer;
+    let tf = '';
+    if (drag.kind === 'sandbag') {
+      const pour = step === 1 && phase === 'pour' && pointer.down && inPourZone(p);
+      tf = `translate(${p.x} ${p.y}) rotate(${pour ? -58 : -14})`;
+    } else if (drag.kind === 'brush') {
+      tf = `translate(${p.x} ${p.y}) scale(.95)`;
+    } else if (drag.kind === 'bucket') {
+      const pour = step === 4 && !water.full && pointer.down && inPourZone(p);
+      tf = `translate(${p.x} ${p.y}) rotate(${pour ? 56 : 0}) scale(.95)`;
+    } else if (drag.kind === 'prop') {
+      tf = `translate(${p.x} ${p.y}) rotate(${drag.item.rot}) scale(${drag.item.sc || 1})`;
+    } else if (drag.kind === 'plant') {
+      tf = `translate(${p.x} ${p.y}) rotate(${drag.item.tilt}) scale(.92)`;
+    } else if (drag.kind === 'fishbag') {
+      tf = `translate(${p.x} ${p.y}) rotate(-8) scale(.9)`;
+    } else if (drag.kind === 'pellet') {
+      tf = `translate(${p.x} ${p.y})`;
+    }
+    drag.ghost.setAttribute('transform', tf);
+  }
+
+  function onDown(e) {
+    if (won) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    setPointer(e);
+    pointer.down = true;
+    Snd.init();
+    e.preventDefault();
+    const t = e.target;
+    const dragEl = t.closest ? t.closest('[data-drag-id]') : null;
+    if (dragEl) {
+      if (advancing) return;
+      startDrag(dragEl.getAttribute('data-drag-id'), dragEl);
+      return;
+    }
+    const placedEl = t.closest ? t.closest('[data-placed-id]') : null;
+    if (placedEl) {
+      if (advancing) return;
+      const id = placedEl.getAttribute('data-placed-id');
+      startDrag(id, placedEl);
+      return;
+    }
+    if (step === 6 && !advancing && inTankWater(pointer)) {
+      spawnPelletAt(pointer.x);
+    }
+  }
+  function onMove(e) {
+    setPointer(e);
+    if (drag) updateGhost();
+  }
+  function onUp(e) {
+    if (e) setPointer(e);
+    pointer.down = false;
+    if (!drag) return;
+    const d = drag, p = { x: pointer.x, y: pointer.y };
+    if (d.kind === 'prop') {
+      endDrag();
+      if (step === 2 && inTankDrop(p) && !advancing) {
+        const item = d.item;
+        item.x = clamp(p.x, 300 + item.halfW + 2, 860 - item.halfW - 2);
+        item.t = depthFromY(item.x, p.y);
+        item.placed = true;
+        Snd[item.kind === 'wood' ? 'woodDrop' : 'stoneDrop']();
+        grainDust(item.x, propBaseY(item), 3);
+        renderProps();
+        buildTray();
+        if (woods.every(w => w.placed) && stones.every(s => s.placed)) advance(3, '木头和石头摆好啦！', 0.6);
+      } else {
+        renderProps();
+        buildTray();
+      }
+    } else if (d.kind === 'plant') {
+      endDrag();
+      const item = d.item;
+      const snap = step === 3 && !advancing ? nearestAnchor(p, item.id) : null;
+      if (snap) {
+        item.attach = { w: snap.w, k: snap.k };
+        item.placed = true;
+        renderPlants();
+        buildTray();
+        Snd.plant();
+        sparkleFx(snap.x, snap.y - 30);
+        if (plants.every(pl => pl.placed)) advance(4, '水草种好啦！真茂盛！', 0.6);
+      } else if (d.orig) {
+        item.attach = d.orig;
+        item.placed = true;
+        renderPlants();
+        Snd.deny();
+        toast('水草要放到木头上哦');
+      } else {
+        buildTray();
+        Snd.deny();
+        toast('水草要放到木头上哦');
+      }
+    } else if (d.kind === 'pellet') {
+      endDrag();
+      if (step === 6 && !advancing && inTankWater(p) && pelletsSpawned < 4) spawnPelletAt(p.x);
+      else buildTray();
+    } else if (d.kind === 'fishbag') {
+      endDrag();
+      if (step === 5 && !advancing && !bagAnim && inPourZone(p)) startBagPour(p.x);
+      else buildTray();
+    } else {
+      endDrag();
+    }
+  }
+  function onCancel() {
+    if (!drag) { pointer.down = false; return; }
+    const kind = drag.kind, item = drag.item, orig = drag.orig;
+    endDrag();
+    if (kind === 'prop') renderProps();
+    else if (kind === 'plant') {
+      if (orig && item) { item.attach = orig; item.placed = true; }
+      renderPlants();
+      buildTray();
+    }
+  }
+
+  /* ============================================================
+     Step 1: pour gravel + brush slope
+     ============================================================ */
+  function pourSand(dt) {
+    const dV = 0.9 * TOTAL_TARGET / SAND_POUR_TIME * dt;
+    const ws = [], xs = [];
+    let sum = 0;
+    for (let i = 0; i < SAND_N; i++) {
+      const x = SX0 + i * SDX;
+      const w = 0.45 + 0.55 * Math.exp(-Math.pow((x - pointer.x) / 230, 2));
+      ws.push(w); sum += w; xs.push(x);
+    }
+    for (let i = 0; i < SAND_N; i++) {
+      const share = dV * ws[i] / sum;
+      sand.hB[i] = Math.min(98, sand.hB[i] + share * 0.72 * sand.lumpB[i]);
+      sand.hF[i] = Math.min(48, sand.hF[i] + share * 0.28 * sand.lumpF[i]);
+    }
+    sand.poured += dt;
+    const sx = clamp(pointer.x - 2, SX0 + 6, SX1 - 6);
+    const surfY = sandTopY(sx, 0.42) - 2;
+    const spoutX = pointer.x - 44, spoutY = pointer.y - 6;
+    grainStreamEl.style.display = '';
+    grainStreamEl.setAttribute('d', `M ${spoutX.toFixed(1)} ${spoutY.toFixed(1)} Q ${(pointer.x - 30).toFixed(1)} ${(pointer.y + 70).toFixed(1)} ${sx.toFixed(1)} ${surfY.toFixed(1)}`);
+    sfx.grainAcc = (sfx.grainAcc || 0) + dt;
+    while (sfx.grainAcc > 0.035) {
+      sfx.grainAcc -= 0.035;
+      grainDust(sx + rnd(-14, 14), surfY - rnd(0, 26), 1);
+    }
+    if (sfx.sand <= 0) { Snd.sandPour(); sfx.sand = 0.15; }
+    if (sand.poured >= SAND_POUR_TIME) finishPour();
+  }
+  function finishPour() {
+    sand.poured = SAND_POUR_TIME;
+    endDrag();
+    hideStreams();
+    phase = 'brush';
+    updateHUD();
+    buildTray();
+    toast('底砂倒好啦！');
+    Snd.bagEmpty();
+  }
+  function sandError() {
+    let eB = 0, eF = 0, mB = 0, mF = 0;
+    for (let i = 0; i < SAND_N; i++) {
+      const a = Math.abs(sand.hB[i] - TB[i]), b = Math.abs(sand.hF[i] - TF[i]);
+      eB += a; eF += b; mB = Math.max(mB, a); mF = Math.max(mF, b);
+    }
+    return { avgB: eB / SAND_N, avgF: eF / SAND_N, maxB: mB, maxF: mF };
+  }
+  function brushSand(dt) {
+    const bx = pointer.x, by = pointer.y + 12;
+    if (bx < SX0 - 50 || bx > SX1 + 50 || by < 390 || by > 620) return;
+    let touched = false;
+    for (let i = 0; i < SAND_N; i++) {
+      const x = SX0 + i * SDX;
+      const w = Math.exp(-Math.pow((x - bx) / 78, 2));
+      if (w < 0.025) continue;
+      const k = 1 - Math.exp(-8.0 * w * dt);
+      sand.hB[i] += (TB[i] - sand.hB[i]) * k;
+      sand.hF[i] += (TF[i] - sand.hF[i]) * k;
+      touched = true;
+    }
+    if (!touched) return;
+    sfx.grainAcc = (sfx.grainAcc || 0) + dt;
+    if (sfx.grainAcc > 0.09) {
+      sfx.grainAcc = 0;
+      grainDust(bx + rnd(-34, 34), sandTopY(clamp(bx, SX0, SX1), 0.5) + rnd(-6, 12), 1);
+    }
+    if (sfx.brush <= 0) { Snd.brush(); sfx.brush = 0.16; }
+    const err = sandError();
+    if (err.maxB < 7.0 && err.maxF < 4.2) {
+      endDrag();
+      hideStreams();
+      phase = 'done';
+      updateHUD();
+      buildTray();
+      Snd.stepDone();
+      advance(2, '底砂铺好啦！前低后高，真漂亮', 0.55);
+    }
+  }
+
+  /* ============================================================
+     Step 4: pour water
+     ============================================================ */
+  function pourWater(dt) {
+    const wx = clamp(pointer.x + 26, 320, 840);
+    const wy = currentWaterY();
+    const spoutX = pointer.x + 30, spoutY = pointer.y + 6;
+    waterStreamEl.style.display = '';
+    waterStreamEl.setAttribute('d', `M ${spoutX.toFixed(1)} ${spoutY.toFixed(1)} Q ${(spoutX + 12).toFixed(1)} ${((spoutY + wy) / 2).toFixed(1)} ${wx.toFixed(1)} ${wy.toFixed(1)}`);
+    sfx.grainAcc = (sfx.grainAcc || 0) + dt;
+    if (sfx.grainAcc > 0.12) {
+      sfx.grainAcc = 0;
+      droplet(wx, wy, 2);
+      ringFx(wx, wy, 6, 28, 0.5);
+    }
+    if (sfx.water <= 0) { Snd.waterPour(); sfx.water = 0.24; }
+    water.level = Math.min(1, water.level + dt / WATER_POUR_TIME);
+    if (water.level >= 1) {
+      water.full = true;
+      endDrag();
+      hideStreams();
+      ringFx(wx, WATER_FULL, 10, 50, 0.6);
+      advance(5, '水倒满啦！清澈的水真漂亮', 0.75);
+    }
+  }
+
+  /* ============================================================
+     Step 5: fish bag pour
+     ============================================================ */
+  function startBagPour(dropX) {
+    const bx = clamp(dropX, 420, 700);
+    const el = mkSvg('g', {});
+    el.innerHTML = iconFishBag();
+    dragLayer.appendChild(el);
+    const stream = mkSvg('path', { fill: 'none', stroke: '#A9ECFA', 'stroke-width': 12, 'stroke-linecap': 'round', opacity: '.85', style: 'display:none' });
+    fxLayer.appendChild(stream);
+    bagAnim = { t: 0, x: bx, y: 142, el, stream, next: 0, times: [0.30, 0.45, 0.60, 0.75], done: false };
+    buildTray();
+    Snd.bagPour();
+    toast('哗啦——小鱼进鱼缸啦！');
+  }
+  function updateBagAnim(dt) {
+    if (!bagAnim) return;
+    bagAnim.t += dt;
+    const t = bagAnim.t;
+    const ang = lerp(-8, 76, clamp(t / 0.42, 0, 1));
+    bagAnim.el.setAttribute('transform', `translate(${bagAnim.x} ${bagAnim.y}) rotate(${ang.toFixed(1)}) scale(.9)`);
+    if (t > 0.3 && t < 1.0) {
+      const mouthX = bagAnim.x + 60, mouthY = bagAnim.y + 10;
+      const wy = currentWaterY();
+      bagAnim.stream.style.display = '';
+      bagAnim.stream.setAttribute('d', `M ${mouthX} ${mouthY} Q ${mouthX + 26} ${mouthY + 70} ${mouthX + 18} ${wy.toFixed(1)}`);
+      sfx.grainAcc = (sfx.grainAcc || 0) + dt;
+      if (sfx.grainAcc > 0.08) {
+        sfx.grainAcc = 0;
+        droplet(mouthX + 18, wy, 2);
+        if (Math.random() < 0.5) ringFx(mouthX + 18, wy, 6, 30, 0.5);
+      }
+    } else {
+      bagAnim.stream.style.display = 'none';
+    }
+    while (bagAnim.next < 4 && t >= bagAnim.times[bagAnim.next]) {
+      const i = bagAnim.next++;
+      const f = makeFish(i, bagAnim.x + 46 + i * 7, 168, 70 + (i - 1.5) * 46 + rnd(-10, 10), 80);
+      f.dir = 1;
+    }
+    if (!bagAnim.done && t >= 1.05) {
+      bagAnim.done = true;
+      bagAnim.stream.remove();
+      bagAnim.el.remove();
+      bagAnim = null;
+      advance(6, '小鱼入水啦！', 0.4);
+    }
+  }
+
+  /* ============================================================
+     Step flow & HUD
+     ============================================================ */
+  function later(delay, fn) { pending.push({ due: time + delay, fn }); }
+  function toast(msg, ms = 2000) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    toastUntil = time + ms / 1000;
+  }
+  function advance(next, msg, delay = 0.55) {
+    if (advancing || won) return;
+    advancing = true;
+    Snd.stepDone();
+    if (msg) toast(msg, 1400);
+    later(delay, () => {
+      if (won) return;
+      if (step !== next - 1) { advancing = false; return; }
+      setStep(next);
+    });
+  }
+  function setStep(n) {
+    step = n;
+    advancing = false;
+    phase = n === 1 ? 'pour' : '';
+    updateHUD();
+    buildTray();
+    if (n === 2) toast('摆上 2 根粗树枝和 4 块大鹅卵石吧！', 2200);
+    else if (n === 3) toast('把 3 株水草种到木头上！', 2200);
+    else if (n === 4) toast('把水桶拖到鱼缸上方，按住倒水！', 2200);
+    else if (n === 5) toast('把装鱼的大袋子拖到鱼缸上方，松手倒进去！', 2400);
+    else if (n === 6) toast('点鱼缸放鱼粮，正好 4 粒，一条鱼一粒！', 2400);
+    stepBar.classList.remove('pop');
+    void stepBar.offsetWidth;
+    stepBar.classList.add('pop');
+  }
+  function updateHUD() {
+    const done = step === 7 || won;
+    if (done) {
+      stepNo.textContent = '完成';
+      stepName.textContent = '通关啦！';
+      stepTip.textContent = '小鱼们吃饱长大啦，真棒！';
+    } else {
+      stepNo.textContent = `第 ${step} 步 / 6`;
+      stepName.textContent = STEP_INFO[step].name;
+      stepTip.textContent = step === 1
+        ? (phase === 'pour' ? '把底砂袋拖到鱼缸里，按住倒砂' : phase === 'brush' ? '用刷子把底砂刷平，刷成前面低、后面高' : '底砂铺好啦！')
+        : STEP_INFO[step].tip;
+    }
+    for (const li of clList.children) {
+      const s = +li.dataset.step;
+      li.classList.toggle('done', done || s < step);
+      li.classList.toggle('active', !done && s === step);
+    }
+  }
+
+  /* ============================================================
+     Win & reset
+     ============================================================ */
+  function spawnConfetti() {
+    confettiLayer.innerHTML = '';
+    const cols = ['#FFD23F', '#FF6B8A', '#5FCB5A', '#5DBBFF', '#B58CFF', '#FF9A3D', '#FFFDF5'];
+    for (let i = 0; i < 70; i++) {
+      const g = mkSvg('g', { transform: `translate(${rnd(0, W).toFixed(0)} -20)` });
+      const w = rnd(10, 17), h = rnd(8, 15);
+      const r = mkSvg('rect', { x: (-w / 2).toFixed(1), y: 0, width: w.toFixed(1), height: h.toFixed(1), rx: 2, fill: cols[i % cols.length], stroke: INK, 'stroke-width': 2, class: 'confetti' });
+      r.style.setProperty('--dx', `${rnd(-160, 160).toFixed(0)}px`);
+      r.style.setProperty('--rot', `${rnd(380, 900).toFixed(0)}deg`);
+      r.style.animationDuration = `${rnd(2.6, 4.6).toFixed(2)}s`;
+      r.style.animationDelay = `${rnd(0, 1.6).toFixed(2)}s`;
+      g.appendChild(r);
+      confettiLayer.appendChild(g);
+    }
+  }
+  function win() {
+    if (won || eaten < 4) return;
+    won = true;
+    step = 7;
+    advancing = false;
+    endDrag();
+    updateHUD();
+    buildTray();
+    spawnConfetti();
+    winOverlay.classList.add('show');
+    Snd.win();
+  }
+
+  function resetGame(initial) {
+    pending = [];
+    advancing = false;
+    won = false;
+    step = 1; phase = 'pour';
+    toastUntil = 0;
+    toastEl.classList.remove('show');
+    winOverlay.classList.remove('show');
+    endDrag();
+    pointer.down = false;
+    water = { level: 0, full: false };
+    fish = []; pellets = []; pelletsSpawned = 0; eaten = 0;
+    bagAnim = null;
+    fx = [];
+    propsLayer.innerHTML = '';
+    plantLayer.innerHTML = '';
+    fishLayer.innerHTML = '';
+    pelletLayer.innerHTML = '';
+    fxLayer.innerHTML = '';
+    grainStreamEl = null; waterStreamEl = null;
+    ensureStreams();
+    dragLayer.innerHTML = '';
+    confettiLayer.innerHTML = '';
+    const lumps = makeLumps();
+    sand = { hB: new Array(SAND_N).fill(0), hF: new Array(SAND_N).fill(0), lumpB: lumps.b, lumpF: lumps.f, poured: 0 };
+    woods = [
+      { id: 'wood0', kind: 'wood', variant: 0, halfW: 102, x: 0, t: 0.4, rot: -4, sc: 1, placed: false,
+        anchors: [[-58, -24], [4, -42], [50, -24]] },
+      { id: 'wood1', kind: 'wood', variant: 1, halfW: 90, x: 0, t: 0.4, rot: 5, sc: 1, placed: false,
+        anchors: [[-34, -72], [40, -58], [6, -26]] }
+    ];
+    stones = [
+      { id: 'stone0', kind: 'stone', idx: 0, halfW: 50, x: 0, t: 0.6, rot: -3, sc: 1, flip: false, placed: false },
+      { id: 'stone1', kind: 'stone', idx: 1, halfW: 43, x: 0, t: 0.6, rot: -8, sc: 0.84, flip: true, placed: false },
+      { id: 'stone2', kind: 'stone', idx: 2, halfW: 58, x: 0, t: 0.6, rot: 5, sc: 1.16, flip: false, placed: false },
+      { id: 'stone3', kind: 'stone', idx: 3, halfW: 47, x: 0, t: 0.6, rot: -5, sc: 0.92, flip: true, placed: false }
+    ];
+    plants = [
+      { id: 'plant0', type: 0, placed: false, attach: null, tilt: -5 },
+      { id: 'plant1', type: 1, placed: false, attach: null, tilt: 4 },
+      { id: 'plant2', type: 2, placed: false, attach: null, tilt: -2 }
+    ];
+    sfx = { grain: 0, sand: 0, brush: 0, water: 0, drop: 0, grainAcc: 0 };
+    initBubbles();
+    updateSand();
+    updateWaterVisual();
+    updateHUD();
+    buildTray();
+    if (!initial) toast('新鱼缸准备好了，先倒底砂吧！', 1800);
+  }
+
+  /* ============================================================
+     Main loop & input wiring
+     ============================================================ */
+  function tick(dt) {
+    time += dt;
+    sfx.sand = Math.max(0, sfx.sand - dt);
+    sfx.brush = Math.max(0, sfx.brush - dt);
+    sfx.water = Math.max(0, sfx.water - dt);
+    for (let i = pending.length - 1; i >= 0; i--) {
+      if (time >= pending[i].due) { const fn = pending[i].fn; pending.splice(i, 1); fn(); }
+    }
+    if (toastUntil && time > toastUntil) { toastEl.classList.remove('show'); toastUntil = 0; }
+
+    const pouringSand = drag && drag.kind === 'sandbag' && step === 1 && phase === 'pour' && pointer.down && inPourZone(pointer);
+    const brushing = drag && drag.kind === 'brush' && step === 1 && phase === 'brush' && pointer.down;
+    const pouringWater = drag && drag.kind === 'bucket' && step === 4 && !water.full && pointer.down && inPourZone(pointer);
+
+    ensureStreams();
+    if (pouringSand) pourSand(dt);
+    else if (grainStreamEl) grainStreamEl.style.display = 'none';
+
+    if (brushing) brushSand(dt);
+
+    if (pouringWater) pourWater(dt);
+    else if (waterStreamEl) waterStreamEl.style.display = 'none';
+
+    if (drag) updateGhost();
+    updateSand();
+    updateWaterVisual();
+    updateBagAnim(dt);
+    updateFish(dt);
+    updatePellets(dt);
+    updateBubbles(dt);
+    updateFx(dt);
+  }
+  function frame(now) {
+    const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
+    last = now;
+    tick(dt);
+    requestAnimationFrame(frame);
+  }
+
+  function paintMute() { muteBtn.classList.toggle('muted', Snd.muted); }
+  muteBtn.addEventListener('click', e => {
+    e.preventDefault();
+    Snd.init();
+    Snd.toggle();
+    paintMute();
+  });
+  replayBtn.addEventListener('click', e => {
+    e.preventDefault();
+    Snd.init();
+    resetGame(false);
+  });
+  stage.addEventListener('pointerdown', onDown);
+  window.addEventListener('pointermove', onMove);
+  window.addEventListener('pointerup', onUp);
+  window.addEventListener('pointercancel', onCancel);
+  window.addEventListener('keydown', e => {
+    if (e.code === 'KeyM' || e.key === 'm' || e.key === 'M') {
+      if (e.repeat) return;
+      Snd.init(); Snd.toggle(); paintMute();
+    }
+  });
+  window.addEventListener('resize', fit);
+
+  /* ============================================================
+     Test hooks
+     ============================================================ */
+  window.__tank = {
+    get step() { return step; },
+    get phase() { return step === 1 ? phase : ''; },
+    get advancing() { return advancing; },
+    get won() { return won; },
+    get sand() {
+      const e = sandError();
+      return { poured: sand.poured, err: e, hB: sand.hB.map(v => +v.toFixed(2)), hF: sand.hF.map(v => +v.toFixed(2)) };
+    },
+    get placed() {
+      return {
+        woods: woods.filter(w => w.placed).map(w => w.id),
+        stones: stones.filter(s => s.placed).map(s => s.id),
+        plants: plants.filter(p => p.placed).map(p => p.id)
+      };
+    },
+    get waterLevel() { return water.level; },
+    get fish() { return fish.map(f => ({ idx: f.idx, x: +f.x.toFixed(1), y: +f.y.toFixed(1), state: f.state, fed: f.fed, size: +f.size.toFixed(2) })); },
+    get pellets() { return { spawned: pelletsSpawned, active: pellets.length, eaten }; },
+    get slotRects() { return slotRects; },
+    anchorPoints() {
+      const out = [];
+      for (const w of woods) if (w.placed) for (let k = 0; k < w.anchors.length; k++) {
+        if (anchorTaken(w.id, k)) continue;
+        const a = anchorWorld(w, k);
+        out.push({ w: w.id, k, x: +a.x.toFixed(1), y: +a.y.toFixed(1) });
+      }
+      return out;
+    },
+    constants: { W, H, SX0, SX1, FLOOR_B, FLOOR_F, WATER_FULL, WATER_START, SAND_POUR_TIME, WATER_POUR_TIME }
+  };
+
+  /* ---------- boot ---------- */
+  function boot() {
+    fit();
+    paintMute();
+    resetGame(true);
+    last = performance.now();
+    requestAnimationFrame(frame);
+  }
+  boot();
+})();
+</script>
+</body>
+</html>
