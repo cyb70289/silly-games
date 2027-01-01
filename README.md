@@ -19,7 +19,7 @@
 <tbody>
 <tr>
 <td align="center"><p><strong>欢乐水族馆</strong></p><a href="https://cyb70289.github.io/silly-games/aquarium/"><img src="https://raw.githubusercontent.com/cyb70289/silly-games/master/aquarium/snapshot.png" alt="欢乐水族馆"></a></td>
-<td></td>
+<td align="center"><p><strong>涂色小画家</strong></p><a href="https://cyb70289.github.io/silly-games/palette/"><img src="https://raw.githubusercontent.com/cyb70289/silly-games/master/palette/snapshot.png" alt="涂色小画家"></a></td>
 <td></td>
 <td></td>
 </tr>
